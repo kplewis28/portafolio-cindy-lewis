@@ -836,6 +836,28 @@
   .tools-dd { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .tools-dd .tool { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .tools-dd svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
+  /* closing: reflection laid out in two columns, then a contact block that asks for the conversation */
+  .closing-banner { background: #10151B !important; border-top: 0 !important; }
+  .closing-banner::after { display: none !important; }
+  .closing-banner .closing-inner { max-width: 1180px !important; margin: 0 auto !important; padding: 120px 48px 88px !important; text-align: left !important; }
+  .close-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: end; }
+  .closing-banner .closing-eyebrow { margin: 0 0 22px !important; font-family: 'IBM Plex Mono', monospace !important; font-size: 11px !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: #A5B7C9 !important; }
+  .closing-banner blockquote { margin: 0 !important; padding: 0 !important; border: 0 !important; font-family: 'Space Grotesk', sans-serif !important; font-weight: 500 !important; font-style: normal !important; font-size: clamp(24px, 2.6vw, 34px) !important; line-height: 1.25 !important; letter-spacing: -0.02em !important; color: #F1F0E9 !important; max-width: none !important; }
+  .close-side { padding-left: 24px; border-left: 2px solid #D9F24C; }
+  .closing-banner .closing-body { margin: 0 !important; font-size: 17px !important; line-height: 1.65 !important; color: rgba(241,240,233,0.74) !important; max-width: none !important; }
+  .closing-rule { display: none !important; }
+  .close-contact { margin-top: 88px; padding: 40px 44px; border-radius: 24px; background: rgba(241,240,233,0.06); display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; flex-wrap: wrap; }
+  .close-ask { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.02em; color: #F1F0E9; max-width: 440px; }
+  .close-ask em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #A5B7C9; }
+  .close-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .close-btns .cta-wa, .close-btns .cta-mail { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .close-btns .cta-wa { background: #A5B7C9; color: #10151B; border: 1px solid #A5B7C9; }
+  .close-btns .cta-wa svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .close-btns .cta-wa:hover { background: #F1F0E9; border-color: #F1F0E9; }
+  .close-btns .cta-mail { background: transparent; color: #F1F0E9; border: 1px solid rgba(241,240,233,0.3); font-weight: 500; }
+  .close-btns .cta-mail:hover { border-color: #F1F0E9; }
+  @media (max-width: 900px) { .close-grid { grid-template-columns: 1fr; gap: 36px; } }
+  @media (max-width: 640px) { .closing-banner .closing-inner { padding: 80px 22px 64px !important; } .close-contact { margin-top: 56px; padding: 28px 22px; } .close-btns { width: 100%; } .close-btns a { flex: 1 1 100%; } }
 </style>
 
 
@@ -1086,11 +1108,22 @@
 
 <section class="closing-banner">
   <div class="closing-inner reveal">
-    <p class="closing-eyebrow">Sobre construir mi propio producto</p>
-    <blockquote>Con un cliente puedo preguntar qué necesita. Con mi propio producto, la única forma de saberlo es usarlo yo misma cada mes, con mis propios negocios. Si una decisión está mal, no hay a quién reclamarle: soy yo la que tiene que arreglarlo.</blockquote>
-    <div class="closing-rule"></div>
-    <p class="closing-body">Esto es lo que ProfitPeek muestra que no muestran mis casos con clientes: cómo decido cuando no hay un brief ni un cliente esperando, solo el negocio funcionando o no funcionando de verdad, el mío.</p>
-    <a class="cta" href="mailto:uxclewis@gmail.com"><span>Hablemos</span> →</a>
+    <div class="close-grid">
+      <div class="close-quote">
+        <p class="closing-eyebrow">Sobre construir mi propio producto</p>
+        <blockquote>Con un cliente puedo preguntar qué necesita. Con mi propio producto, la única forma de saberlo es usarlo yo misma cada mes, con mis propios negocios. Si una decisión está mal, no hay a quién reclamarle: soy yo la que tiene que arreglarlo.</blockquote>
+      </div>
+      <div class="close-side">
+        <p class="closing-body">Esto es lo que ProfitPeek muestra que no muestran mis casos con clientes: cómo decido cuando no hay un brief ni un cliente esperando, solo el negocio funcionando o no funcionando de verdad, el mío.</p>
+      </div>
+    </div>
+    <div class="close-contact">
+      <p class="close-ask">¿Quieres algo así para tu negocio? <em>Hablemos.</em></p>
+      <div class="close-btns">
+        <a class="cta-wa" href="https://wa.me/573008438670?text=Hola%20Cindy%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span>Escríbeme por WhatsApp</span></a>
+        <a class="cta-mail" href="mailto:uxclewis@gmail.com"><span>Escríbeme un correo</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
