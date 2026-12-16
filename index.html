@@ -320,8 +320,9 @@
     .mf-row { grid-template-columns: 1fr; gap: 2px; }
   }
 
-  /* full cases (Stone, ÚNA): larger cards, image on top */
-  .more-grid.full { gap: 0 40px; }
+  /* full cases (Frau DJ, Stone, ÚNA): larger cards, image on top */
+  .more-grid.full { gap: 0 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .more-grid.full { grid-template-columns: 1fr; } }
   .more-grid.full .more-item { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 8px; }
   .more-grid.full .more-thumb { aspect-ratio: 16 / 9; border-radius: 14px; }
   .more-grid.full .more-title { font-size: 20px; }
@@ -604,6 +605,7 @@
         <a class="wd-item" href="./tangerine.html" data-i18n="nav.aiAgents">Agentes de IA</a>
         <a class="wd-item" href="./soluciones.html" data-i18n="nav.custom">Soluciones a medida</a>
         <a class="wd-item" href="./una.html">ÚNA</a>
+        <a class="wd-item" href="./fraudj.html">Frau DJ</a>
         <a class="wd-item" href="./stone-art-precision.html">Stone Art Precision</a>
         <a class="wd-item" href="./profitpeek.html">ProfitPeek</a>
       </div>
@@ -726,19 +728,28 @@
 
     <p class="more-label about-reveal" data-i18n="cases.more">Más casos completos</p>
     <ul class="more-grid full">
-      <li class="about-reveal"><a class="more-item" href="./stone-art-precision.html">
+      <li class="about-reveal"><a class="more-item" href="./fraudj.html">
+        <span class="more-thumb"><img src="./assets/fraudj/dj-thumb.webp" alt="Solicitud, firma online y reserva confirmada en el sistema de Frau DJ" data-i18n-alt="alt.dj" loading="lazy" width="1600" height="900"></span>
+        <span class="more-body">
+          <span class="more-meta" data-i18n="case.dj.meta">02 · Reservas y contratos · Frau DJ</span>
+          <span class="more-title" data-i18n="case.dj.title">De una solicitud a un evento firmado, sin papeles</span>
+          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.dj.decision">Cambié el botón «sí, reservamos» por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v" data-i18n="case.dj.result">En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.</span></span></span>
+          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a></li>
+      <li class="about-reveal" style="transition-delay:0.08s;"><a class="more-item" href="./stone-art-precision.html">
         <span class="more-thumb"><img src="./assets/stone-art-hero.webp" alt="App de pedidos y facturación de Stone Art Precision" data-i18n-alt="alt.stone" loading="lazy"></span>
         <span class="more-body">
-          <span class="more-meta" data-i18n="case.stone.meta">02 · App interna · Stone Art Precision</span>
+          <span class="more-meta" data-i18n="case.stone.meta">03 · App interna · Stone Art Precision</span>
           <span class="more-title" data-i18n="case.stone.title">De procesos sueltos a un solo flujo, del pedido a la factura</span>
           <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
-      <li class="about-reveal" style="transition-delay:0.08s;"><a class="more-item" href="./una.html">
+      <li class="about-reveal" style="transition-delay:0.16s;"><a class="more-item" href="./una.html">
         <span class="more-thumb"><img src="./assets/una/una-encuentro.webp" alt="Sección del próximo encuentro de ÚNA en la Sierra Nevada de Santa Marta" data-i18n-alt="alt.una" loading="lazy"></span>
         <span class="more-body">
-          <span class="more-meta" data-i18n="case.una.meta">03 · Sitio + postulación · ÚNA</span>
+          <span class="more-meta" data-i18n="case.una.meta">04 · Sitio + postulación · ÚNA</span>
           <span class="more-title" data-i18n="case.una.title">De una postulación manual a un sitio que se actualiza solo</span>
           <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.una.decision">Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.una.result">En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.</span> <span class="tbd" data-i18n="tbd.una">por confirmar · postulaciones recibidas</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
@@ -855,6 +866,7 @@
         <a href="./tangerine.html" data-i18n="nav.aiAgents">Agentes de IA</a>
         <a href="./soluciones.html" data-i18n="nav.custom">Soluciones a medida</a>
         <a href="./una.html">ÚNA</a>
+        <a href="./fraudj.html">Frau DJ</a>
         <a href="./stone-art-precision.html">Stone Art Precision</a>
         <a href="./profitpeek.html">ProfitPeek</a>
       </nav>
@@ -1025,10 +1037,15 @@
         'pp.hook': 'Dices <em>“me pagaron 350 mil por un logo”</em>. Queda registrado y clasificado, solo.',
         'pp.desc': 'Mi propio producto, para quien lleva varios negocios a la vez y necesita saber, cada mes, cuál le está dejando plata.',
         'pp.caption': 'Entrada por voz · captura real',
-        'case.stone.meta': '02 · App interna · Stone Art Precision',
+        'case.dj.meta': '02 · Reservas y contratos · Frau DJ',
+        'case.dj.title': 'De una solicitud a un evento firmado, sin papeles',
+        'case.dj.decision': 'Cambié el botón «sí, reservamos» por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.',
+        'case.dj.result': 'En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.',
+        'alt.dj': 'Solicitud, firma online y reserva confirmada en el sistema de Frau DJ',
+        'case.stone.meta': '03 · App interna · Stone Art Precision',
         'case.stone.title': 'De procesos sueltos a un solo flujo, del pedido a la factura',
         'case.stone.desc': 'Diseñada para cómo se usa de verdad: desde el celular, parada en el taller.',
-        'case.una.meta': '03 · Sitio + postulación · ÚNA',
+        'case.una.meta': '04 · Sitio + postulación · ÚNA',
         'case.una.title': 'De una postulación manual a un sitio que se actualiza solo',
         'case.una.desc': 'Un sitio para encuentros liderados por pueblos indígenas en la Sierra Nevada, con postulación, panel de equipo y pago.',
         'alt.ppVoz': 'ProfitPeek escuchando un movimiento dicho en voz alta',
@@ -1109,10 +1126,15 @@
         'pp.hook': 'You say <em>“a client paid me 350k for a logo.”</em> It’s logged and categorized, on its own.',
         'pp.desc': 'My own product, for people running several businesses at once who need to know, every month, which one is actually making them money.',
         'pp.caption': 'Voice entry · real screenshot',
-        'case.stone.meta': '02 · Internal app · Stone Art Precision',
+        'case.dj.meta': '02 · Bookings and contracts · Frau DJ',
+        'case.dj.title': 'From a request to a signed event, no paper involved',
+        'case.dj.decision': 'I replaced the “yes, we’re booking” button with a contract that fills itself in and is signed online, by finger or by typing your name.',
+        'case.dj.result': 'Used daily at fraudj.ch, with real contracts already signed online and the PDF in both parties’ inbox.',
+        'alt.dj': 'Request, online signature and confirmed booking in the Frau DJ system',
+        'case.stone.meta': '03 · Internal app · Stone Art Precision',
         'case.stone.title': 'From scattered steps to one flow, from order to invoice',
         'case.stone.desc': 'Designed for how it’s really used: on a phone, standing in the workshop.',
-        'case.una.meta': '03 · Site + applications · ÚNA',
+        'case.una.meta': '04 · Site + applications · ÚNA',
         'case.una.title': 'From a manual application to a site that updates itself',
         'case.una.desc': 'A site for Indigenous-led gatherings in the Sierra Nevada, with applications, a team dashboard and payment.',
         'alt.ppVoz': 'ProfitPeek listening to a transaction said out loud',
