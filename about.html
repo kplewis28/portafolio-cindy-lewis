@@ -325,7 +325,30 @@
     .hero h1.about-title { font-size: clamp(42px, 12.4vw, 60px); margin-bottom: 22px; }
     .hero-meta { gap: 6px 20px; font-size: 10.5px; }
   }
+  /* NAV INK: same dark bar as the home hero, on every page */
+  .navbar { background: #10151B !important; border-bottom: 1px solid rgba(241,240,233,0.08) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .navbar > a > div:first-child { color: #F1F0E9 !important; }
+  .navbar > a > div:nth-child(2) { color: rgba(241,240,233,0.55) !important; }
+  .navbar .nav-links a.nav-link, .navbar .nav-link, .navbar .work-dd-trigger, .navbar .work-dd-trigger span, .navbar .wd-caret, .navbar .lang-label { color: #F1F0E9 !important; }
+  .navbar .nav-link:hover, .navbar .work-dd-trigger:hover { color: #FFFFFF !important; }
+  .navbar .lang-toggle { border-color: rgba(241,240,233,0.35) !important; background: transparent !important; }
+  .navbar .lang-btn { color: rgba(241,240,233,0.6) !important; background: transparent !important; }
+  .navbar .lang-btn.active { background: #F1F0E9 !important; color: #10151B !important; }
+  .navbar .nav-pill, .navbar .nav-linkedin { background: transparent !important; border: 1px solid #F1F0E9 !important; color: #F1F0E9 !important; }
+  .navbar .nav-pill:hover, .navbar .nav-linkedin:hover { background: #F1F0E9 !important; color: #10151B !important; }
+  .navbar .work-dropdown { background: #10151B !important; border-color: rgba(241,240,233,0.18) !important; box-shadow: 0 24px 50px rgba(0,0,0,0.3) !important; }
+  .navbar .wd-item { color: rgba(241,240,233,0.78) !important; }
+  .navbar .wd-item:hover, .navbar .wd-item.is-current { background: rgba(241,240,233,0.08) !important; color: #F1F0E9 !important; }
+  .navbar .nav-burger span { background: #F1F0E9 !important; }
+  .navbar .nav-links a.nav-link.is-current, .navbar .nav-link.is-current, .navbar .work-dd-trigger.is-current { text-decoration: underline !important; text-decoration-color: #A5B7C9 !important; text-decoration-thickness: 2px !important; text-underline-offset: 6px !important; }
+  @media (min-width: 721px) { .navbar .nav-link.is-current, .navbar .work-dd-trigger.is-current { padding-bottom: 0 !important; border-bottom-width: 0 !important; } }
+  @media (max-width: 720px) {
+    .navbar .nav-links { background: #10151B !important; border-color: rgba(241,240,233,0.18) !important; box-shadow: 0 26px 60px rgba(0,0,0,0.35) !important; }
+    .navbar .nav-links .nav-link, .navbar .nav-links .work-dd-trigger, .navbar .nav-links .work-dropdown { border-bottom-color: rgba(241,240,233,0.14) !important; }
+    .navbar .nav-links .work-dropdown { background: none !important; box-shadow: none !important; }
+  }
 </style>
+
 <script>
 /* if a language was already chosen (localStorage or cookie), hide the first-visit
    gate before it can ever render — survives reloads and x-dc re-renders */
@@ -597,7 +620,7 @@
       'hero.eyebrow': 'My story',
       'hero.titleA': 'Seven roles.', 'hero.titleB': 'One instinct.',
       'hero.metaNow': 'now', 'hero.metaRoles': 'roles', 'hero.metaDisc': 'disciplines',
-      'hero.lede': 'Before I designed AI products, I designed things you could touch. I've had seven roles across three disciplines, and the same instinct ran through all of them.',
+      'hero.lede': 'Before I designed AI products, I designed things you could touch. I\'ve had seven roles across three disciplines, and the same instinct ran through all of them.',
       'ch0.meta': '2006-2011',
       'ch0.h2': 'Where it started',
       'ch0.p1': "I studied industrial design at Universidad del Norte: not screens, but objects, materials, and how people actually handle things with their hands. I didn't know it yet, but the instinct that would define everything after was already there: watch how someone really uses a thing, then make it better.",
