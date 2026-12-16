@@ -38,8 +38,15 @@ def build(src, out, crop_top=0, out_w=620):
     row = list(shot.crop((0, 0, SW, 1)).getdata())
     med = tuple(sorted(c[i] for c in row)[len(row) // 2] for i in range(3))   # median: ignores stray columns
     top_row = Image.new('RGB', (SW, STATUS_H), med)
-    screen.paste(top_row, (0, 0))
-    screen.paste(shot.crop((0, 0, SW, min(shot.height, SH - STATUS_H))), (0, STATUS_H))
+    SAFE_B = 34 * S            # home-indicator safe area under a tab bar
+    if STATUS_H + shot.height + SAFE_B <= SH:
+        # short capture: keep its tab bar at the bottom (as on a real phone) and
+        # let the top edge colour fill the extra height above the content
+        screen.paste(Image.new('RGB', (SW, SH - shot.height - SAFE_B), med), (0, 0))
+        screen.paste(shot, (0, SH - SAFE_B - shot.height))
+    else:
+        screen.paste(top_row, (0, 0))
+        screen.paste(shot.crop((0, 0, SW, min(shot.height, SH - STATUS_H))), (0, STATUS_H))
     d = ImageDraw.Draw(screen)
 
     # status bar ink colour from the band's luminance
