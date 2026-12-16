@@ -341,12 +341,29 @@
     .mf-row { grid-template-columns: 1fr; gap: 2px; }
   }
 
-  /* full cases (Frau DJ, Stone, ÚNA): larger cards, image on top */
-  .more-grid.full { gap: 0 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 1000px) { .more-grid.full { grid-template-columns: 1fr; } }
-  .more-grid.full .more-item { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 8px; }
-  .more-grid.full .more-thumb { aspect-ratio: 16 / 9; border-radius: 14px; }
-  .more-grid.full .more-title { font-size: 20px; }
+  /* full cases (Frau DJ, Stone, ÚNA): one row each, image beside the story, sides alternate */
+  .more-grid.full { grid-template-columns: 1fr; gap: 0; border-bottom: 1px solid var(--line-strong); }
+  .more-grid.full .more-item { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; padding: 44px 0; }
+  .more-grid.full li:nth-child(even) .more-item { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .more-grid.full li:nth-child(even) .more-thumb { order: 2; }
+  .more-grid.full .more-thumb { aspect-ratio: 16 / 10; border-radius: 16px; }
+  .more-grid.full .more-body { gap: 12px; }
+  .more-grid.full .more-title { font-size: clamp(22px, 2vw, 27px); line-height: 1.22; letter-spacing: -0.02em; max-width: 24ch; }
+  .more-grid.full .more-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .more-grid.full .mf-row { grid-template-columns: 1fr; gap: 6px; align-content: start; }
+  .more-grid.full .mf-v { font-size: 14px; }
+  .more-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; }
+  .more-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .more-chips .chip { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.02em; color: var(--ink-2); padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; }
+  .more-grid.full .case-link { margin-top: 10px; font-size: 14px; }
+  @media (max-width: 900px) {
+    .more-grid.full .more-item { grid-template-columns: 1fr; gap: 22px; padding: 32px 0; }
+    .more-grid.full li:nth-child(even) .more-item { grid-template-columns: 1fr; }
+    .more-grid.full li:nth-child(even) .more-thumb { order: 0; }
+  }
+  @media (max-width: 560px) {
+    .more-grid.full .more-facts { grid-template-columns: 1fr; gap: 16px; }
+  }
   /* previous work: one quiet row each */
   .prev-label { margin-top: 64px; }
   .prev-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line-strong); }
@@ -361,7 +378,6 @@
   .prev-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
   .prev-desc { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
   @media (max-width: 760px) {
-    .more-grid.full .more-item { padding-top: 20px; }
     .prev-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 12px; }
     .prev-year { grid-column: 1 / -1; }
     .prev-meta { grid-column: 1; grid-row: 3; }
@@ -664,6 +680,7 @@
           <span class="more-meta" data-i18n="case.dj.meta">02 · Reservas y contratos · Frau DJ</span>
           <span class="more-title" data-i18n="case.dj.title">De una solicitud a un evento firmado, sin papeles</span>
           <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.dj.decision">Cambié el botón "sí, reservamos" por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v" data-i18n="case.dj.result">En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.</span></span></span>
+          <span class="more-stack"><span class="mf-k" data-i18n="facts.stack">Stack</span><span class="more-chips"><span class="chip">Claude Code</span><span class="chip">Cloudflare Pages + D1</span><span class="chip">Resend</span><span class="chip">jsPDF</span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
@@ -673,6 +690,7 @@
           <span class="more-meta" data-i18n="case.stone.meta">03 · App interna · Stone Art Precision</span>
           <span class="more-title" data-i18n="case.stone.title">De procesos sueltos a un solo flujo, del pedido a la factura</span>
           <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></span></span></span>
+          <span class="more-stack"><span class="mf-k" data-i18n="facts.stack">Stack</span><span class="more-chips"><span class="chip">Claude Code</span><span class="chip">React (PWA)</span><span class="chip">Supabase</span><span class="chip">Vercel</span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
@@ -682,6 +700,7 @@
           <span class="more-meta" data-i18n="case.una.meta">04 · Sitio + postulación · ÚNA</span>
           <span class="more-title" data-i18n="case.una.title">De una postulación manual a un sitio que se actualiza solo</span>
           <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.una.decision">Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.una.result">En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.</span> <span class="tbd" data-i18n="tbd.una">por confirmar · postulaciones recibidas</span></span></span></span>
+          <span class="more-stack"><span class="mf-k" data-i18n="facts.stack">Stack</span><span class="more-chips"><span class="chip">Claude Code</span><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Stripe</span><span class="chip">Vercel</span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
