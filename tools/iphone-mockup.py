@@ -15,6 +15,7 @@ real phone shows a short scroll view. content_end cuts the content earlier
 Without it the whole capture is
 bottom-anchored.
 """
+import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -110,6 +111,12 @@ def build(src, out, crop_top=0, out_w=620, tabbar_y=0, content_end=0):
     # Dynamic Island
     iw, ih = 126 * S, 37.33 * S
     rr(d, (SW / 2 - iw / 2, 11 * S, SW / 2 + iw / 2, 11 * S + ih), ih / 2, (0, 0, 0))
+
+    if os.environ.get('SCREEN_OUT'):
+        # the bare screen as it sits in the frame (for wireframe overlays);
+        # geometry: screen at (PAD+BAND+BEZEL) inside a W x H canvas
+        screen.save(os.environ['SCREEN_OUT'])
+        print('screen', SW, SH, 'offset', PAD + BAND + BEZEL, 'canvas', W, H, 'radius', R_SCREEN)
 
     # ---- device
     dev = Image.new('RGBA', (W, H), (0, 0, 0, 0))
