@@ -220,17 +220,15 @@
   .pp-feature .case-link { margin-top: 30px; color: var(--bg); }
   .pp-feature:hover .case-arrow { transform: translateX(4px); }
   .pp-visual { position: relative; height: 100%; min-height: 590px; }
-  .pp-phone {
-    position: absolute; margin: 0; overflow: hidden; background: #000;
-    border: 7px solid #1d242c; border-radius: 34px; box-shadow: 0 30px 70px rgba(0,0,0,0.45);
-    transition: transform .5s cubic-bezier(.2,.8,.2,1);
-  }
-  .pp-phone img { display: block; width: 100%; height: auto; }
-  .pp-phone-front { width: 250px; left: 18%; top: 50%; transform: translateY(-50%); z-index: 2; }
-  .pp-phone-back { width: 210px; left: 52%; top: 50%; transform: translateY(-42%); opacity: 0.5; }
+  /* real captures mounted in an iPhone 15 Pro frame (tools/iphone-mockup.py) */
+  .pp-phone { position: absolute; margin: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .pp-phone img { display: block; width: 100%; height: auto; filter: drop-shadow(0 28px 40px rgba(0,0,0,0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
+  .pp-phone-front { width: 262px; left: 10%; top: 50%; transform: translateY(-50%); z-index: 2; }
+  .pp-phone-back { width: 236px; left: 50%; top: 50%; transform: translateY(-44%); }
+  .pp-phone-back img { filter: drop-shadow(0 22px 34px rgba(0,0,0,0.45)) brightness(0.86); }
   .pp-feature:hover .pp-phone-front { transform: translateY(calc(-50% - 8px)); }
   .pp-caption {
-    position: absolute; left: 18%; bottom: 0; margin: 0;
+    position: absolute; left: 10%; bottom: 0; margin: 0;
     font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
     color: rgba(241,240,233,0.45);
   }
@@ -268,9 +266,9 @@
   .cases-cue::after { content: ''; width: 1px; height: 28px; margin-left: 2px; background: var(--line-strong); animation: scrollCue 2.2s ease-in-out infinite; transform-origin: top; }
   @media (prefers-reduced-motion: reduce) { .cases-cue::after { animation: none; } .pp-phone, .more-thumb img { transition: none; } }
   @media (max-width: 980px) {
-    .pp-feature { grid-template-columns: 1fr; padding: 44px 32px 0; min-height: 0; gap: 36px; }
+    .pp-feature { grid-template-columns: 1fr; padding: 44px 32px 40px; min-height: 0; gap: 36px; }
     .pp-hook { max-width: 20ch; }
-    .pp-visual { min-height: 0; height: 400px; }
+    .pp-visual { min-height: 0; height: 460px; }
     .pp-phone-front { width: 210px; left: 12%; top: 0; transform: none; }
     .pp-phone-back { width: 180px; left: 48%; top: 40px; transform: none; }
     .pp-feature:hover .pp-phone-front { transform: translateY(-6px); }
@@ -278,9 +276,9 @@
   }
   @media (max-width: 760px) {
     .cases { padding: 56px 20px 72px; }
-    .pp-feature { padding: 34px 22px 0; border-radius: 20px; }
+    .pp-feature { padding: 34px 22px 30px; border-radius: 20px; }
     .pp-desc { font-size: 15px; }
-    .pp-visual { height: 340px; }
+    .pp-visual { height: 380px; }
     .pp-phone-front { width: 172px; left: 4%; }
     .pp-phone-back { width: 150px; left: 44%; top: 34px; }
     .more-label { margin-top: 52px; }
@@ -660,8 +658,8 @@
         <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
       </div>
       <div class="pp-visual">
-        <figure class="pp-phone pp-phone-back"><img src="./assets/profitpeek/pp-inicio.webp" alt="Pantalla de inicio de ProfitPeek" data-i18n-alt="alt.ppHome" loading="lazy" width="540" height="1092"></figure>
-        <figure class="pp-phone pp-phone-front"><img src="./assets/profitpeek/pp-voz.webp" alt="ProfitPeek escuchando un movimiento dicho en voz alta" data-i18n-alt="alt.ppVoz" loading="lazy" width="540" height="1092"></figure>
+        <figure class="pp-phone pp-phone-back"><img src="./assets/profitpeek/pp-inicio-iphone.webp" alt="Pantalla de inicio de ProfitPeek" data-i18n-alt="alt.ppHome" loading="lazy" width="620" height="1289"></figure>
+        <figure class="pp-phone pp-phone-front"><img src="./assets/profitpeek/pp-voz-iphone.webp" alt="ProfitPeek escuchando un movimiento dicho en voz alta" data-i18n-alt="alt.ppVoz" loading="lazy" width="620" height="1289"></figure>
         <p class="pp-caption" data-i18n="pp.caption">Entrada por voz · captura real</p>
       </div>
     </a>
