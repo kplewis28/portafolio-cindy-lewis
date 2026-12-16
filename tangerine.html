@@ -537,17 +537,6 @@
   }
 
   /* ---- first-visit language gate ---- */
-  .lang-gate[hidden] { display: none !important; }
-  .lang-gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: rgba(255,255,255,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: langGateIn 0.4s ease both; }
-  @keyframes langGateIn { from { opacity: 0; } to { opacity: 1; } }
-  .lang-gate-card { max-width: 420px; width: 100%; text-align: center; border: 1px solid rgba(66,66,66,0.28); border-radius: 16px; background: rgba(255,255,255,0.95); padding: 40px 34px; box-shadow: 0 30px 80px rgba(0,0,0,0.08); }
-  .lang-gate-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(37,37,37,0.5); margin: 0 0 14px; }
-  .lang-gate-card h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; color: #151515; margin: 0; }
-  .lang-gate-card h2 .alt { display: block; font-size: 15px; font-weight: 400; color: rgba(28,28,28,0.62); margin-top: 4px; }
-  .lang-gate-actions { display: flex; gap: 12px; margin-top: 26px; }
-  .lang-gate-actions button { flex: 1; cursor: pointer; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; color: #151515; background: rgba(66,66,66,0.12); border: 1px solid rgba(66,66,66,0.4); border-radius: 10px; padding: 13px 10px; transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
-  .lang-gate-actions button:hover { background: rgba(66,66,66,0.24); border-color: rgba(56,56,56,0.7); transform: translateY(-1px); }
-  @media (max-width: 460px) { .lang-gate-card { padding: 34px 24px; } .lang-gate-actions { flex-direction: column; } }
 
   /* ---- shared light theme: keep nav / footer / controls identical to the home (index.html) ---- */
   body { background: #F1F0E9; color: #10151B; -webkit-font-smoothing: antialiased; }
@@ -566,10 +555,6 @@
   .wd-item:hover, .wd-item.is-current { background: #EAE8DE; color: #10151B; }
   .nav-burger span { background: #10151B; }
   .site-footer { background: #EAE8DE !important; border-top: 1px solid rgba(16,21,27,0.12) !important; }
-  .lang-gate { background: rgba(255,255,255,0.72) !important; }
-  .lang-gate-card { background: #F1F0E9 !important; border-color: rgba(16,21,27,0.12) !important; box-shadow: 0 30px 80px rgba(0,0,0,0.1) !important; }
-  .lang-gate-actions button { background: #F1F0E9 !important; color: #10151B !important; border-color: rgba(16,21,27,0.3) !important; }
-  .lang-gate-actions button:hover { background: #10151B !important; color: #F1F0E9 !important; }
 
   /* closing banner + CTA: clean surface, black button (matches home) */
   .closing-banner { background: #EAE8DE !important; border-top: 1px solid rgba(16,21,27,0.12) !important; }
@@ -693,23 +678,8 @@
   }
 </style>
 
-<script>
-/* if a language was already chosen (localStorage or cookie), hide the first-visit
-   gate before it can ever render — survives reloads and x-dc re-renders */
-(function(){try{var c=false;try{c=!!localStorage.getItem("portfolioLangChosen");}catch(e){}try{c=c||document.cookie.indexOf("plangChosen=1")!==-1;}catch(e){}if(c){var s=document.createElement("style");s.textContent="#langGate{display:none!important}";(document.head||document.documentElement).appendChild(s);}}catch(e){}})();
-</script>
 </head>
 <body>
-<div class="lang-gate" id="langGate" hidden>
-  <div class="lang-gate-card">
-    <p class="lang-gate-eyebrow">Cindy Lewis &middot; UX/UI</p>
-    <h2>&iquest;En qu&eacute; idioma prefieres ver el contenido?<span class="alt">Which language would you like?</span></h2>
-    <div class="lang-gate-actions">
-      <button type="button" data-lang-choose="es">Espa&ntilde;ol</button>
-      <button type="button" data-lang-choose="en">English</button>
-    </div>
-  </div>
-</div>
 <div class="progress" id="progress"></div>
 <div class="navbar">
   <a href="./index.html" style="text-decoration:none; color:inherit; display:block;">

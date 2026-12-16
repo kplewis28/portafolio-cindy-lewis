@@ -12,11 +12,6 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
-<script>
-/* if a language was already chosen (localStorage or cookie), hide the first-visit
-   gate before it can ever render — survives reloads */
-(function(){try{var c=false;try{c=!!localStorage.getItem("portfolioLangChosen");}catch(e){}try{c=c||document.cookie.indexOf("plangChosen=1")!==-1;}catch(e){}if(c){var s=document.createElement("style");s.textContent="#langGate{display:none!important}";(document.head||document.documentElement).appendChild(s);}}catch(e){}})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -502,48 +497,6 @@
     .site-footer .footer-fine { margin-top: 32px; }
   }
 
-  /* ---- first-visit language gate ---- */
-  .lang-gate[hidden] { display: none !important; }
-  .lang-gate {
-    position: fixed; inset: 0; z-index: 9999;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px; box-sizing: border-box;
-    background: rgba(255,255,255,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    animation: langGateIn 0.4s ease both;
-  }
-  @keyframes langGateIn { from { opacity: 0; } to { opacity: 1; } }
-  .lang-gate-card {
-    max-width: 420px; width: 100%; text-align: center;
-    border: 1px solid var(--line); border-radius: 16px;
-    background: var(--bg);
-    padding: 40px 34px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.1);
-  }
-  .lang-gate-eyebrow {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--muted); margin: 0 0 14px;
-  }
-  .lang-gate-card h2 {
-    font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 600;
-    letter-spacing: -0.01em; line-height: 1.4; color: var(--ink); margin: 0 0 6px;
-  }
-  .lang-gate-card h2 .alt {
-    display: block; font-size: 15px; font-weight: 400; color: var(--ink-2); margin-top: 4px;
-  }
-  .lang-gate-actions { display: flex; gap: 12px; margin-top: 26px; }
-  .lang-gate-actions button {
-    flex: 1; cursor: pointer;
-    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
-    color: var(--ink); background: var(--bg);
-    border: 1px solid var(--line-strong); border-radius: 10px;
-    padding: 13px 10px; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-  }
-  .lang-gate-actions button:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
-  @media (max-width: 460px) {
-    .lang-gate-card { padding: 34px 24px; }
-    .lang-gate-actions { flex-direction: column; }
-  }
-
   /* language switcher: a globe says "language" at a glance; full names on hover; a label in the mobile menu */
   .lang-toggle { gap: 2px; }
   .lang-label { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 8px; color: rgba(16,21,27,0.6); }
@@ -581,19 +534,6 @@
 </head>
 <body>
 
-<div class="lang-gate" id="langGate" hidden>
-  <div class="lang-gate-card">
-    <p class="lang-gate-eyebrow">Cindy Lewis · UX/UI</p>
-    <h2>
-      ¿En qué idioma prefieres ver el contenido?
-      <span class="alt">Which language would you like?</span>
-    </h2>
-    <div class="lang-gate-actions">
-      <button type="button" data-lang-choose="es">Español</button>
-      <button type="button" data-lang-choose="en">English</button>
-    </div>
-  </div>
-</div>
 
 <header class="hero-topbar">
   <a class="brand" href="./index.html">
