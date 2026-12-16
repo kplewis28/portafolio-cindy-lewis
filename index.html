@@ -670,25 +670,18 @@
   /* ÚNA: the result sits in a soft panel */
   .cf-offset .cf-spec { grid-template-columns: 1fr; gap: 16px; }
   .cf-offset .cf-spec > div:last-child { padding: 16px 18px; border-radius: 16px; background: rgba(165,183,201,0.26); }
-  /* the call to action: Cindy's own button. Crop marks at the corners (same as the image frames) and an arrow drawn as a dimension line */
-  .pp-feature .case-link, .cf-case .case-link { --cm: var(--ink); position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 15px 22px 15px 22px;
-    font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); transition: background .25s ease, color .25s ease; }
-  .pp-feature .case-link::before, .cf-case .case-link::before { content: ''; position: absolute; inset: 0; pointer-events: none; transition: inset .25s cubic-bezier(.2,.8,.2,1);
-    background:
-      linear-gradient(var(--cm), var(--cm)) left top / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) left top / 1.5px 12px no-repeat,
-      linear-gradient(var(--cm), var(--cm)) right top / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) right top / 1.5px 12px no-repeat,
-      linear-gradient(var(--cm), var(--cm)) left bottom / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) left bottom / 1.5px 12px no-repeat,
-      linear-gradient(var(--cm), var(--cm)) right bottom / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) right bottom / 1.5px 12px no-repeat; }
+  /* the call to action: same family as the site's pill-btn (fully rounded, 1px border, fills on hover); its own detail is the dimension-line arrow */
+  .pp-feature .case-link, .cf-case .case-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink);
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; transition: background .2s ease, color .2s ease, border-color .2s ease; }
   .pp-feature .case-link > span:first-child, .cf-case .case-link > span:first-child { text-decoration: none; }
-  .pp-feature .case-arrow, .cf-case .case-arrow { position: relative; display: inline-block; width: 26px; height: 1.5px; background: currentColor; font-size: 0; transition: width .3s cubic-bezier(.2,.8,.2,1); }
-  .pp-feature .case-arrow::before, .cf-case .case-arrow::before { content: ''; position: absolute; left: 0; top: -4px; width: 1.5px; height: 9.5px; background: currentColor; }
-  .pp-feature .case-arrow::after, .cf-case .case-arrow::after { content: ''; position: absolute; right: 0; top: -3.5px; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transform-origin: 70% 30%; }
-  .pp-feature:hover .case-link, .cf-case:hover .case-link, .pp-feature .case-link:focus-visible, .cf-case:focus-visible .case-link { background: var(--ink); color: var(--bg); }
-  .pp-feature:hover .case-link::before, .cf-case:hover .case-link::before { inset: -6px; }
-  .pp-feature:hover .case-arrow, .cf-case:hover .case-arrow { width: 44px; transform: none; }
-  /* on the dark cards: paper text, signal-blue marks, fills signal blue */
-  .pp-feature .case-link, .cf-dark .case-link { --cm: var(--accent); color: var(--bg); }
-  .pp-feature:hover .case-link, .cf-dark:hover .case-link { background: var(--accent); color: var(--ink); }
+  .pp-feature .case-arrow, .cf-case .case-arrow { position: relative; display: inline-block; width: 24px; height: 1px; background: currentColor; font-size: 0; transition: width .3s cubic-bezier(.2,.8,.2,1); }
+  .pp-feature .case-arrow::before, .cf-case .case-arrow::before { content: ''; position: absolute; left: 0; top: -4px; width: 1px; height: 9px; background: currentColor; }
+  .pp-feature .case-arrow::after, .cf-case .case-arrow::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); transform-origin: 70% 30%; }
+  .pp-feature:hover .case-link, .cf-case:hover .case-link { background: var(--ink); color: var(--bg); }
+  .pp-feature:hover .case-arrow, .cf-case:hover .case-arrow { width: 40px; transform: none; }
+  /* on the dark cards it is the light version, like the navbar's LinkedIn button */
+  .pp-feature .case-link, .cf-dark .case-link { border-color: var(--bg); color: var(--bg); }
+  .pp-feature:hover .case-link, .cf-dark:hover .case-link { background: var(--bg); color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .case-link, .case-link::before, .case-arrow { transition: none !important; } }
   @media (max-width: 560px) { .cf-spec, .pp-facts { grid-template-columns: 1fr; } .cases-index { justify-content: flex-start; } .cf-legend { flex-wrap: nowrap; justify-content: space-between; gap: 6px; font-size: 9.5px; letter-spacing: 0.03em; } }
 </style>
