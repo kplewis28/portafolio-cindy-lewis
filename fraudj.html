@@ -857,6 +857,11 @@
   .device.browser img { filter: none !important; box-shadow: 0 0 0 1px rgba(16,21,27,0.1); border-radius: 10px; }
   .attempt-media:has(.device.browser) .caption { margin-top: 12px !important; }
   @media (max-width: 760px) { .wide > .section:has(.device.browser) { padding: 56px 0 !important; } }
+  /* mobile: once text and image stack, flex-basis must not turn into a fixed height */
+  @media (max-width: 820px) {
+    .attempt > *, .attempt-text, .attempt-media, .attempt-media:has(.device.browser) { flex: 0 0 auto !important; height: auto !important; min-height: 0 !important; }
+    .attempt-media.media-row > * { flex-basis: auto !important; }
+  }
   /* closing: reflection laid out in two columns, then a contact block that asks for the conversation */
   .closing-banner { background: #10151B !important; border-top: 0 !important; }
   .closing-banner::after { display: none !important; }
