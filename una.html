@@ -841,6 +841,11 @@
   .attempt { gap: 48px !important; align-items: center !important; }
   .attempt .caption { margin-top: 12px !important; }
   @media (max-width: 760px) { .section { padding: 56px 0 !important; } .attempt { gap: 28px !important; } }
+  /* mobile: once text and image stack, flex-basis must not turn into a fixed height */
+  @media (max-width: 820px) {
+    .attempt > *, .attempt-text, .attempt-media, .attempt-media:has(.device.browser) { flex: 0 0 auto !important; height: auto !important; min-height: 0 !important; }
+    .attempt-media.media-row > * { flex-basis: auto !important; }
+  }
   /* closing: reflection laid out in two columns, then a contact block that asks for the conversation */
   .closing-banner { background: #10151B !important; border-top: 0 !important; }
   .closing-banner::after { display: none !important; }
