@@ -837,6 +837,10 @@
   .doc img { display: block; width: 100%; height: auto; }
   .hero-shot-wrap::after { content: 'FIG. 01 · datos de ejemplo'; }
   @media (max-width: 760px) { .doc { max-width: 260px; } }
+
+  /* ---- alignment: hero and step bar sit on the same left edge as the sections below ---- */
+  .hero-content, .hero-photo .strip { max-width: 1084px !important; }
+  @media (max-width: 760px) { .hero-photo { padding-left: 22px !important; padding-right: 22px !important; } }
 </style>
 
 
