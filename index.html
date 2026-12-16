@@ -156,51 +156,55 @@
     opacity: 0; animation: heroIn 1s ease 0.9s forwards;
   }
 
-  /* hero figure: A (wireframe, drawn) → B (the same screen, built and live) */
-  .hero-figure { position: relative; margin: 0; min-width: 0; width: 100%; max-width: 520px; margin-left: auto; aspect-ratio: 560 / 650; }
-  .hero-figure svg { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; }
-  .hero-wire { opacity: 0; animation: heroIn 1.1s ease 0.6s forwards; }
-  .wf-body { fill: rgba(241,240,233,0.025); stroke: rgba(241,240,233,0.7); stroke-width: 1.3; }
-  .wf-line { fill: none; stroke: rgba(241,240,233,0.55); stroke-width: 1; }
-  .wf-faint { fill: none; stroke: rgba(241,240,233,0.22); stroke-width: 1; }
-  .wf-solid { fill: rgba(241,240,233,0.55); }
-  .wf-card { fill: rgba(241,240,233,0.05); stroke: rgba(241,240,233,0.55); stroke-width: 1; stroke-dasharray: 4 3; }
-  .wf-fill { fill: rgba(241,240,233,0.3); }
-  .wf-fill-strong { fill: rgba(241,240,233,0.62); }
-  .wf-faint-fill { fill: rgba(241,240,233,0.12); }
-  .hero-built {
-    position: absolute; left: 53.6%; top: 13.8%; width: 40.9%; height: auto;
-    filter: drop-shadow(0 34px 48px rgba(0,0,0,0.55)) drop-shadow(0 4px 12px rgba(0,0,0,0.35));
-    opacity: 0; transform: translateY(16px); animation: heroIn 1s cubic-bezier(.2,.8,.2,1) 1.1s forwards;
-  }
-  .hero-fig-label {
-    position: absolute; top: 89%; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em;
-    text-transform: uppercase; color: rgba(241,240,233,0.5); white-space: nowrap;
-  }
-  .hero-fig-label.is-a { left: 8.9%; }
-  .hero-fig-label.is-b { left: 53.6%; color: var(--accent); }
-  .tech-dim { fill: none; stroke: var(--accent); stroke-width: 1; }
-  .tech-ext { fill: none; stroke: rgba(165,183,201,0.45); stroke-width: 0.8; }
-  .tech-lead { fill: none; stroke: var(--accent); stroke-width: 1; }
-  .tech-tick { fill: none; stroke: var(--accent); stroke-width: 1.2; }
-  .tech-dot { fill: var(--accent); }
-  .tech-num circle { fill: var(--ink); stroke: var(--accent); stroke-width: 1; }
-  .tech-num text, .tech-txt {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; fill: var(--accent);
-  }
-  .tech-num text { text-anchor: middle; dominant-baseline: central; }
+  /* hero figure: the same screen as wireframe and as built product, split by a draggable construction line */
+  .hero-figure { position: relative; margin: 0 0 0 auto; min-width: 0; width: 100%; max-width: 420px; opacity: 0; animation: heroIn 1s ease 0.5s forwards; }
+  .hx-stage { position: relative; width: min(62%, 270px); margin: 0 auto; aspect-ratio: 620 / 1289; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+  .hx-shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+  .hx-shot.is-active { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+  .hx-real { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 34px 48px rgba(0,0,0,0.55)) drop-shadow(0 4px 12px rgba(0,0,0,0.35)); pointer-events: none; -webkit-user-drag: none; }
+  .hx-wire { position: absolute; left: 3.487%; top: 1.676%; width: 93.026%; height: 96.647%; clip-path: inset(0 0 0 calc(var(--s) * 100%)); pointer-events: none; }
+  .hx-svg { display: block; width: 100%; height: 100%; }
+  .wx-bg { fill: #121922; stroke: rgba(241,240,233,0.35); stroke-width: 3; }
+  .wx-box, .wx-ico { fill: none; stroke: rgba(241,240,233,0.72); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .wx-ico { stroke: rgba(165,183,201,0.8); stroke-width: 3.5; }
+  .wx-txt { fill: rgba(165,183,201,0.42); transform-box: fill-box; transform-origin: left center; }
+  .wx-txt.big { fill: rgba(241,240,233,0.62); }
+  .hx-shot.is-drawing .wx-box, .hx-shot.is-drawing .wx-ico { animation: wxDraw .9s cubic-bezier(.6,0,.2,1) var(--d) both; }
+  .hx-shot.is-drawing .wx-txt { animation: wxBar .6s cubic-bezier(.6,0,.2,1) calc(var(--d) + .25s) both; }
+  @keyframes wxDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes wxBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hx-split { position: absolute; top: -5%; bottom: -5%; left: calc(3.837% + var(--s) * 92.326%); width: 0; border-left: 1px solid var(--accent); outline: none; z-index: 3; }
+  .hx-split::before, .hx-split::after { content: ''; position: absolute; left: -6px; width: 11px; border-top: 1px solid var(--accent); }
+  .hx-split::before { top: 0; } .hx-split::after { bottom: 0; }
+  .hx-handle { position: absolute; top: 50%; left: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--ink); border: 1px solid var(--accent); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45); transition: transform .2s ease; }
+  .hx-handle svg { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hx-stage:hover .hx-handle, .hx-split:focus-visible .hx-handle, .hx.is-dragging .hx-handle { transform: scale(1.12); }
+  .hx-split:focus-visible .hx-handle { box-shadow: 0 0 0 3px rgba(165,183,201,0.35); }
+  .hx-dim { position: absolute; left: 3.837%; width: 92.326%; bottom: -7.5%; text-align: center; border-top: 1px solid rgba(165,183,201,0.45); padding-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: rgba(165,183,201,0.75); }
+  .hx-dim::before, .hx-dim::after { content: ''; position: absolute; top: -5px; height: 9px; border-left: 1px solid rgba(165,183,201,0.6); }
+  .hx-dim::before { left: 0; } .hx-dim::after { right: 0; }
+  .hx-labels { display: flex; justify-content: space-between; gap: 12px; margin: 46px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .hx-built { color: var(--accent); } .hx-design { color: rgba(241,240,233,0.5); }
+  .hx-dom { display: none; } .hx-dom.is-active { display: inline; }
+  .hx-tabs { display: flex; gap: 6px; margin: 22px 0 0; border-top: 1px solid rgba(241,240,233,0.14); padding-top: 14px; }
+  .hx-tab { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 4px 8px; background: none; border: 0; border-bottom: 2px solid transparent; color: rgba(241,240,233,0.55); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+  .hx-tab:hover { color: var(--bg); }
+  .hx-tab.is-active { color: var(--bg); border-bottom-color: var(--accent); }
+  .hx-n { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--accent); }
+  .hx-tab:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .hx-hint { margin: 12px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(241,240,233,0.36); }
 
   @keyframes heroIn { to { opacity: 1; transform: none; } }
   @keyframes scrollCue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .hero-title, .hero-sub, .hero-proof, .hero-tools-line { animation: none; opacity: 1; transform: none; }
-    .hero-wire, .hero-built { animation: none; opacity: 1; transform: none; }
+    .hero-figure { animation: none; opacity: 1; }
     .hero-mark::after { animation: none; transform: rotate(-1.6deg); }
   }
   @media (max-width: 980px) and (min-width: 721px) {
     .hero { padding: 132px 36px 64px; }
     .hero-grid { grid-template-columns: 1fr; }
-    .hero-figure { margin: 56px 0 0; max-width: 460px; }
+    .hero-figure { margin: 56px 0 0; max-width: 420px; }
   }
 
   /* ---- case studies: one strong opener (ProfitPeek), the rest compact below ---- */
@@ -473,8 +477,9 @@
     .hero-proof-sep { display: none; }
     .hero-proof [data-i18n="hero.proof"] { flex-basis: 100%; padding-left: 17px; color: rgba(241,240,233,0.7); }
     .hero-tools-line { margin-top: 40px; }
-    .hero-figure { margin: 48px 0 0; max-width: 100%; }
-    .hero-fig-label { font-size: 9px; letter-spacing: 0.08em; }
+    .hero-figure { margin: 48px auto 0; max-width: 380px; }
+    .hx-labels { font-size: 9px; letter-spacing: 0.08em; }
+    .hx-tab { font-size: 12px; }
   }
 
   /* ---- site footer ---- */
@@ -628,77 +633,35 @@
       <p class="hero-proof"><span class="hero-proof-dot" aria-hidden="true"></span><span data-i18n="hero.role">Diseñadora de Producto e IA</span><span class="hero-proof-sep" aria-hidden="true">·</span><span data-i18n="hero.proof">Freelance · Remoto</span></p>
       <p class="hero-tools-line"><span data-i18n="hero.toolsAria">Herramientas</span>: Figma · Claude · Claude Code · Notion · Jira · Slack</p>
     </div>
-    <figure class="hero-figure" aria-hidden="true">
-      <svg viewBox="0 0 560 640" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="tick" viewBox="-5 -5 10 10" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
-            <path class="tech-tick" d="M-3.5 3.5 L3.5 -3.5"/>
-          </marker>
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M0 0 L10 5 L0 10 Z" fill="#A5B7C9"/>
-          </marker>
-        </defs>
-        <g class="hero-wire">
-        <rect class="wf-body" x="50" y="60" width="230" height="478" rx="34"/>
-        <rect class="wf-line" x="58" y="68" width="214" height="462" rx="27"/>
-        <rect class="wf-solid" x="138" y="76" width="54" height="15" rx="7.5"/>
-        <rect class="wf-fill" x="76" y="81" width="18" height="4" rx="2"/>
-        <rect class="wf-fill" x="226" y="81" width="26" height="4" rx="2"/>
-        <rect class="wf-fill" x="76" y="138" width="50" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="76" y="146" width="86" height="11" rx="2"/>
-        <rect class="wf-line" x="74" y="168" width="182" height="22" rx="11"/>
-        <rect class="wf-fill" x="146" y="171" width="36" height="16" rx="8"/>
-        <path class="wf-faint" d="M110 173 V185"/>
-        <path class="wf-faint" d="M218 173 V185"/>
-        <path class="wf-line" d="M84 201 l-4 4 l4 4 M246 201 l4 4 l-4 4"/>
-        <rect class="wf-fill" x="130" y="203" width="70" height="5" rx="2.5"/>
-        <rect class="wf-card" x="74" y="220" width="182" height="90" rx="9"/>
-        <rect class="wf-fill" x="86" y="232" width="46" height="3" rx="1.5"/>
-        <rect class="wf-fill-strong" x="86" y="242" width="92" height="16" rx="3"/>
-        <rect class="wf-fill" x="86" y="264" width="60" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="86" y="284" width="34" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="86" y="292" width="40" height="6" rx="2"/>
-        <rect class="wf-fill" x="142" y="284" width="34" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="142" y="292" width="40" height="6" rx="2"/>
-        <rect class="wf-fill" x="198" y="284" width="34" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="198" y="292" width="40" height="6" rx="2"/>
-        <rect class="wf-line" x="74" y="322" width="182" height="112" rx="9"/>
-        <rect class="wf-fill" x="86" y="340" width="56" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="232" y="340" width="12" height="3" rx="1.5"/>
-        <rect class="wf-faint-fill" x="86" y="348" width="158" height="3" rx="1.5"/>
-        <rect class="wf-fill-strong" x="86" y="348" width="80" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="86" y="368" width="56" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="232" y="368" width="12" height="3" rx="1.5"/>
-        <rect class="wf-faint-fill" x="86" y="376" width="158" height="3" rx="1.5"/>
-        <rect class="wf-fill-strong" x="86" y="376" width="79" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="86" y="396" width="56" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="232" y="396" width="12" height="3" rx="1.5"/>
-        <rect class="wf-faint-fill" x="86" y="404" width="158" height="3" rx="1.5"/>
-        <rect class="wf-fill-strong" x="86" y="404" width="4" height="3" rx="1.5"/>
-        <rect class="wf-fill" x="86" y="422" width="140" height="3" rx="1.5"/>
-        <path class="wf-faint" d="M58 480 H272"/>
-        <circle class="wf-line" cx="84" cy="500" r="5"/>
-        <circle class="wf-line" cx="120" cy="500" r="5"/>
-        <circle class="wf-line" cx="210" cy="500" r="5"/>
-        <circle class="wf-line" cx="246" cy="500" r="5"/>
-        <circle class="wf-line" cx="165" cy="498" r="14"/><path class="wf-line" d="M165 492 v12 M159 498 h12"/>
-        <rect class="wf-fill" x="130" y="522" width="70" height="3" rx="1.5"/>
-        <path class="tech-lead" d="M74 179 H34"/><circle class="tech-dot" cx="74" cy="179" r="2.5"/>
-        <g class="tech-num"><circle cx="22" cy="179" r="12"/><text x="22" y="179">01</text></g>
-        <path class="tech-lead" d="M74 265 H34"/><circle class="tech-dot" cx="74" cy="265" r="2.5"/>
-        <g class="tech-num"><circle cx="22" cy="265" r="12"/><text x="22" y="265">02</text></g>
-        <path class="tech-lead" d="M151 498 H34"/><circle class="tech-dot" cx="151" cy="498" r="2.5"/>
-        <g class="tech-num"><circle cx="22" cy="498" r="12"/><text x="22" y="498">03</text></g>
-        <path class="tech-ext" d="M50 542 V560 M280 542 V560"/>
-        <path class="tech-dim" d="M50 554 H280" marker-start="url(#tick)" marker-end="url(#tick)"/>
-        <text class="tech-txt" x="165" y="572" text-anchor="middle">393 pt</text>
-        <path class="tech-dim" d="M165 52 V30 H414 V86" marker-end="url(#arrow)"/>
-        <rect x="238" y="22" width="104" height="16" fill="#10151B"/><text class="tech-txt" x="290" y="34" text-anchor="middle">CLAUDE CODE</text>
-        </g>
-      </svg>
-      <img class="hero-built" src="./assets/profitpeek/pp-analisis-iphone.webp" alt="" width="620" height="1289">
-      <figcaption class="hero-fig-label is-a" data-i18n="fig.a">A · Diseño, wireframe</figcaption>
-      <figcaption class="hero-fig-label is-b" data-i18n="fig.b">B · Construido, profitpeek.site</figcaption>
+    <figure class="hero-figure hx" data-i18n-aria="hero.fig.aria" aria-label="Diseño y resultado, lado a lado">
+      <div class="hx-stage" style="--s:.5">
+        <div class="hx-shot is-active" data-p="pp">
+          <img class="hx-real" src="./assets/profitpeek/pp-analisis-iphone.webp" alt="Pantalla de análisis de ProfitPeek" data-i18n-alt="hero.fig.alt.pp" width="620" height="1289">
+          <div class="hx-wire"><svg class="hx-svg" viewBox="0 0 1179 2556" preserveAspectRatio="none" aria-hidden="true"><rect class="wx-bg" x="0" y="0" width="1179" height="2556" rx="165"/><rect class="wx-box" x="0" y="194" width="1179" height="2230" rx="36" pathLength="1" style="--d:0.07s"/><rect class="wx-box" x="17" y="198" width="1147" height="2062" rx="36" pathLength="1" style="--d:0.07s"/><rect class="wx-box" x="74" y="1388" width="1032" height="603" rx="36" pathLength="1" style="--d:0.49s"/><rect class="wx-box" x="71" y="787" width="1037" height="545" rx="36" pathLength="1" style="--d:0.28s"/><rect class="wx-box" x="69" y="447" width="1040" height="168" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="670" y="451" width="435" height="160" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="74" y="451" width="434" height="160" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="398" y="30" width="382" height="118" rx="36" pathLength="1" style="--d:0.01s"/><rect class="wx-box" x="496" y="463" width="187" height="137" rx="36" pathLength="1" style="--d:0.16s"/><circle class="wx-box" cx="589" cy="2329" r="79" pathLength="1" style="--d:0.79s"/><circle class="wx-ico" cx="589" cy="2329" r="22" pathLength="1" style="--d:0.81s"/><circle class="wx-ico" cx="1035" cy="2311" r="22" pathLength="1" style="--d:0.80s"/><circle class="wx-ico" cx="388" cy="2311" r="21" pathLength="1" style="--d:0.81s"/><circle class="wx-ico" cx="143" cy="2310" r="20" pathLength="1" style="--d:0.81s"/><circle class="wx-ico" cx="792" cy="2312" r="19" pathLength="1" style="--d:0.81s"/><circle class="wx-ico" cx="473" cy="1241" r="17" pathLength="1" style="--d:0.43s"/><rect class="wx-txt" x="124" y="1910" width="871" height="18" rx="9" style="--d:0.67s"/><rect class="wx-txt" x="123" y="1446" width="457" height="19" rx="9" style="--d:0.51s"/><rect class="wx-txt big" x="133" y="935" width="209" height="40" rx="20" style="--d:0.32s"/><rect class="wx-txt" x="85" y="338" width="269" height="27" rx="13" style="--d:0.11s"/><rect class="wx-txt big" x="345" y="943" width="179" height="36" rx="18" style="--d:0.32s"/><rect class="wx-txt" x="122" y="1699" width="469" height="12" rx="6" style="--d:0.60s"/><rect class="wx-txt" x="122" y="1590" width="469" height="12" rx="6" style="--d:0.56s"/><rect class="wx-txt" x="133" y="1034" width="389" height="13" rx="6" style="--d:0.36s"/><rect class="wx-txt" x="125" y="1652" width="300" height="16" rx="8" style="--d:0.58s"/><rect class="wx-txt" x="448" y="676" width="281" height="16" rx="8" style="--d:0.23s"/><rect class="wx-txt" x="834" y="79" width="218" height="18" rx="9" style="--d:0.02s"/><rect class="wx-txt" x="130" y="861" width="297" height="13" rx="6" style="--d:0.30s"/><rect class="wx-txt" x="132" y="1232" width="183" height="19" rx="9" style="--d:0.43s"/><rect class="wx-txt" x="387" y="2520" width="405" height="10" rx="5" style="--d:0.89s"/><rect class="wx-txt" x="87" y="280" width="259" height="13" rx="6" style="--d:0.10s"/><rect class="wx-txt" x="122" y="1543" width="195" height="16" rx="8" style="--d:0.54s"/><rect class="wx-txt" x="915" y="500" width="172" height="17" rx="8" style="--d:0.17s"/><rect class="wx-txt" x="124" y="1759" width="185" height="13" rx="6" style="--d:0.62s"/><rect class="wx-txt" x="450" y="1175" width="181" height="13" rx="6" style="--d:0.41s"/><rect class="wx-txt" x="925" y="551" width="145" height="14" rx="7" style="--d:0.19s"/><rect class="wx-txt" x="767" y="1177" width="119" height="16" rx="8" style="--d:0.41s"/><rect class="wx-txt" x="745" y="524" width="103" height="17" rx="8" style="--d:0.18s"/><rect class="wx-txt" x="176" y="81" width="94" height="18" rx="9" style="--d:0.02s"/><rect class="wx-txt" x="315" y="2372" width="143" height="11" rx="5" style="--d:0.83s"/><rect class="wx-txt" x="323" y="526" width="124" height="12" rx="6" style="--d:0.18s"/><rect class="wx-txt" x="132" y="1175" width="110" height="13" rx="6" style="--d:0.41s"/><rect class="wx-txt" x="766" y="1234" width="88" height="15" rx="7" style="--d:0.43s"/><rect class="wx-txt" x="744" y="2372" width="97" height="11" rx="5" style="--d:0.83s"/><rect class="wx-txt" x="980" y="1542" width="76" height="13" rx="6" style="--d:0.54s"/><rect class="wx-txt" x="980" y="1650" width="76" height="13" rx="6" style="--d:0.58s"/><rect class="wx-txt" x="108" y="2371" width="73" height="11" rx="5" style="--d:0.83s"/><rect class="wx-txt" x="558" y="526" width="63" height="12" rx="6" style="--d:0.18s"/><rect class="wx-txt" x="1000" y="1759" width="56" height="13" rx="6" style="--d:0.62s"/><rect class="wx-txt" x="155" y="524" width="52" height="13" rx="6" style="--d:0.18s"/><rect class="wx-txt" x="1006" y="2370" width="57" height="12" rx="6" style="--d:0.83s"/></svg></div>
+        </div>
+        <div class="hx-shot" data-p="dj">
+          <img class="hx-real" src="./assets/fraudj/dj-formular-iphone.webp" alt="Primer paso del formulario de reserva de Frau DJ" data-i18n-alt="hero.fig.alt.dj" width="620" height="1289" loading="lazy">
+          <div class="hx-wire"><svg class="hx-svg" viewBox="0 0 1179 2556" preserveAspectRatio="none" aria-hidden="true"><rect class="wx-bg" x="0" y="0" width="1179" height="2556" rx="165"/><rect class="wx-box" x="606" y="1244" width="516" height="343" rx="36" pathLength="1" style="--d:0.44s"/><rect class="wx-box" x="56" y="1244" width="516" height="343" rx="36" pathLength="1" style="--d:0.44s"/><rect class="wx-box" x="606" y="866" width="516" height="343" rx="36" pathLength="1" style="--d:0.30s"/><rect class="wx-box" x="56" y="866" width="516" height="343" rx="36" pathLength="1" style="--d:0.30s"/><rect class="wx-box" x="398" y="30" width="382" height="118" rx="36" pathLength="1" style="--d:0.01s"/><rect class="wx-box" x="269" y="602" width="312" height="101" rx="36" pathLength="1" style="--d:0.21s"/><rect class="wx-box" x="60" y="604" width="179" height="98" rx="36" pathLength="1" style="--d:0.21s"/><rect class="wx-box" x="613" y="602" width="165" height="101" rx="36" pathLength="1" style="--d:0.21s"/><circle class="wx-box" cx="1074" cy="267" r="73" pathLength="1" style="--d:0.07s"/><circle class="wx-ico" cx="95" cy="653" r="32" pathLength="1" style="--d:0.21s"/><circle class="wx-ico" cx="157" cy="1343" r="34" pathLength="1" style="--d:0.46s"/><circle class="wx-ico" cx="708" cy="968" r="33" pathLength="1" style="--d:0.33s"/><circle class="wx-ico" cx="157" cy="965" r="31" pathLength="1" style="--d:0.33s"/><circle class="wx-ico" cx="708" cy="1337" r="29" pathLength="1" style="--d:0.46s"/><circle class="wx-ico" cx="1074" cy="267" r="16" pathLength="1" style="--d:0.09s"/><rect class="wx-txt" x="56" y="766" width="892" height="20" rx="10" style="--d:0.27s"/><rect class="wx-txt" x="56" y="1821" width="344" height="20" rx="10" style="--d:0.64s"/><rect class="wx-txt" x="658" y="1123" width="275" height="23" rx="11" style="--d:0.39s"/><rect class="wx-txt" x="109" y="1499" width="304" height="19" rx="9" style="--d:0.52s"/><rect class="wx-txt" x="109" y="1121" width="214" height="19" rx="9" style="--d:0.39s"/><rect class="wx-txt" x="834" y="79" width="218" height="18" rx="9" style="--d:0.02s"/><rect class="wx-txt" x="656" y="1499" width="206" height="19" rx="9" style="--d:0.52s"/><rect class="wx-txt" x="387" y="2520" width="405" height="10" rx="5" style="--d:0.89s"/><rect class="wx-txt" x="211" y="1742" width="180" height="13" rx="6" style="--d:0.61s"/><rect class="wx-txt" x="223" y="262" width="156" height="13" rx="6" style="--d:0.09s"/><rect class="wx-txt" x="233" y="462" width="145" height="12" rx="6" style="--d:0.16s"/><rect class="wx-txt" x="176" y="81" width="94" height="18" rx="9" style="--d:0.02s"/><rect class="wx-txt" x="61" y="262" width="129" height="13" rx="6" style="--d:0.09s"/><rect class="wx-txt" x="54" y="1741" width="126" height="13" rx="6" style="--d:0.61s"/><rect class="wx-txt" x="729" y="652" width="44" height="10" rx="5" style="--d:0.23s"/><rect class="wx-txt" x="541" y="608" width="43" height="10" rx="5" style="--d:0.21s"/><rect class="wx-txt" x="617" y="688" width="45" height="10" rx="5" style="--d:0.24s"/><rect class="wx-txt" x="318" y="687" width="41" height="10" rx="5" style="--d:0.24s"/><rect class="wx-txt" x="391" y="687" width="40" height="10" rx="5" style="--d:0.24s"/><rect class="wx-txt" x="391" y="608" width="39" height="10" rx="5" style="--d:0.21s"/><rect class="wx-txt" x="318" y="608" width="39" height="10" rx="5" style="--d:0.21s"/><rect class="wx-txt" x="273" y="608" width="39" height="10" rx="5" style="--d:0.21s"/><rect class="wx-txt" x="720" y="641" width="32" height="10" rx="5" style="--d:0.23s"/><rect class="wx-txt" x="293" y="625" width="24" height="10" rx="5" style="--d:0.22s"/></svg></div>
+        </div>
+        <div class="hx-shot" data-p="st">
+          <img class="hx-real" src="./assets/stone/stone-estadisticas-iphone.webp" alt="Pantalla de estadísticas de la app interna de pedidos" data-i18n-alt="hero.fig.alt.st" width="620" height="1289" loading="lazy">
+          <div class="hx-wire"><svg class="hx-svg" viewBox="0 0 1179 2556" preserveAspectRatio="none" aria-hidden="true"><rect class="wx-bg" x="0" y="0" width="1179" height="2556" rx="165"/><rect class="wx-box" x="47" y="1338" width="1084" height="910" rx="36" pathLength="1" style="--d:0.47s"/><rect class="wx-box" x="44" y="740" width="533" height="283" rx="36" pathLength="1" style="--d:0.26s"/><rect class="wx-box" x="604" y="743" width="527" height="271" rx="36" pathLength="1" style="--d:0.26s"/><rect class="wx-box" x="786" y="1045" width="345" height="251" rx="36" pathLength="1" style="--d:0.37s"/><rect class="wx-box" x="47" y="1045" width="345" height="251" rx="36" pathLength="1" style="--d:0.37s"/><rect class="wx-box" x="417" y="1045" width="344" height="251" rx="36" pathLength="1" style="--d:0.37s"/><rect class="wx-box" x="603" y="569" width="510" height="126" rx="36" pathLength="1" style="--d:0.20s"/><rect class="wx-box" x="66" y="569" width="510" height="125" rx="36" pathLength="1" style="--d:0.20s"/><rect class="wx-box" x="398" y="30" width="382" height="118" rx="36" pathLength="1" style="--d:0.01s"/><rect class="wx-box" x="64" y="451" width="197" height="96" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="703" y="451" width="199" height="95" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="917" y="451" width="198" height="95" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="490" y="451" width="198" height="95" rx="36" pathLength="1" style="--d:0.16s"/><rect class="wx-box" x="277" y="451" width="198" height="95" rx="36" pathLength="1" style="--d:0.16s"/><circle class="wx-ico" cx="589" cy="2387" r="23" pathLength="1" style="--d:0.83s"/><circle class="wx-ico" cx="355" cy="2386" r="19" pathLength="1" style="--d:0.83s"/><circle class="wx-ico" cx="1062" cy="2386" r="19" pathLength="1" style="--d:0.83s"/><circle class="wx-ico" cx="824" cy="2386" r="19" pathLength="1" style="--d:0.83s"/><circle class="wx-ico" cx="117" cy="2386" r="17" pathLength="1" style="--d:0.83s"/><circle class="wx-ico" cx="840" cy="1165" r="18" pathLength="1" style="--d:0.40s"/><circle class="wx-ico" cx="667" cy="631" r="16" pathLength="1" style="--d:0.21s"/><rect class="wx-txt" x="65" y="243" width="318" height="27" rx="13" style="--d:0.08s"/><rect class="wx-txt big" x="63" y="477" width="198" height="43" rx="21" style="--d:0.16s"/><rect class="wx-txt" x="650" y="865" width="380" height="22" rx="11" style="--d:0.30s"/><rect class="wx-txt" x="95" y="865" width="382" height="22" rx="11" style="--d:0.30s"/><rect class="wx-txt" x="744" y="1409" width="338" height="19" rx="9" style="--d:0.49s"/><rect class="wx-txt" x="99" y="1447" width="398" height="15" rx="7" style="--d:0.51s"/><rect class="wx-txt" x="377" y="2179" width="423" height="13" rx="6" style="--d:0.76s"/><rect class="wx-txt" x="65" y="325" width="304" height="17" rx="8" style="--d:0.11s"/><rect class="wx-txt" x="711" y="625" width="271" height="17" rx="8" style="--d:0.22s"/><rect class="wx-txt" x="834" y="79" width="218" height="18" rx="9" style="--d:0.02s"/><rect class="wx-txt" x="880" y="279" width="193" height="19" rx="9" style="--d:0.09s"/><rect class="wx-txt" x="387" y="2520" width="405" height="10" rx="5" style="--d:0.89s"/><rect class="wx-txt" x="845" y="1464" width="236" height="13" rx="6" style="--d:0.51s"/><rect class="wx-txt" x="110" y="623" width="180" height="15" rx="7" style="--d:0.22s"/><rect class="wx-txt" x="818" y="1098" width="248" height="10" rx="5" style="--d:0.38s"/><rect class="wx-txt" x="450" y="1154" width="99" height="23" rx="11" style="--d:0.40s"/><rect class="wx-txt" x="99" y="1406" width="162" height="14" rx="7" style="--d:0.49s"/><rect class="wx-txt" x="947" y="493" width="138" height="13" rx="6" style="--d:0.17s"/><rect class="wx-txt" x="176" y="81" width="94" height="18" rx="9" style="--d:0.02s"/><rect class="wx-txt" x="95" y="806" width="155" height="11" rx="5" style="--d:0.28s"/><rect class="wx-txt" x="80" y="1098" width="120" height="10" rx="5" style="--d:0.38s"/><rect class="wx-txt" x="746" y="942" width="93" height="13" rx="6" style="--d:0.33s"/><rect class="wx-txt" x="192" y="942" width="93" height="13" rx="6" style="--d:0.33s"/><rect class="wx-txt" x="450" y="1230" width="104" height="12" rx="6" style="--d:0.43s"/><rect class="wx-txt" x="820" y="1230" width="102" height="12" rx="6" style="--d:0.43s"/><rect class="wx-txt" x="1012" y="2451" width="99" height="12" rx="6" style="--d:0.86s"/><rect class="wx-txt" x="81" y="1231" width="101" height="11" rx="5" style="--d:0.43s"/><rect class="wx-txt" x="777" y="2451" width="96" height="12" rx="6" style="--d:0.86s"/><rect class="wx-txt" x="542" y="2451" width="95" height="12" rx="6" style="--d:0.86s"/><rect class="wx-txt" x="763" y="493" width="81" height="13" rx="6" style="--d:0.17s"/><rect class="wx-txt" x="450" y="1098" width="91" height="10" rx="5" style="--d:0.38s"/><rect class="wx-txt" x="78" y="2452" width="80" height="11" rx="5" style="--d:0.86s"/><rect class="wx-txt" x="315" y="2451" width="76" height="12" rx="6" style="--d:0.86s"/><rect class="wx-txt" x="650" y="940" width="77" height="11" rx="5" style="--d:0.33s"/><rect class="wx-txt" x="96" y="941" width="76" height="11" rx="5" style="--d:0.33s"/><rect class="wx-txt" x="562" y="493" width="54" height="13" rx="6" style="--d:0.17s"/><rect class="wx-txt" x="348" y="493" width="54" height="13" rx="6" style="--d:0.17s"/><rect class="wx-txt" x="650" y="806" width="63" height="11" rx="5" style="--d:0.28s"/><rect class="wx-txt" x="1024" y="2102" width="49" height="12" rx="6" style="--d:0.74s"/><rect class="wx-txt" x="690" y="2103" width="49" height="11" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="941" y="2103" width="47" height="11" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="610" y="2103" width="42" height="11" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="274" y="2102" width="46" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="191" y="2102" width="45" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="526" y="2102" width="44" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="776" y="2102" width="43" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="443" y="2102" width="42" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="359" y="2102" width="42" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="109" y="2102" width="42" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="864" y="2102" width="34" height="10" rx="5" style="--d:0.74s"/><rect class="wx-txt" x="1034" y="625" width="29" height="10" rx="5" style="--d:0.22s"/><rect class="wx-txt" x="498" y="625" width="28" height="10" rx="5" style="--d:0.22s"/></svg></div>
+        </div>
+        <div class="hx-split" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-i18n-aria="hero.fig.slider" aria-label="Línea entre diseño y resultado">
+          <span class="hx-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+        </div>
+        <span class="hx-dim" aria-hidden="true">393 pt</span>
+      </div>
+      <div class="hx-labels" aria-hidden="true">
+        <span class="hx-built"><span data-i18n="hero.fig.built">Construido</span> · <span class="hx-dom is-active" data-p="pp">profitpeek.site</span><span class="hx-dom" data-p="dj">fraudj.ch</span><span class="hx-dom" data-p="st" data-i18n="hero.fig.internal">app interna</span></span>
+        <span class="hx-design" data-i18n="hero.fig.design">Diseño · wireframe</span>
+      </div>
+      <div class="hx-tabs" role="tablist" data-i18n-aria="hero.fig.tabs" aria-label="Proyectos">
+        <button class="hx-tab is-active" type="button" role="tab" aria-selected="true" data-p="pp"><span class="hx-n">01</span>ProfitPeek</button>
+        <button class="hx-tab" type="button" role="tab" aria-selected="false" data-p="dj"><span class="hx-n">02</span>Frau DJ</button>
+        <button class="hx-tab" type="button" role="tab" aria-selected="false" data-p="st"><span class="hx-n">03</span>Stone Art Precision</button>
+      </div>
+      <p class="hx-hint" data-i18n="hero.fig.hint">Arrastra la línea para comparar</p>
     </figure>
   </div>
 </section>
@@ -993,8 +956,16 @@
         'hero.title': 'Diseño productos. Y luego los construyo <span class="hero-mark">yo misma</span>, con IA.',
         'hero.lead': 'Sin mockups, sin traspasos. De la idea al producto funcionando, con Claude Code.',
         'hero.proof': 'Freelance · Remoto',
-        'fig.a': 'A · Diseño, wireframe',
-        'fig.b': 'B · Construido, profitpeek.site',
+        'hero.fig.aria': 'Diseño y resultado, lado a lado',
+        'hero.fig.slider': 'Línea entre diseño y resultado',
+        'hero.fig.tabs': 'Proyectos',
+        'hero.fig.built': 'Construido',
+        'hero.fig.design': 'Diseño · wireframe',
+        'hero.fig.internal': 'app interna',
+        'hero.fig.hint': 'Arrastra la línea para comparar',
+        'hero.fig.alt.pp': 'Pantalla de análisis de ProfitPeek',
+        'hero.fig.alt.dj': 'Primer paso del formulario de reserva de Frau DJ',
+        'hero.fig.alt.st': 'Pantalla de estadísticas de la app interna de pedidos',
         'hero.toolsAria': 'Herramientas',
         'hero.scroll': 'Conóceme',
         'cases.h2': 'Casos de estudio',
@@ -1082,8 +1053,16 @@
         'hero.title': 'I design products. Then I build them <span class="hero-mark">myself</span>, with AI.',
         'hero.lead': 'No mockups, no handoffs. From idea to working product, with Claude Code.',
         'hero.proof': 'Freelance · Remote',
-        'fig.a': 'A · Design, wireframe',
-        'fig.b': 'B · Built, profitpeek.site',
+        'hero.fig.aria': 'Design and result, side by side',
+        'hero.fig.slider': 'Line between design and result',
+        'hero.fig.tabs': 'Projects',
+        'hero.fig.built': 'Built',
+        'hero.fig.design': 'Design · wireframe',
+        'hero.fig.internal': 'internal app',
+        'hero.fig.hint': 'Drag the line to compare',
+        'hero.fig.alt.pp': 'ProfitPeek analysis screen',
+        'hero.fig.alt.dj': 'First step of the Frau DJ booking form',
+        'hero.fig.alt.st': 'Statistics screen of the internal orders app',
         'hero.toolsAria': 'Tools',
         'hero.scroll': 'Meet me',
         'cases.h2': 'Case studies',
@@ -1239,6 +1218,54 @@
       applyLang(window.__portfolioLang);
     }
     bindAbout();
+  })();
+
+  // hero: design -> build comparison (drag the line, switch projects; plays once through)
+  (function () {
+    var fig = document.querySelector('.hx'); if (!fig) return;
+    var stage = fig.querySelector('.hx-stage'), split = fig.querySelector('.hx-split');
+    var shots = [].slice.call(fig.querySelectorAll('.hx-shot')), tabs = [].slice.call(fig.querySelectorAll('.hx-tab'));
+    var doms = [].slice.call(fig.querySelectorAll('.hx-dom'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, s = 0.5, auto = !reduce, timer = null, raf = null, visible = true, played = 0;
+    function setS(v) { s = Math.max(0, Math.min(1, v)); stage.style.setProperty('--s', s.toFixed(4)); split.setAttribute('aria-valuenow', Math.round(s * 100)); }
+    function sweep(to, ms, done) {
+      cancelAnimationFrame(raf); var from = s, t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+        setS(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); else if (done) done(); })(t0);
+    }
+    function stopAuto() { auto = false; clearTimeout(timer); }
+    function show(i, animate) {
+      cur = i; clearTimeout(timer); cancelAnimationFrame(raf);
+      shots.forEach(function (el, k) { el.classList.toggle('is-active', k === i); el.classList.remove('is-drawing'); });
+      tabs.forEach(function (el, k) { el.classList.toggle('is-active', k === i); el.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      doms.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
+      var img = shots[i].querySelector('img'); if (img.loading === 'lazy') img.loading = 'eager';
+      if (!animate || reduce) { setS(0.5); return; }
+      setS(0); void shots[i].offsetWidth; shots[i].classList.add('is-drawing');
+      timer = setTimeout(function () { sweep(0.5, 1300, next); }, 1500);
+    }
+    function next() {
+      if (!auto) return;
+      timer = setTimeout(function () {
+        if (!auto) return;
+        if (!visible) { next(); return; }
+        played++; if (played >= shots.length) { stopAuto(); show(0, true); return; }
+        show((cur + 1) % shots.length, true);
+      }, 3200);
+    }
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { stopAuto(); show(k, true); }); });
+    function fromEvent(e) { var r = stage.getBoundingClientRect(), L = r.left + r.width * 0.03837, W = r.width * 0.92326; setS((e.clientX - L) / W); }
+    var dragging = false;
+    stage.addEventListener('pointerdown', function (e) { stopAuto(); cancelAnimationFrame(raf); clearTimeout(timer); dragging = true; fig.classList.add('is-dragging'); stage.setPointerCapture(e.pointerId); fromEvent(e); });
+    stage.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { stage.addEventListener(ev, function () { dragging = false; fig.classList.remove('is-dragging'); }); });
+    split.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: -0.05, ArrowRight: 0.05, Home: -1, End: 1 }[e.key]; if (d === undefined) return;
+      e.preventDefault(); stopAuto(); cancelAnimationFrame(raf); clearTimeout(timer); setS(Math.abs(d) === 1 ? (d < 0 ? 0 : 1) : s + d);
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(fig);
+    show(0, true);
   })();
 </script>
 </body>
