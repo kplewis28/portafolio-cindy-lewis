@@ -888,6 +888,8 @@
   .hero-photo h1 { font-size: clamp(36px, 4.2vw, 62px) !important; max-width: 18ch; }
   .hero-photo .lede strong { color: var(--paper) !important; background: linear-gradient(transparent 62%, rgba(165,183,201,0.35) 62%) !important; }
   @media (max-width: 860px) { .hero-text { flex-basis: auto !important; } }
+  .shot.browser-shot { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: hidden; }
+  .shot.browser-shot img { border-radius: 0; }
   /* NAV INK: same dark bar as the home hero, on every page */
   .navbar { background: #10151B !important; border-bottom: 1px solid rgba(241,240,233,0.08) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .navbar > a > div:first-child { color: #F1F0E9 !important; }
@@ -1027,7 +1029,7 @@
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/formulario-crear-agente.png" alt="Pantalla &quot;Customize Your Own Agent&quot; del primer formulario para crear agentes de Edgen AI, con campos de nombre, imagen, voz, objetivo, mensaje de apertura, base de conocimiento y acciones" data-i18n-alt="a1.alt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/formulario-crear-agente-browser.webp" alt="Pantalla &quot;Customize Your Own Agent&quot; del primer formulario para crear agentes de Edgen AI, con campos de nombre, imagen, voz, objetivo, mensaje de apertura, base de conocimiento y acciones" data-i18n-alt="a1.alt"></div>
           <p class="caption" data-i18n="a1.cap">El primer formulario para crear agentes, de cuando el producto se llamaba "Edgen AI": nombre, imagen, voz, objetivo y mensaje de apertura, todo como texto libre.</p>
         </div>
       </div>
@@ -1049,7 +1051,7 @@
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/canvas-flujo-nodos.png" alt="Canvas de flujo nodo por nodo con los nodos Start, Agent Support, Search Directions y Get Chicken Menu conectados, y un menú de Tools en la parte inferior" data-i18n-alt="a2.alt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/canvas-flujo-nodos-browser.webp" alt="Canvas de flujo nodo por nodo con los nodos Start, Agent Support, Search Directions y Get Chicken Menu conectados, y un menú de Tools en la parte inferior" data-i18n-alt="a2.alt"></div>
           <p class="caption" data-i18n="a2.cap">El canvas nodo por nodo: cada paso del agente (Agent Support, Search Directions, Get Chicken Menu) era un nodo conectado con sus propias herramientas.</p>
         </div>
       </div>
@@ -1070,7 +1072,7 @@
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/chat-guiado-entrenar-voz.png" alt="Chat guiado de Edgen AI entrenando una voz, con reproductor de audio, calificación por estrellas y un campo para escribir feedback y mejorar la calidad" data-i18n-alt="a3.alt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/chat-guiado-entrenar-voz-browser.webp" alt="Chat guiado de Edgen AI entrenando una voz, con reproductor de audio, calificación por estrellas y un campo para escribir feedback y mejorar la calidad" data-i18n-alt="a3.alt"></div>
           <p class="caption" data-i18n="a3.cap">El chat guiado entrenando y pidiendo calificar la voz generada, parte del flujo conversacional de creación del agente.</p>
         </div>
       </div>
@@ -1093,11 +1095,11 @@
       <div class="attempt-media">
         <div class="media">
           <p class="mock-label"><span class="dot"></span><span data-i18n="a4.mock1.label">Conversación real de creación</span></p>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/conversacion-creacion-agente-full.png" alt="Conversación real de creación en Tangering, de principio a fin: Tangering pregunta qué proceso automatizar, el usuario pide un agente que confirme entregas y disponibilidad con clientes, elige que el agente llame por teléfono, y Tangering propone la voz Sofía (cálida y empática) con un botón para confirmarla" data-i18n-alt="a4.convAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/conversacion-creacion-agente-full-browser.webp" alt="Conversación real de creación en Tangering, de principio a fin: Tangering pregunta qué proceso automatizar, el usuario pide un agente que confirme entregas y disponibilidad con clientes, elige que el agente llame por teléfono, y Tangering propone la voz Sofía (cálida y empática) con un botón para confirmarla" data-i18n-alt="a4.convAlt"></div>
         </div>
         <div class="media">
           <p class="mock-label"><span class="dot"></span><span data-i18n="a4.mock2.label">Resultado: resumen de "Julieta"</span></p>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/julieta-resumen-confirmacion.png" alt="Pantalla de resumen del agente Julieta: canal, voz, tipo, objetivo, flujo de la conversación en 4 pasos, información que recibe y captura, capacidades y tono, con opción de confirmar o cambiar algo" data-i18n-alt="a4.summaryAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/julieta-resumen-confirmacion-browser.webp" alt="Pantalla de resumen del agente Julieta: canal, voz, tipo, objetivo, flujo de la conversación en 4 pasos, información que recibe y captura, capacidades y tono, con opción de confirmar o cambiar algo" data-i18n-alt="a4.summaryAlt"></div>
         </div>
         <p class="caption" data-i18n="a4.cap">Conversación real del constructor de agentes, desde la primera pregunta hasta el resumen final antes de crear el agente.</p>
         <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
@@ -1121,7 +1123,7 @@
         <span class="audit-dot">1</span>
         <div class="audit-step-body">
           <span class="audit-step-label"><span class="audit-step-num">01.</span> <span data-i18n="audit.nav.prompt">Prompt</span></span>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/editor-tab-prompt.png" alt="Editor de Julieta, tab Prompt: prompt principal, saludo inicial, variables en contexto y el Copiloto de Flujos disponible a la derecha" data-i18n-alt="audit.promptAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/editor-tab-prompt-browser.webp" alt="Editor de Julieta, tab Prompt: prompt principal, saludo inicial, variables en contexto y el Copiloto de Flujos disponible a la derecha" data-i18n-alt="audit.promptAlt"></div>
           <p class="caption" data-i18n="audit.promptCap">Prompt principal, saludo inicial y variables detectadas, con el Copiloto de Flujos siempre disponible para ajustar todo en lenguaje natural.</p>
         </div>
       </div>
@@ -1129,7 +1131,7 @@
         <span class="audit-dot">2</span>
         <div class="audit-step-body">
           <span class="audit-step-label"><span class="audit-step-num">02.</span> <span data-i18n="audit.nav.tools">Tools</span></span>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/editor-tab-tools-1.png" alt="Tab Tools del editor de Julieta: herramientas conectadas (CRM, base de conocimiento, IA, sistema de escalamiento) con endpoint y autenticación" data-i18n-alt="audit.toolsAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/editor-tab-tools-1-browser.webp" alt="Tab Tools del editor de Julieta: herramientas conectadas (CRM, base de conocimiento, IA, sistema de escalamiento) con endpoint y autenticación" data-i18n-alt="audit.toolsAlt"></div>
           <p class="caption" data-i18n="audit.toolsCap">Herramientas conectadas (CRM, base de conocimiento, IA, sistema de escalamiento) con su endpoint y autenticación.</p>
         </div>
       </div>
@@ -1137,7 +1139,7 @@
         <span class="audit-dot">3</span>
         <div class="audit-step-body">
           <span class="audit-step-label"><span class="audit-step-num">03.</span> <span data-i18n="audit.nav.models">Modelos</span></span>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/editor-tab-modelos.png" alt="Tab Modelos del editor de Julieta: proveedor y modelo de IA, temperatura, esfuerzo de razonamiento y tokens máximos" data-i18n-alt="audit.modelsAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/editor-tab-modelos-browser.webp" alt="Tab Modelos del editor de Julieta: proveedor y modelo de IA, temperatura, esfuerzo de razonamiento y tokens máximos" data-i18n-alt="audit.modelsAlt"></div>
           <p class="caption" data-i18n="audit.modelsCap">Proveedor y modelo de IA, temperatura, esfuerzo de razonamiento y tokens máximos.</p>
         </div>
       </div>
@@ -1145,7 +1147,7 @@
         <span class="audit-dot">4</span>
         <div class="audit-step-body">
           <span class="audit-step-label"><span class="audit-step-num">04.</span> <span data-i18n="audit.nav.knowledge">Conocimiento</span></span>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/editor-tab-conocimiento.png" alt="Tab Conocimiento del editor de Julieta: bases de conocimiento conectadas con su número de documentos y estado" data-i18n-alt="audit.knowledgeAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/editor-tab-conocimiento-browser.webp" alt="Tab Conocimiento del editor de Julieta: bases de conocimiento conectadas con su número de documentos y estado" data-i18n-alt="audit.knowledgeAlt"></div>
           <p class="caption" data-i18n="audit.knowledgeCap">Bases de conocimiento conectadas, con su número de documentos y estado.</p>
         </div>
       </div>
@@ -1153,7 +1155,7 @@
         <span class="audit-dot">5</span>
         <div class="audit-step-body">
           <span class="audit-step-label"><span class="audit-step-num">05.</span> <span data-i18n="audit.nav.config">Config</span></span>
-          <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/editor-tab-config.png" alt="Tab Config del editor de Julieta: configuración avanzada con sonidos de fondo, mensajes de empuje y frases para mejorar la detección" data-i18n-alt="audit.configAlt"></div>
+          <div class="shot browser-shot"><img src="./assets/tangering/editor-tab-config-browser.webp" alt="Tab Config del editor de Julieta: configuración avanzada con sonidos de fondo, mensajes de empuje y frases para mejorar la detección" data-i18n-alt="audit.configAlt"></div>
           <p class="caption" data-i18n="audit.configCap">Configuración avanzada: sonidos de fondo, frases de espera y frases para mejorar la detección.</p>
         </div>
       </div>
@@ -1178,7 +1180,7 @@
     <p data-i18n="lastmile.p2">Por eso el tipo de campaña "Híbrido" existe: empieza por el canal más barato y menos intrusivo, y solo escala si hace falta.</p>
   </div>
   <div class="wide" style="margin-bottom: 64px;">
-    <div class="shot"><div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div><img src="./assets/tangering/campana-hibrida-flujo.png" alt="Configuración real de una Campaña Híbrida en Tangering, paso &quot;Configurar flujo&quot;: en &quot;Si no responden&quot; el Paso 1 manda un mensaje de WhatsApp con el agente de ventas y espera 2 horas; a la derecha, la Vista en vivo muestra la secuencia por contacto: mensaje de WhatsApp, si no hay respuesta escala a llamada de voz, reinicia con 24h de espera entre ciclos y sale del flujo tras 5 intentos" data-i18n-alt="lastmile.shotAlt"></div>
+    <div class="shot browser-shot"><img src="./assets/tangering/campana-hibrida-flujo-browser.webp" alt="Configuración real de una Campaña Híbrida en Tangering, paso &quot;Configurar flujo&quot;: en &quot;Si no responden&quot; el Paso 1 manda un mensaje de WhatsApp con el agente de ventas y espera 2 horas; a la derecha, la Vista en vivo muestra la secuencia por contacto: mensaje de WhatsApp, si no hay respuesta escala a llamada de voz, reinicia con 24h de espera entre ciclos y sale del flujo tras 5 intentos" data-i18n-alt="lastmile.shotAlt"></div>
     <p class="caption" data-i18n="lastmile.cap">La interfaz real de configuración: el paso "Si no responden" hace que la campaña empiece por WhatsApp y escale sola a llamada de voz, con tiempos de espera y reglas de transición editables, y la secuencia por contacto se actualiza en vivo a la derecha.</p>
     <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
   </div>
