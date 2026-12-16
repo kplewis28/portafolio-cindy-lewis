@@ -250,20 +250,10 @@
   .ci-t { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
   .ci-k { display: inline-flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #65736D; }
   .ci-dot { width: 6px; height: 6px; border-radius: 50%; background: #65736D; }
-  /* process line: one rail through the four cases, a node per case lights up in view */
   .cases-flow { position: relative; display: grid; gap: 88px; }
   .flow-step { position: relative; scroll-margin-top: 96px; }
-  @media (min-width: 1300px) {
-    .cases-flow::before { content: ''; position: absolute; left: -58px; top: 70px; bottom: 0; width: 1px; background: var(--line-strong); }
-    .cases-flow::after { content: ''; position: absolute; left: -58px; top: 70px; width: 1px; height: calc((100% - 70px) * var(--flow, 0)); background: var(--ink); transition: height .2s linear; }
-    .flow-step::before { content: ''; position: absolute; z-index: 1; left: -64px; top: calc(var(--nt, 0px) + 2px); width: 13px; height: 13px; border-radius: 50%; box-sizing: border-box;
-      border: 1.5px solid var(--ink); background: var(--surface); transition: background .3s, box-shadow .3s; }
-    .cf-pair .cf-offset::before { display: none; }  /* Stone and ÚNA sit side by side: one stop on the rail for the pair */
-    .flow-step.is-on::before { background: var(--ink); box-shadow: 0 0 0 5px rgba(165,183,201,0.5); }
-  }
   @media (max-width: 860px) { .cases-head { grid-template-columns: 1fr; margin-bottom: 40px; } }
   @media (max-width: 760px) { .cases-flow { gap: 64px; } .pp-meta { font-size: 10px; letter-spacing: 0.06em; } }
-  @media (prefers-reduced-motion: reduce) { .cases-flow::after { transition: none; } }
 
   /* featured: ProfitPeek */
   .pp-feature {
@@ -670,15 +660,14 @@
   /* ÚNA: the result sits in a soft panel */
   .cf-offset .cf-spec { grid-template-columns: 1fr; gap: 16px; }
   .cf-offset .cf-spec > div:last-child { padding: 16px 18px; border-radius: 16px; background: rgba(165,183,201,0.26); }
-  /* the call to action: same family as the site's pill-btn (fully rounded, 1px border, fills on hover); its own detail is the dimension-line arrow */
+  /* the call to action: same family as the site's pill-btn (fully rounded, 1px border, fills on hover) */
   .pp-feature .case-link, .cf-case .case-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink);
     font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; transition: background .2s ease, color .2s ease, border-color .2s ease; }
   .pp-feature .case-link > span:first-child, .cf-case .case-link > span:first-child { text-decoration: none; }
-  .pp-feature .case-arrow, .cf-case .case-arrow { position: relative; display: inline-block; width: 24px; height: 1px; background: currentColor; font-size: 0; transition: width .3s cubic-bezier(.2,.8,.2,1); }
-  .pp-feature .case-arrow::before, .cf-case .case-arrow::before { content: ''; position: absolute; left: 0; top: -4px; width: 1px; height: 9px; background: currentColor; }
-  .pp-feature .case-arrow::after, .cf-case .case-arrow::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); transform-origin: 70% 30%; }
+  .pp-feature .case-arrow, .cf-case .case-arrow { display: inline-flex; width: 18px; height: 18px; transition: transform .25s ease; }
+  .pp-feature .case-arrow svg, .cf-case .case-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   .pp-feature:hover .case-link, .cf-case:hover .case-link { background: var(--ink); color: var(--bg); }
-  .pp-feature:hover .case-arrow, .cf-case:hover .case-arrow { width: 40px; transform: none; }
+  .pp-feature:hover .case-arrow, .cf-case:hover .case-arrow { transform: translateX(4px); }
   /* on the dark cards it is the light version, like the navbar's LinkedIn button */
   .pp-feature .case-link, .cf-dark .case-link { border-color: var(--bg); color: var(--bg); }
   .pp-feature:hover .case-link, .cf-dark:hover .case-link { background: var(--bg); color: var(--ink); }
@@ -799,7 +788,7 @@
           <div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="pp.result">En producción en profitpeek.site: lo diseño, lo construyo y lo opero sola.</span> <span class="tbd" data-i18n="tbd.pp">por confirmar · quién lo usa y desde cuándo</span></dd></div>
           <div><dt data-i18n="facts.stack">Stack</dt><dd class="cf-chips pp-chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17L4 11.5 9.6 6 8.1 4.5 1 11.5l7.1 7zM14.4 17l5.6-5.5L14.4 6l1.5-1.5 7.1 7-7.1 7z"/></svg>Claude Code</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>Tailwind</span></dd></div>
         </dl>
-        <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+        <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </div>
       <div class="pp-visual">
         <figure class="pp-phone pp-phone-back"><img src="./assets/profitpeek/pp-inicio-iphone.webp" alt="Inicio de ProfitPeek con lo que te puedes pagar y la barra para anotar abajo" data-i18n-alt="alt.ppHome" loading="lazy" width="620" height="1289"></figure>
@@ -816,7 +805,7 @@
           <span class="cf-title" role="heading" aria-level="3" data-i18n="case.dj.title">De una solicitud a un evento <em>firmado</em>, sin papeles</span>
           <dl class="cf-spec"><div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="case.dj.decision">Cambié el botón "sí, reservamos" por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.</dd></div><div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="case.dj.result">En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.</span></dd></div></dl>
           <span class="cf-chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17L4 11.5 9.6 6 8.1 4.5 1 11.5l7.1 7zM14.4 17l5.6-5.5L14.4 6l1.5-1.5 7.1 7-7.1 7z"/></svg>Claude Code</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg>Cloudflare Pages + D1</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.679 0c4.648 0 7.413 2.765 7.413 6.434s-2.765 6.434-7.413 6.434H12.33L24 24h-8.245l-8.88-8.44c-.636-.588-.93-1.273-.93-1.86 0-.831.587-1.565 1.713-1.883l4.574-1.224c1.737-.465 2.936-1.81 2.936-3.572 0-2.153-1.761-3.4-3.939-3.4H0V0z"/></svg>Resend</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm4 18H6V4h7v5h5zM8 12h8v2H8zm0 4h8v2H8z"/></svg>jsPDF</span></span>
-          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </span>
         <span class="cf-fig">
           <span class="cf-frame"><img src="./assets/fraudj/dj-thumb.webp" alt="Solicitud, firma online y reserva confirmada en el sistema de Frau DJ" data-i18n-alt="alt.dj" loading="lazy" width="1600" height="900">
@@ -836,7 +825,7 @@
             <span class="cf-title" role="heading" aria-level="3" data-i18n="case.stone.title">De procesos sueltos a <em>un solo flujo</em>, del pedido a la factura</span>
             <dl class="cf-spec"><div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</dd></div><div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></dd></div></dl>
             <span class="cf-chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17L4 11.5 9.6 6 8.1 4.5 1 11.5l7.1 7zM14.4 17l5.6-5.5L14.4 6l1.5-1.5 7.1 7-7.1 7z"/></svg>Claude Code</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React (PWA)</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.608 12 20.784H0Z"/></svg>Vercel</span></span>
-            <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+            <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </span>
         </a>
         <a class="cf-case cf-offset flow-step about-reveal" id="c-una" data-n="04" style="transition-delay:0.08s;--nt:0px" href="./una.html">
@@ -849,7 +838,7 @@
             <span class="cf-title" role="heading" aria-level="3" data-i18n="case.una.title">De una postulación manual a un sitio que <em>se actualiza solo</em></span>
             <dl class="cf-spec"><div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="case.una.decision">Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.</dd></div><div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="case.una.result">En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.</span> <span class="tbd" data-i18n="tbd.una">por confirmar · postulaciones recibidas</span></dd></div></dl>
             <span class="cf-chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17L4 11.5 9.6 6 8.1 4.5 1 11.5l7.1 7zM14.4 17l5.6-5.5L14.4 6l1.5-1.5 7.1 7-7.1 7z"/></svg>Claude Code</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>Stripe</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.608 12 20.784H0Z"/></svg>Vercel</span></span>
-            <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+            <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </span>
         </a>
       </div>
@@ -1456,19 +1445,6 @@
     show(0, true);
   })();
 
-(function () {
-  var flow = document.querySelector('.cases-flow'); if (!flow) return;
-  var steps = [].slice.call(flow.querySelectorAll('.flow-step')), raf = 0;
-  function upd() {
-    raf = 0; var r = flow.getBoundingClientRect(), mid = window.innerHeight * 0.55;
-    var p = Math.max(0, Math.min(1, (mid - r.top - 70) / Math.max(1, r.height - 70)));
-    flow.style.setProperty('--flow', p.toFixed(4));
-    var on = null; steps.forEach(function (st) { if (st.getBoundingClientRect().top + 20 < mid) on = st; });
-    steps.forEach(function (st) { st.classList.toggle('is-on', st === on); });
-  }
-  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  window.addEventListener('resize', upd); upd();
-})();
 </script>
 </body>
 </html>
