@@ -829,6 +829,8 @@
   .hero-photo .lede a { color: var(--paper) !important; background: none !important; text-decoration: underline !important; text-decoration-color: var(--signal) !important; text-underline-offset: 4px; }
   .hero-photo .lede strong { color: var(--paper) !important; background: linear-gradient(transparent 62%, rgba(165,183,201,0.35) 62%) !important; }
   @media (max-width: 860px) { .hero-text { flex-basis: auto !important; } }
+  .device img, .hero-photo .device img, .subcard .device img { filter: none !important; }
+  .media .device.phone { max-width: 280px; }
   /* NAV INK: same dark bar as the home hero, on every page */
   .navbar { background: #10151B !important; border-bottom: 1px solid rgba(241,240,233,0.08) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .navbar > a > div:first-child { color: #F1F0E9 !important; }
@@ -1015,7 +1017,7 @@
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot narrow natural-ratio"><img src="./assets/habitanto/residente-cuentas-pendientes-pago.png" alt="Pantalla Cuentas pendientes con banner de incentivo del pago automático, deuna como método de pago y botón Pagar ahora" data-i18n-alt="cuentas.alt"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-cuentas-pendientes-pago-iphone.webp" alt="Pantalla Cuentas pendientes con banner de incentivo del pago automático y deuna como método de pago" data-i18n-alt="cuentas.alt"></div>
           <p class="caption" data-i18n="cuentas.cap">Checkout consolidado: se marca qué cuentas pagar, con el banner de incentivo del pago automático y "deuna" como método de pago adicional.</p>
           <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
         </div>
@@ -1043,7 +1045,7 @@
       </div>
       <div class="attempt-media media-row">
         <div class="media">
-          <div class="shot narrow"><img src="./assets/habitanto/residente-servicios-basicos.png?v=2" alt="Pantalla Pago de servicios con búsqueda de proveedor, próximos pagos, servicios básicos y TV, internet y telefonía" data-i18n-alt="serviciosVer.alt1"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-servicios-basicos-iphone.webp" alt="Pantalla Pago de servicios con búsqueda de proveedor, próximos pagos, servicios básicos y TV, internet y telefonía" data-i18n-alt="serviciosVer.alt1"></div>
           <p class="caption" data-i18n="serviciosVer.cap1">Marketplace de servicios del hogar.</p>
         </div>
         <div class="media">
@@ -1051,7 +1053,7 @@
           <p class="caption" data-i18n="serviciosVer.cap2">Confirmación con desglose del recibo.</p>
         </div>
         <div class="media">
-          <div class="shot narrow"><img src="./assets/habitanto/residente-historial.png?v=2" alt="Historial de pagos con estados aprobado y rechazado por servicio" data-i18n-alt="serviciosVer.alt3"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-historial-iphone.webp" alt="Historial de pagos con estados aprobado y rechazado por servicio" data-i18n-alt="serviciosVer.alt3"></div>
           <p class="caption" data-i18n="serviciosVer.cap3">Historial con estado por tipo de servicio.</p>
         </div>
         <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
@@ -1134,7 +1136,7 @@
           <p class="caption" data-i18n="ciclo.cap1">Confirmación de activación.</p>
         </div>
         <div class="media">
-          <div class="shot narrow natural-ratio"><img src="./assets/habitanto/residente-configuracion-pagos.png" alt="Configuración de pagos: detalles de la suscripción con 1 de 12 pagos, tarjetas guardadas y saldo pendiente" data-i18n-alt="ciclo.alt2"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-configuracion-pagos-iphone.webp" alt="Configuración de pagos: detalles de la suscripción con 1 de 12 pagos, tarjetas guardadas y saldo pendiente" data-i18n-alt="ciclo.alt2"></div>
           <p class="caption" data-i18n="ciclo.cap2">Toda la configuración de pagos en un mismo lugar: suscripción activa, tarjetas guardadas y saldo pendiente.</p>
         </div>
         <div class="media">
@@ -1230,11 +1232,11 @@
       </div>
       <div class="attempt-media media-row">
         <div class="media">
-          <div class="shot narrow natural-ratio"><img src="./assets/habitanto/residente-reservas-formulario.png" alt="Formulario de reserva de la sala de billar con calendario, franja horaria y número de personas" data-i18n-alt="reservas.alt1"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-reservas-formulario-iphone.webp" alt="Formulario de reserva de la sala de billar con calendario, franja horaria y número de personas" data-i18n-alt="reservas.alt1"></div>
           <p class="caption" data-i18n="reservas.cap1">Formulario de reserva: fecha, horario, aforo y comentarios.</p>
         </div>
         <div class="media">
-          <div class="shot narrow"><img src="./assets/habitanto/residente-reservas-pendiente.png" alt="Detalle de reserva en estado pendiente por aprobación" data-i18n-alt="reservas.alt2"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-reservas-pendiente-iphone.webp" alt="Detalle de reserva en estado pendiente por aprobación" data-i18n-alt="reservas.alt2"></div>
           <p class="caption" data-i18n="reservas.cap2">Estado "pendiente por aprobación": el residente sabe exactamente dónde está su solicitud.</p>
         </div>
         <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
@@ -1253,7 +1255,7 @@
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot narrow natural-ratio"><img src="./assets/habitanto/admin-reservas-listado-todas.png" alt="Listado completo de reservas del administrador con estados confirmada y rechazada" data-i18n-alt="confirmar.alt"></div>
+          <div class="device phone"><img src="./assets/habitanto/admin-reservas-listado-todas-iphone.webp" alt="Listado completo de reservas del administrador con estados confirmada y rechazada" data-i18n-alt="confirmar.alt"></div>
           <p class="caption" data-i18n="confirmar.cap">Todas las reservaciones: estado de cada una en un solo lugar.</p>
           <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
         </div>
@@ -1272,11 +1274,11 @@
       </div>
       <div class="attempt-media media-row">
         <div class="media">
-          <div class="shot narrow"><img src="./assets/habitanto/residente-comunidad-feed.png?v=2" alt="Feed de anuncios de la comunidad con un aviso del administrador fijado arriba de las publicaciones de residentes" data-i18n-alt="comunidad.alt1"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-comunidad-feed-iphone.webp" alt="Feed de anuncios de la comunidad con un aviso del administrador fijado arriba de las publicaciones de residentes" data-i18n-alt="comunidad.alt1"></div>
           <p class="caption" data-i18n="comunidad.cap1">Feed de anuncios: el aviso del administrador queda fijado arriba.</p>
         </div>
         <div class="media">
-          <div class="shot narrow"><img src="./assets/habitanto/residente-comunidad-detalle.png?v=2" alt="Detalle de un anuncio de venta con foto del producto, descripción y datos de contacto del vendedor" data-i18n-alt="comunidad.alt2"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-comunidad-detalle-iphone.webp" alt="Detalle de un anuncio de venta con foto del producto, descripción y datos de contacto del vendedor" data-i18n-alt="comunidad.alt2"></div>
           <p class="caption" data-i18n="comunidad.cap2">Detalle de la publicación con foto y contacto directo.</p>
         </div>
         <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
@@ -1295,7 +1297,7 @@
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot narrow natural-ratio"><img src="./assets/habitanto/residente-invitacion-qr.png?v=2" alt="Tarjeta de invitación con código QR, dirección, número de usos permitidos y vigencia" data-i18n-alt="invitaciones.alt"></div>
+          <div class="device phone"><img src="./assets/habitanto/residente-invitacion-qr-iphone.webp" alt="Tarjeta de invitación con código QR, dirección, número de usos permitidos y vigencia" data-i18n-alt="invitaciones.alt"></div>
           <p class="caption" data-i18n="invitaciones.cap">Invitación con QR, lista para compartir.</p>
           <p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p>
         </div>
@@ -1483,7 +1485,7 @@
       'cuentas.h2': 'Cuentas pendientes, seleccionables',
       'cuentas.p1': 'El residente ve cada cargo pendiente con su monto, marca los que quiere pagar, y el sistema calcula el subtotal, el costo del medio de pago y el total antes de pedirle la tarjeta.',
       'cuentas.p2': 'El detalle de cada cuenta (fecha, suministro, referencia) queda visible antes de pagar, y el costo del medio de pago nunca se esconde dentro del total.',
-      'cuentas.alt': 'Pantalla Cuentas pendientes con banner de incentivo del pago automático, deuna como método de pago y botón Pagar ahora',
+      'cuentas.alt': 'Pantalla Cuentas pendientes con banner de incentivo del pago automático y deuna como método de pago',
       'cuentas.cap': 'Checkout consolidado: se marca qué cuentas pagar, con el banner de incentivo del pago automático y "deuna" como método de pago adicional.',
       'servicios.tag': 'Pieza 03 · Más allá de la expensa',
       'servicios.h2': 'Si ya paga el condominio desde el celular, ¿por qué no también el agua?',
@@ -1653,7 +1655,7 @@
       'cuentas.h2': 'Outstanding charges, selectable',
       'cuentas.p1': 'The resident sees each outstanding charge with its amount, checks off the ones they want to pay, and the system calculates the subtotal, the payment method fee, and the total before asking for a card.',
       'cuentas.p2': "Each charge's detail (date, supply, reference) stays visible before paying, and the payment method fee is never hidden inside the total.",
-      'cuentas.alt': 'Outstanding charges screen with an autopay incentive banner, deuna as a payment method, and a Pay now button',
+      'cuentas.alt': 'Outstanding charges screen with an autopay incentive banner and deuna as a payment method',
       'cuentas.cap': 'Consolidated checkout: charges are checked off to pay, with the autopay incentive banner and "deuna" as an additional payment method.',
       'servicios.tag': 'Piece 03 · Beyond the HOA fee',
       'servicios.h2': "If they're already paying the HOA fee from their phone, why not the water bill too?",
