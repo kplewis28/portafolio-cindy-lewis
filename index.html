@@ -681,6 +681,13 @@
   .how-tools { display: inline-flex; flex-wrap: wrap; gap: 6px 16px; vertical-align: middle; margin-left: 6px; }
   .how-tools .tool { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .how-tools svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
+  /* about: small round portrait + who's talking, instead of a floating label */
+  .about-intro { display: flex; align-items: center; gap: 18px; margin: 0 0 36px; }
+  .about-avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent); }
+  .about-kicker { margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .about-who { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+  .about-who span { color: var(--accent); }
+  @media (max-width: 560px) { .about-avatar { width: 60px; height: 60px; } }
 </style>
 </head>
 <body>
@@ -905,10 +912,9 @@
   <div class="about-bg-glow"></div>
   <div class="about-bg-lines"></div>
   <div class="about-content" style="max-width:1040px; margin:0 auto; text-align:left;">
-    <p class="cases-cue" data-i18n="hero.scroll">Conóceme</p>
     <div class="about-split">
       <div class="about-head">
-        <div class="about-eyes about-reveal"><img src="./assets/cindy-eyes-rect.webp" alt="Retrato de Cindy Lewis" data-i18n-alt="alt.eyes" loading="lazy" width="1334" height="300"></div>
+        <div class="about-intro about-reveal"><img class="about-avatar" src="./assets/cindy-avatar.webp" alt="Retrato de Cindy Lewis" data-i18n-alt="alt.eyes" loading="lazy" width="360" height="360"><div><p class="about-kicker" data-i18n="hero.scroll">Conóceme</p><p class="about-who">Cindy Lewis<span>.</span></p></div></div>
         <h2 class="about-reveal" data-i18n="about.h2" style="font-family:'Space Grotesk',sans-serif; font-size:clamp(36px,5.6vw,68px); font-weight:400; letter-spacing:-0.015em; -webkit-text-stroke:0.012em var(--ink); line-height:1; color:var(--ink); margin:0; transition-delay:0.08s;">Siete roles.<br>Un <em>instinto</em>.</h2>
         <p class="about-reveal" data-i18n="about.sub" style="font-size:18px; line-height:1.6; color:var(--ink-2); max-width:440px; margin:20px 0 0; transition-delay:0.16s;">Entender el proceso real y convertirlo en un producto de IA que la gente sí usa.</p>
         <p class="about-reveal" data-i18n="about.bridge" style="font-size:15px; line-height:1.65; color:var(--muted); max-width:440px; margin:14px 0 0; transition-delay:0.2s;">El diseño industrial me enseñó a observar cómo la gente usa las cosas de verdad; los eventos, que todo tiene que funcionar a la primera, en vivo. Hoy hago lo mismo con productos de IA: los diseño, los construyo y los pruebo con personas reales.</p>
