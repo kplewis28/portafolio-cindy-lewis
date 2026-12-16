@@ -306,6 +306,25 @@
     font-weight: 400 !important; -webkit-text-stroke: 0 !important; color: var(--accent) !important;
     font-size: clamp(22px, 3vw, 28px) !important;
   }
+  /* ---- hero (brand-system.md §7): mono eyebrow → display headline with one
+     serif-italic phrase → lede → technical meta row. The name is no longer a
+     giant logo here; the wordmark lives in the navbar. ---- */
+  .hero .eyebrow { display: flex; flex-wrap: wrap; gap: 4px 10px; color: rgba(16,21,27,0.55); margin-bottom: 26px; }
+  .hero .eyebrow-sep { color: var(--accent); }
+  .hero .eyebrow-name { color: #10151B; }
+  .hero h1.about-title { font-size: clamp(46px, 7.2vw, 84px); line-height: 0.96; letter-spacing: -0.035em; margin: 0 0 30px; color: #10151B; -webkit-text-stroke: 0; }
+  .about-title .t-a, .about-title .t-b { display: block; }
+  .about-title .t-a { font-family: 'Space Grotesk', sans-serif; font-weight: 700; -webkit-text-stroke: 0; }
+  .about-title .t-b { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.06em; letter-spacing: -0.01em; -webkit-text-stroke: 0; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 30px 0 0; padding-top: 16px;
+    border-top: 1px solid rgba(16,21,27,0.14);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #65736D;
+  }
+  @media (max-width: 720px) {
+    .hero h1.about-title { font-size: clamp(42px, 12.4vw, 60px); margin-bottom: 22px; }
+    .hero-meta { gap: 6px 20px; font-size: 10.5px; }
+  }
 </style>
 <script>
 /* if a language was already chosen (localStorage or cookie), hide the first-visit
@@ -358,9 +377,10 @@
 </div>
 
 <header class="hero wrap reveal">
-  <p class="eyebrow" data-i18n="hero.eyebrow">Mi historia</p>
-  <h1><span class="light">Cindy </span><span class="bold">Lewis</span><span class="wordmark-dot">.</span></h1>
+  <p class="eyebrow"><span data-i18n="hero.eyebrow">Mi historia</span><span class="eyebrow-sep" aria-hidden="true">/</span><span class="eyebrow-name">Cindy Lewis</span></p>
+  <h1 class="about-title"><span class="t-a" data-i18n="hero.titleA">Siete roles.</span> <span class="t-b" data-i18n="hero.titleB">Un instinto.</span></h1>
   <p class="lede" data-i18n="hero.lede">Antes de diseñar productos de IA, diseñaba cosas que se podían tocar. Resulta que el instinto detrás de ambas es el mismo: siete roles, tres disciplinas, un mismo hilo.</p>
+  <p class="hero-meta"><span>2006 → <span data-i18n="hero.metaNow">hoy</span></span><span>07 <span data-i18n="hero.metaRoles">roles</span></span><span>03 <span data-i18n="hero.metaDisc">disciplinas</span></span></p>
 </header>
 
 <div class="wrap">
@@ -530,6 +550,8 @@
       'footer.contact': 'Contacto',
       'footer.rights': '\u00a9 2026 Cindy Lewis',
       'hero.eyebrow': 'Mi historia',
+      'hero.titleA': 'Siete roles.', 'hero.titleB': 'Un instinto.',
+      'hero.metaNow': 'hoy', 'hero.metaRoles': 'roles', 'hero.metaDisc': 'disciplinas',
       'hero.lede': 'Antes de diseñar productos de IA, diseñaba cosas que se podían tocar. Resulta que el instinto detrás de ambas es el mismo: siete roles, tres disciplinas, un mismo hilo.',
       'ch0.meta': '2006 – 2011',
       'ch0.h2': 'Dónde empezó',
@@ -571,6 +593,8 @@
       'footer.contact': 'Contact',
       'footer.rights': '\u00a9 2026 Cindy Lewis',
       'hero.eyebrow': 'My story',
+      'hero.titleA': 'Seven roles.', 'hero.titleB': 'One instinct.',
+      'hero.metaNow': 'now', 'hero.metaRoles': 'roles', 'hero.metaDisc': 'disciplines',
       'hero.lede': 'Before I designed AI products, I designed things you could touch. Turns out the instinct behind both is the same one: seven roles, three disciplines, one thread.',
       'ch0.meta': '2006 – 2011',
       'ch0.h2': 'Where it started',
