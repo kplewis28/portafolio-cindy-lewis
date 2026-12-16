@@ -844,6 +844,19 @@
   .tools-dd { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .tools-dd .tool { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .tools-dd svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
+  /* tighter rhythm: no extra-long gaps between sections or between text and image */
+  .section { padding: 72px 0 !important; }
+  .attempt { gap: 48px !important; align-items: center !important; }
+  .attempt .caption { margin-top: 12px !important; }
+  @media (max-width: 760px) { .section { padding: 56px 0 !important; } .attempt { gap: 28px !important; } }
+  /* web section (browser mockup): tighter, the image sits close to the text */
+  .wide > .section:has(.device.browser) { padding: 64px 0 !important; }
+  .attempt:has(.device.browser) { gap: 48px !important; align-items: center !important; }
+  .attempt-media:has(.device.browser) { flex: 1 1 640px !important; }
+  .device.browser { max-width: none; }
+  .device.browser img { filter: none !important; box-shadow: 0 0 0 1px rgba(16,21,27,0.1); border-radius: 10px; }
+  .attempt-media:has(.device.browser) .caption { margin-top: 12px !important; }
+  @media (max-width: 760px) { .wide > .section:has(.device.browser) { padding: 56px 0 !important; } }
   /* closing: reflection laid out in two columns, then a contact block that asks for the conversation */
   .closing-banner { background: #10151B !important; border-top: 0 !important; }
   .closing-banner::after { display: none !important; }
