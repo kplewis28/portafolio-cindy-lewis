@@ -705,19 +705,19 @@
   @media (max-width: 560px) { .why { padding: 32px 22px; margin: 0 -4px; } .why-grid { grid-template-columns: 1fr; gap: 30px; } }
   /* closing contact banner: ink band, one question, WhatsApp first */
   .home-contact { background: var(--bg); padding: 0 48px 120px; }
-  .hc-inner { max-width: 1040px; margin: 0 auto; padding: 64px; border-radius: 24px; background: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 56px; align-items: end; }
-  .hc-h { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.05; letter-spacing: -0.03em; color: var(--bg); max-width: 15ch; }
+  .hc-inner { max-width: 1040px; margin: 0 auto; padding: 64px; border-radius: 24px; background: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+  .hc-h { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.05; letter-spacing: -0.03em; color: var(--bg); max-width: 22ch; }
   .hc-h em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent); }
   .hc-p { margin: 20px 0 0; font-size: 17px; line-height: 1.6; color: rgba(241,240,233,0.72); max-width: 460px; }
-  .hc-btns { display: flex; flex-direction: column; gap: 12px; min-width: 260px; }
+  .hc-btns { display: flex; flex-wrap: wrap; gap: 12px; }
   .hc-wa, .hc-mail { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
   .hc-wa { background: var(--accent); color: var(--ink); border: 1px solid var(--accent); }
   .hc-wa svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .hc-wa:hover { background: var(--bg); border-color: var(--bg); }
   .hc-mail { color: var(--bg); border: 1px solid rgba(241,240,233,0.3); font-weight: 500; }
   .hc-mail:hover { border-color: var(--bg); }
-  @media (max-width: 860px) { .hc-inner { grid-template-columns: 1fr; padding: 44px 32px; } .hc-btns { min-width: 0; } }
-  @media (max-width: 560px) { .home-contact { padding: 0 16px 80px; } .hc-inner { padding: 36px 22px; } }
+  @media (max-width: 860px) { .hc-inner { padding: 44px 32px; } }
+  @media (max-width: 560px) { .home-contact { padding: 0 16px 80px; } .hc-inner { padding: 36px 22px; } .hc-btns a { flex: 1 1 100%; } }
 </style>
 </head>
 <body>
