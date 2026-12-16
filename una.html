@@ -450,39 +450,7 @@
     .navbar .nav-links .nav-linkedin { justify-content: center; margin-top: 10px; }
   }
 
-  /* ---- mobile: centre-align the whole case study so screenshots, captions and
-     copy read as one clean, symmetrical column ---- */
-  @media (max-width: 640px) {
-    .container, .wide { padding-left: 20px; padding-right: 20px; }
-
-    .hero-content, .hero-text { text-align: center; }
-    .hero-text .lede { margin-left: auto; margin-right: auto; }
-
-    .section { text-align: center; }
-    .section .section-tag { text-align: center; }
-    .section h2 { margin-left: auto; margin-right: auto; }
-    .section p:not(.detail-text) { text-align: center; max-width: 440px; margin-left: auto; margin-right: auto; }
-    .section .detail-text { text-align: center; }
-    .section .detail-toggle { justify-content: center; text-align: center; width: 100%; }
-    .section .verdict { justify-content: center; }
-
-    .caption, .caption.left, .flow-block .caption {
-      text-align: center !important; max-width: 340px;
-      margin-left: auto !important; margin-right: auto !important;
-    }
-
-    .shot, .shot.narrow, .shot.hero-shot, .shot.modal-card, .shot.wide-composite,
-    .attempt-media .shot, .media-duo .shot, .subcard > .shot, .sustain-card .shot {
-      margin-left: auto !important; margin-right: auto !important;
-    }
-    .attempt, .attempt-media, .attempt-text { text-align: center; }
-    .attempt-text p { margin-left: auto; margin-right: auto; }
-
-    .flow-block { text-align: center; }
-    .subgrid { justify-items: center; }
-    .subcard { text-align: center; }
-    .subcard h3, .subcard p { margin-left: auto; margin-right: auto; }
-  }
+  /* mobile keeps the case left-aligned (Cindy's preference); the old centre-align block was removed */
 
   /* ---- site footer ---- */
   .site-footer { position: relative; z-index: 20; border-top: 1px solid rgba(66,66,66,0.16); background: #F1F0E9; padding: 58px 28px 40px; font-family: 'Inter', sans-serif; }
@@ -662,6 +630,198 @@
   /* anchor jumps land below the sticky navbar */
   .section[id] { scroll-margin-top: 128px; }
   @media (max-width: 720px) { .section[id] { scroll-margin-top: 84px; } }
+  /* =====================================================================
+     CASE v3 — brand system 2026-12-16 ("product in the making")
+     ===================================================================== */
+  :root { --ink:#10151B; --paper:#F1F0E9; --signal:#A5B7C9; --sage:#65736D; --line: rgba(16,21,27,0.14); --line-inv: rgba(241,240,233,0.16); }
+  body { color: var(--ink); }
+  .navbar { background: rgba(241,240,233,0.94) !important; }
+
+  /* ---------- hero: ink, big display type, technical figure ---------- */
+  .hero-photo { background: var(--ink) !important; color: var(--paper); padding-bottom: 56px; }
+  .hero-content { max-width: 1180px !important; align-items: center; gap: 72px !important; }
+  .hero-text { max-width: 720px !important; flex: 1 1 560px !important; }
+  .hero-photo .eyebrow { color: var(--signal) !important; opacity: 1 !important; font-size: 12px; letter-spacing: 0.16em; margin-bottom: 26px; display: flex; align-items: center; gap: 12px; }
+  .hero-photo .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--signal); flex: 0 0 auto; }
+  .hero-photo h1 {
+    font-family: 'Space Grotesk', sans-serif !important; font-weight: 600 !important; -webkit-text-stroke: 0 !important;
+    font-size: clamp(38px, 5.4vw, 80px) !important; line-height: 1.0 !important; letter-spacing: -0.035em !important;
+    color: var(--paper) !important; margin: 0 0 28px !important; max-width: 14ch;
+  }
+  .hero-photo .lede { color: rgba(241,240,233,0.74) !important; font-size: 18px !important; line-height: 1.62 !important; max-width: 580px !important; }
+  .hero-photo .case-facts { border-top-color: var(--line-inv); max-width: 620px; margin-top: 40px; }
+  .hero-photo .case-facts > div { border-bottom-color: var(--line-inv); padding: 13px 0; grid-template-columns: 132px minmax(0, 1fr); }
+  .hero-photo .case-facts dt { color: var(--signal); }
+  .hero-photo .case-facts dd { color: var(--paper); font-size: 15px; }
+  /* phone as a "figure": dimension line + label, like a technical drawing */
+  .hero-shot-wrap { position: relative; margin-right: 34px; }
+  .hero-shot-wrap .shot { box-shadow: 0 40px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(241,240,233,0.12) !important; }
+  .hero-shot-wrap::before {
+    content: ''; position: absolute; top: 0; bottom: 0; right: -34px; width: 11px;
+    background:
+      linear-gradient(var(--signal), var(--signal)) center / 1px 100% no-repeat,
+      linear-gradient(var(--signal), var(--signal)) top / 11px 1px no-repeat,
+      linear-gradient(var(--signal), var(--signal)) bottom / 11px 1px no-repeat;
+    opacity: 0.7;
+  }
+  .hero-shot-wrap::after {
+    content: 'FIG. 01 — captura real'; position: absolute; left: 0; right: 0; bottom: -34px; text-align: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(241,240,233,0.5);
+  }
+  /* index strip on ink */
+  .hero-photo .strip { max-width: 1180px; margin: 84px auto 0 !important; }
+  .hero-photo .strip-item { border-top-color: var(--line-inv) !important; }
+  .hero-photo .strip-item:hover { border-top-color: var(--paper) !important; }
+  .hero-photo .strip-item.active { border-top-color: var(--signal) !important; }
+  .hero-photo .strip-item .n { color: var(--signal) !important; }
+  .hero-photo .strip-item .t { color: var(--paper) !important; font-size: 14.5px !important; }
+
+  /* ---------- editorial body: wider, asymmetric, bigger type ---------- */
+  .container { max-width: 1180px !important; padding: 0 48px !important; }
+  .wide { max-width: 1180px !important; padding: 0 48px !important; }
+  .section { padding: 104px 0 !important; border-top: 1px solid var(--line) !important; }
+  .section h2 {
+    font-family: 'Space Grotesk', sans-serif !important; font-weight: 600 !important; -webkit-text-stroke: 0 !important;
+    font-size: clamp(28px, 3.3vw, 46px) !important; line-height: 1.06 !important; letter-spacing: -0.025em !important;
+    color: var(--ink) !important; margin: 0 0 24px !important; max-width: 20ch;
+  }
+  .section p { font-size: 17.5px; line-height: 1.66; color: rgba(16,21,27,0.78); max-width: 660px; }
+  .section .caption, .caption { font-family: 'IBM Plex Mono', monospace; font-size: 11px !important; letter-spacing: 0.04em; color: var(--sage) !important; opacity: 1 !important; }
+
+  /* section label: big number + construction rule + mono label */
+  .section-tag { opacity: 1 !important; color: var(--sage) !important; font-size: 11.5px !important; letter-spacing: 0.14em !important; margin: 0 0 18px !important; }
+  .section-tag .tag-n {
+    display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 84px; line-height: 0.86;
+    letter-spacing: -0.05em; color: var(--ink); margin-bottom: 18px;
+  }
+  .section-tag .tag-n::after {
+    content: ''; display: block; width: 64px; height: 9px; margin-top: 16px;
+    background:
+      linear-gradient(var(--signal), var(--signal)) left center / 100% 1px no-repeat,
+      linear-gradient(var(--signal), var(--signal)) left / 1px 9px no-repeat,
+      linear-gradient(var(--signal), var(--signal)) right / 1px 9px no-repeat;
+  }
+  /* text-only sections: label column left, content right */
+  .container > .section { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .container > .section > * { grid-column: 2; }
+  .container > .section > .section-tag { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 150px; }
+  /* image + text sections */
+  .attempt { gap: 80px !important; }
+  .attempt-text .section-tag .tag-n { font-size: 72px; }
+
+  /* ---------- decisions: concept vs result ---------- */
+  .subgrid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; gap: 0 28px !important; align-items: start !important; justify-items: stretch !important; margin-top: 0 !important; position: relative; }
+  .subgrid::before {
+    content: 'Decisión — lo que descarté / lo que elegí'; grid-column: 1 / -1; margin: 0 0 22px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage);
+  }
+  .wide > .section:has(> .subgrid) { padding-top: 0 !important; border-top: 0 !important; }
+  .subcard { border-radius: 6px !important; padding: 32px 32px 30px !important; text-align: left !important; display: flex; flex-direction: column; }
+  .subcard h3 { font-family: 'Space Grotesk', sans-serif !important; font-weight: 600 !important; font-size: 22px !important; line-height: 1.15 !important; letter-spacing: -0.015em; margin: 0 0 12px !important; }
+  .subcard p { font-size: 15.5px !important; line-height: 1.6 !important; margin: 0 0 24px !important; opacity: 1 !important; max-width: none !important; }
+  .subcard::before { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 20px; }
+  .subcard:has(.verdict.fail) { background: transparent !important; border: 1px dashed rgba(16,21,27,0.32) !important; margin-top: 40px; }
+  .subcard:has(.verdict.fail)::before { content: 'A — descartado'; color: var(--sage); }
+  .subcard:has(.verdict.fail) h3 { color: rgba(16,21,27,0.62) !important; text-decoration: line-through; text-decoration-color: rgba(16,21,27,0.35); text-decoration-thickness: 1px; }
+  .subcard:has(.verdict.fail) p { color: rgba(16,21,27,0.62) !important; }
+  .subcard:has(.verdict.win) { background: var(--ink) !important; border: 1px solid var(--ink) !important; color: var(--paper); }
+  .subcard:has(.verdict.win)::before { content: 'B — elegido'; color: var(--signal); }
+  .subcard:has(.verdict.win) h3 { color: var(--paper) !important; font-size: 28px !important; }
+  .subcard:has(.verdict.win) p { color: rgba(241,240,233,0.74) !important; font-size: 16.5px !important; }
+  .subcard > .shot { margin: 4px 0 28px !important; max-width: 300px; }
+  .subcard .verdict { align-self: flex-start; margin-top: auto !important; font-size: 13px; border-radius: 999px; padding: 8px 14px 8px 10px; }
+  .verdict.fail { background: transparent !important; border: 1px dashed rgba(16,21,27,0.35) !important; color: rgba(16,21,27,0.7) !important; }
+  .verdict.win { background: var(--signal) !important; border: 1px solid var(--signal) !important; color: var(--ink) !important; font-weight: 600; }
+  .verdict.win::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9.3' fill='%2310151B'/%3E%3Cpath d='M6 10.4l2.7 2.7L14.2 7.4' fill='none' stroke='%23A5B7C9' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+
+  .subcard:has(.verdict.win):has(> .shot) { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 36px; align-items: start; }
+  .subcard:has(.verdict.win):has(> .shot) > * { grid-column: 1; }
+  .subcard:has(.verdict.win):has(> .shot) > .shot { grid-column: 2; grid-row: 1 / span 6; margin: 0 !important; max-width: 210px; width: 100%; }
+  .subcard:has(.verdict.win):has(> .shot) .verdict { margin-top: 4px !important; }
+  @media (max-width: 760px) {
+    .subcard:has(.verdict.win):has(> .shot) { grid-template-columns: 1fr; }
+    .subcard:has(.verdict.win):has(> .shot) > .shot { grid-column: 1; grid-row: auto; margin: 4px auto 24px !important; }
+  }
+
+  /* ---------- result: full-bleed ink band ---------- */
+  .section#resultado { background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); border-top: 0 !important; color: var(--paper); }
+  #resultado .section-tag { color: var(--signal) !important; }
+  #resultado .section-tag .tag-n { color: var(--paper); }
+  #resultado h2 { color: var(--paper) !important; }
+  #resultado .result-list { counter-reset: r; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 12px 0 0; }
+  #resultado .result-list li { counter-increment: r; padding: 22px 0 24px; padding-left: 0; border-top: 1px solid var(--line-inv); font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.32; letter-spacing: -0.01em; color: var(--paper); display: block; }
+  #resultado .result-list li::before { content: 'R.0' counter(r); position: static; display: block; margin-bottom: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--signal); }
+  #resultado .build-note { border: 1px solid var(--line-inv) !important; border-radius: 6px; color: rgba(241,240,233,0.78) !important; padding: 20px 22px; max-width: none; margin-top: 36px !important; font-size: 16px !important; }
+  #resultado .build-note strong { color: var(--signal); }
+  #resultado a { color: var(--paper) !important; text-decoration-color: var(--signal) !important; }
+  #resultado p { opacity: 1; }
+
+  /* ---------- reflection ---------- */
+  .reflection { border-left: 0 !important; padding-left: 0 !important; border-top: 0 !important; }
+  .reflection h2 { font-family: 'Instrument Serif', serif !important; font-style: italic; font-weight: 400 !important; font-size: clamp(36px, 4.4vw, 60px) !important; line-height: 1.02 !important; letter-spacing: -0.015em !important; max-width: 16ch; }
+  .reflection p { font-size: 19px !important; line-height: 1.62 !important; color: var(--ink) !important; max-width: 680px; }
+  .reflection .section-tag::before { content: ''; display: block; width: 3px; height: 84px; background: var(--signal); margin-bottom: 20px; }
+
+  /* ---------- closing: ink, big statement, signal CTA ---------- */
+  .closing-banner { background: var(--ink) !important; border-top: 0 !important; margin-top: 0 !important; }
+  .closing-inner { max-width: 1180px !important; padding: 128px 48px 136px !important; }
+  .reflection p.section-tag { font-size: 11.5px !important; line-height: 1.6 !important; color: var(--sage) !important; }
+  .closing-eyebrow { color: var(--signal) !important; }
+  .closing-inner blockquote {
+    font-family: 'Space Grotesk', sans-serif !important; font-weight: 500 !important; -webkit-text-stroke: 0 !important;
+    font-size: clamp(26px, 3.3vw, 44px) !important; line-height: 1.16 !important; letter-spacing: -0.02em !important; color: var(--paper) !important; max-width: 24ch;
+  }
+  .closing-rule { background: var(--signal) !important; width: 64px !important; height: 1px !important; margin: 44px 0 !important; }
+  .closing-body { color: rgba(241,240,233,0.72) !important; font-size: 17.5px !important; max-width: 620px !important; }
+  .cta { background: var(--signal) !important; color: var(--ink) !important; border: 1px solid var(--signal) !important; font-weight: 600 !important; padding: 14px 26px !important; }
+  .cta:hover { background: transparent !important; color: var(--paper) !important; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-content { gap: 48px !important; }
+    .container > .section { grid-template-columns: 1fr; }
+    .container > .section > .section-tag { grid-column: 2; grid-row: auto; position: static; }
+    .container > .section > * , .container > .section > .section-tag { grid-column: 1; }
+    .attempt { gap: 44px !important; }
+  }
+  @media (max-width: 860px) {
+    .hero-shot-wrap { margin: 0 auto 34px !important; }
+  }
+  @media (max-width: 760px) {
+    .container, .wide { padding: 0 22px !important; }
+    .section { padding: 72px 0 !important; }
+    .section p { font-size: 16.5px; }
+    .section-tag .tag-n, .attempt-text .section-tag .tag-n { font-size: 60px; }
+    .subgrid { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .subcard:has(.verdict.fail) { margin-top: 0; }
+    .subcard { padding: 26px 22px 24px !important; }
+    #resultado .result-list { grid-template-columns: 1fr; }
+    .hero-photo .strip { margin-top: 56px !important; }
+    .hero-photo .lede { font-size: 16.5px !important; }
+    .closing-inner { padding: 88px 22px 96px !important; }
+    .reflection .section-tag::before { height: 56px; }
+  }
+  /* ---------- device mockups (real iPhone 15 Pro / browser frames, tools/*-mockup.py) ---------- */
+  .device { margin: 0 auto; width: 100%; }
+  .device img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 38px rgba(16,21,27,0.2)) drop-shadow(0 4px 10px rgba(16,21,27,0.12)); }
+  .device.phone { max-width: 290px; }
+  .device.browser { max-width: 660px; }
+  .hero-photo .device img, .subcard .device img { filter: drop-shadow(0 34px 50px rgba(0,0,0,0.5)) drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
+  .hero-shot-wrap:has(.device.browser) { width: 540px !important; }
+  .attempt-media:has(.device.browser) { flex: 1 1 600px !important; }
+  .attempt-media.media-row .device.phone { max-width: none; }
+  .subcard > .device { margin: 4px 0 28px; max-width: 280px; }
+  .subcard:has(.verdict.win):has(> .device) { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: 36px; align-items: start; }
+  .subcard:has(.verdict.win):has(> .device) > * { grid-column: 1; }
+  .subcard:has(.verdict.win):has(> .device) > .device { grid-column: 2; grid-row: 1 / span 6; margin: 0; max-width: 220px; }
+  .subcard:has(.verdict.win):has(> .device) .verdict { margin-top: 4px !important; }
+  @media (max-width: 760px) {
+    .subcard:has(.verdict.win):has(> .device) { grid-template-columns: 1fr; }
+    .subcard:has(.verdict.win):has(> .device) > .device { grid-column: 1; grid-row: auto; margin: 4px auto 24px; max-width: 240px; }
+    .hero-shot-wrap:has(.device.browser) { width: 100% !important; }
+    .attempt-media.media-row .media { width: 100%; }
+    .attempt-media.media-row .device.phone { max-width: 250px; }
+  }
 </style>
 <script>
 /* if a language was already chosen (localStorage or cookie), hide the first-visit
@@ -725,7 +885,7 @@
       </dl>
     </div>
     <div class="hero-shot-wrap reveal" style="flex:0 0 auto; width:280px; max-width:80vw;">
-      <div class="shot narrow"><img src="./assets/una/una-postulacion.webp" alt="Formulario de postulación de ÚNA"></div>
+      <div class="device browser"><img src="./assets/una/una-postulacion-browser.webp" alt="Formulario de postulación de ÚNA" loading="lazy"></div>
     </div>
   </div>
   <div class="strip five">
@@ -739,7 +899,7 @@
 
 <div class="container">
   <div class="section reveal" id="contexto">
-    <p class="section-tag">01 · El problema</p>
+    <p class="section-tag"><span class="tag-n">01</span><span class="tag-l">El problema</span></p>
     <h2>Postular era un proceso manual</h2>
     <p>Antes de la plataforma, postular a un encuentro dependía de procesos manuales del lado del equipo de ÚNA, sin un lugar único donde ver en qué estado estaba cada postulación.</p>
     
@@ -750,13 +910,13 @@
   <div class="section reveal" id="postulacion">
     <div class="attempt text-heavy">
       <div class="attempt-text">
-        <p class="section-tag">02 · La decisión</p>
+        <p class="section-tag"><span class="tag-n">02</span><span class="tag-l">La decisión</span></p>
         <h2>Una pregunta a la vez, no un formulario largo</h2>
         <p>Postular a un encuentro de este tipo no es como llenar un formulario cualquiera: son preguntas que piden pensar la respuesta. Un formulario largo de una sola página se siente abrumador para eso. Lo dividí en 9 pasos, una pregunta visible a la vez.</p>
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot narrow"><img src="./assets/una/una-postulacion.webp" alt="Formulario de postulación de ÚNA, una pregunta por pantalla"></div>
+          <div class="device browser"><img src="./assets/una/una-postulacion-browser.webp" alt="Formulario de postulación de ÚNA, una pregunta por pantalla" loading="lazy"></div>
           <p class="caption">Postulación en 9 pasos, una pregunta por pantalla.</p>
         </div>
       </div>
@@ -784,13 +944,13 @@
   <div class="section reveal" id="panel">
     <div class="attempt reverse text-heavy">
       <div class="attempt-text">
-        <p class="section-tag">03 · Del otro lado</p>
+        <p class="section-tag"><span class="tag-n">03</span><span class="tag-l">Del otro lado</span></p>
         <h2>Un panel para revisar, aprobar y gestionar cupos</h2>
         <p>El equipo de ÚNA revisa y aprueba cada postulación desde un panel propio, donde también gestiona fechas, cupos disponibles, y abre o cierra la inscripción de cada encuentro.</p>
       </div>
       <div class="attempt-media">
         <div class="media">
-          <div class="shot narrow"><img src="./assets/una/una-admin-login.webp" alt="Panel del equipo de ÚNA con acceso controlado"></div>
+          <div class="device browser"><img src="./assets/una/una-admin-login-browser.webp" alt="Panel del equipo de ÚNA con acceso controlado" loading="lazy"></div>
           <p class="caption">Panel del equipo, con acceso controlado.</p>
         </div>
       </div>
@@ -800,7 +960,7 @@
 
 <div class="container">
   <div class="section reveal" id="autoactualizable">
-    <p class="section-tag">04 · La decisión que no se ve</p>
+    <p class="section-tag"><span class="tag-n">04</span><span class="tag-l">La decisión que no se ve</span></p>
     <h2>Pensar en quién mantiene esto después</h2>
     <p>El sitio público (las fechas, los cupos disponibles, si un encuentro está abierto o cerrado) se actualiza solo con lo que el equipo cambia en el panel. Nadie del equipo de ÚNA tiene que tocar código ni pedírmelo a mí para actualizar esa información.</p>
     <button class="detail-toggle" type="button"><span class="dt-icon">+</span> <span>Ver por qué esto importaba</span></button>
@@ -826,7 +986,7 @@
 
 <div class="container">
   <div class="section reveal" id="resultado">
-    <p class="section-tag">05 · El resultado</p>
+    <p class="section-tag"><span class="tag-n">05</span><span class="tag-l">El resultado</span></p>
     <h2>De un proceso manual a un recorrido completo</h2>
     <ul class="result-list">
       <li>Quien postula va del sitio a la postulación, a la admisión y al pago en un solo recorrido.</li>
