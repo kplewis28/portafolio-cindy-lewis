@@ -834,6 +834,14 @@
   .hero-content, .hero-photo .strip { max-width: 1084px !important; }
   @media (max-width: 760px) { .hero-photo { padding-left: 22px !important; padding-right: 22px !important; } }
 
+  /* ---- Stone: sections with a phone follow the case grid (label | text | phone), phone always on the right ---- */
+  @media (min-width: 981px) {
+    .attempt.text-heavy { display: grid !important; grid-template-columns: 240px minmax(0, 1fr) 280px; grid-template-rows: repeat(6, auto) 1fr; column-gap: 64px !important; row-gap: 0 !important; align-items: start; }
+    .attempt.text-heavy .attempt-text { display: contents; }
+    .attempt.text-heavy .attempt-text > * { grid-column: 2; }
+    .attempt.text-heavy .attempt-text > .section-tag { grid-column: 1; grid-row: 1 / -1; }
+    .attempt.text-heavy .attempt-media { grid-column: 3; grid-row: 1 / -1; }
+  }
 </style>
 
 
