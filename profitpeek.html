@@ -833,6 +833,9 @@
   /* ---- alignment: hero and step bar sit on the same left edge as the sections below ---- */
   .hero-content, .hero-photo .strip { max-width: 1084px !important; }
   @media (max-width: 760px) { .hero-photo { padding-left: 22px !important; padding-right: 22px !important; } }
+  .tools-dd { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .tools-dd .tool { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .tools-dd svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
 </style>
 
 
@@ -877,7 +880,7 @@
       <p class="lede">ProfitPeek es mi propio producto, no un encargo de cliente. Lo diseño, lo construyo y lo opero yo misma con Claude Code: una app para quien maneja dos, tres, cinco negocios al tiempo y necesita saber, cada mes, cuál realmente le está dejando plata.</p>
       <dl class="case-facts">
         <div><dt>Rol</dt><dd>Producto propio: decido, diseño, construyo y opero</dd></div>
-        <div><dt>Herramientas</dt><dd>Claude Code · Next.js · Supabase · Tailwind</dd></div>
+        <div><dt>Herramientas</dt><dd class="tools-dd"><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17L4 11.5 9.6 6 8.1 4.5 1 11.5l7.1 7zM14.4 17l5.6-5.5L14.4 6l1.5-1.5 7.1 7-7.1 7z"/></svg>Claude Code</span><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>Next.js</span><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</span><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>Tailwind</span></dd></div>
         <div><dt>Proceso</dt><dd>De la idea al producto en producción, sin traspaso entre diseño y desarrollo</dd></div>
         <div><dt>Estado</dt><dd>En producción en profitpeek.site</dd></div>
       </dl>
