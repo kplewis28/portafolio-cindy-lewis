@@ -242,7 +242,7 @@
   }
   .more-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
   .more-item {
-    display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center;
+    display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: start;
     padding: 20px 0; border-top: 1px solid var(--line-strong); text-decoration: none; color: var(--ink);
     transition: border-color .2s ease;
   }
@@ -257,7 +257,6 @@
   .more-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .more-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .more-title { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-  .more-desc { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
   .more-item .case-link { margin-top: 4px; font-size: 13px; }
   .more-item:hover .case-arrow { transform: translateX(4px); }
 
@@ -287,7 +286,54 @@
     .more-label { margin-top: 52px; }
     .more-grid { grid-template-columns: 1fr; }
     .more-item { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px 0; }
-    .more-desc { display: none; }
+  }
+
+  /* decision / result rows (content reframe: every case shows the call it made and what it got) */
+  .pp-facts { margin: 28px 0 0; padding: 0; max-width: 520px; display: grid; gap: 0; border-top: 1px solid rgba(241,240,233,0.14); }
+  .pp-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(241,240,233,0.14); }
+  .pp-facts dt { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); padding-top: 2px; }
+  .pp-facts dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: rgba(241,240,233,0.86); }
+  .pp-feature .tbd { border-color: rgba(241,240,233,0.3); color: rgba(241,240,233,0.6); }
+  .more-facts { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+  .mf-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+  .mf-k { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .mf-v { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+  /* visible gap marker: a result Cindy still has to confirm. Remove once filled. */
+  .tbd {
+    display: inline-block; margin-top: 3px; padding: 1px 7px; border: 1px dashed var(--line-strong); border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: #65736D; white-space: normal;
+  }
+  @media (max-width: 760px) {
+    .pp-facts > div { grid-template-columns: 1fr; gap: 4px; }
+    .mf-row { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* ---- cómo trabajo: three pillars, each backed by a real decision from a case ---- */
+  .how { background: var(--ink); color: var(--bg); padding: 110px 48px; }
+  .how-inner { max-width: 1140px; margin: 0 auto; }
+  .how-eyebrow { margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(241,240,233,0.55); }
+  .how-h2 {
+    margin: 0 0 64px; max-width: 22ch; font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(32px, 3.8vw, 56px); line-height: 1.05; letter-spacing: -0.03em; color: var(--bg);
+  }
+  .how-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .how-col { border-top: 1px solid rgba(241,240,233,0.22); padding-top: 22px; }
+  .how-num { margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--accent); }
+  .how-title { margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.02em; }
+  .how-claim { margin: 0 0 22px; font-size: 16px; line-height: 1.55; color: rgba(241,240,233,0.8); }
+  .how-proof { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .how-proof a {
+    display: grid; gap: 4px; padding: 12px 14px; border: 1px solid rgba(241,240,233,0.12); border-radius: 10px;
+    text-decoration: none; color: rgba(241,240,233,0.72); font-size: 13.5px; line-height: 1.5;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .how-proof a:hover { border-color: var(--accent); color: var(--bg); }
+  .hp-case { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .how-stack { margin: 56px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: rgba(241,240,233,0.45); }
+  @media (max-width: 900px) {
+    .how { padding: 72px 20px; }
+    .how-h2 { margin-bottom: 40px; }
+    .how-grid { grid-template-columns: 1fr; gap: 36px; }
   }
 
   /* ---- about teaser ---- */
@@ -605,7 +651,12 @@
       <div class="pp-copy">
         <p class="pp-meta" data-i18n="pp.meta">01 · Producto propio · ProfitPeek</p>
         <h3 class="pp-hook" data-i18n="pp.hook">Dices <em>“me pagaron 350 mil por un logo”</em>. Queda registrado y clasificado, solo.</h3>
-        <p class="pp-desc" data-i18n="pp.desc">ProfitPeek es mi propio producto: lo diseño, lo construyo y lo opero yo misma con Claude Code. Para quien lleva varios negocios a la vez y necesita saber cuál le está dejando plata.</p>
+        <p class="pp-desc" data-i18n="pp.desc">Mi propio producto, para quien lleva varios negocios a la vez y necesita saber, cada mes, cuál le está dejando plata.</p>
+        <dl class="pp-facts">
+          <div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="pp.decision">Quité el formulario: registrar un movimiento es decirlo en voz alta. La IA pone monto, negocio y fecha.</dd></div>
+          <div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="pp.result">En producción en profitpeek.site: lo diseño, lo construyo y lo opero sola.</span> <span class="tbd" data-i18n="tbd.pp">por confirmar · quién lo usa y desde cuándo</span></dd></div>
+          <div><dt data-i18n="facts.stack">Stack</dt><dd>Next.js · Supabase · Tailwind · Claude Code</dd></div>
+        </dl>
         <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
       </div>
       <div class="pp-visual">
@@ -622,7 +673,7 @@
         <span class="more-body">
           <span class="more-meta" data-i18n="case.stone.meta">02 · App interna · Stone Art Precision</span>
           <span class="more-title" data-i18n="case.stone.title">Del pedido a la factura, en una sola app</span>
-          <span class="more-desc" data-i18n="case.stone.desc">Diseñada para cómo se usa de verdad: desde el celular, parada en el taller.</span>
+          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
@@ -631,7 +682,7 @@
         <span class="more-body">
           <span class="more-meta" data-i18n="case.una.meta">03 · Sitio + postulación · ÚNA</span>
           <span class="more-title" data-i18n="case.una.title">De una postulación manual a un sitio que se actualiza solo</span>
-          <span class="more-desc" data-i18n="case.una.desc">Un sitio para encuentros liderados por pueblos indígenas en la Sierra Nevada, con postulación, panel de equipo y pago.</span>
+          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.una.decision">Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.una.result">En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.</span> <span class="tbd" data-i18n="tbd.una">por confirmar · postulaciones recibidas</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
@@ -640,7 +691,7 @@
         <span class="more-body">
           <span class="more-meta" data-i18n="case.1.meta">04 · Pagos · Habitanto</span>
           <span class="more-title" data-i18n="case.1.title">De perseguir pagos a un sistema que cobra solo</span>
-          <span class="more-desc" data-i18n="case.1.desc">Un checkout propio, pago automático con dos modelos de incentivo y una herramienta de cobranza para administradores.</span>
+          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.1.decision">Dejé de pedir el pago automático con banners y lo pedí justo después de un pago manual, cuando la fricción se siente.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.1.result">Un solo checkout para el residente y un link de pago para el administrador, en vez de cobrar llamando.</span> <span class="tbd" data-i18n="tbd.hab">por confirmar · adopción del pago automático</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
@@ -649,11 +700,48 @@
         <span class="more-body">
           <span class="more-meta" data-i18n="case.2.meta">05 · Agentes de IA · Tangering</span>
           <span class="more-title" data-i18n="case.2.title">4 intentos de enseñarle a una IA su propio trabajo</span>
-          <span class="more-desc" data-i18n="case.2.desc">La plataforma donde equipos no técnicos crean agentes de IA que llaman por teléfono y escriben por WhatsApp.</span>
+          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.2.decision">Cuatro intentos hasta el agente que crea agentes: 100% conversacional, pero auditable en todo momento.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.2.result">Crear un agente pasó a ser una conversación, con prompt, herramientas y voz siempre revisables.</span> <span class="tbd" data-i18n="tbd.tan">por confirmar · empresas o agentes en uso</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
     </ul>
+  </div>
+</section>
+
+<section id="como-trabajo" class="how">
+  <div class="how-inner">
+    <p class="how-eyebrow about-reveal" data-i18n="how.eyebrow">Cómo trabajo</p>
+    <h2 class="how-h2 about-reveal" data-i18n="how.h2">Del problema de negocio al producto funcionando. Y las decisiones del camino son mías.</h2>
+    <ol class="how-grid">
+      <li class="how-col about-reveal">
+        <p class="how-num">01</p>
+        <h3 class="how-title" data-i18n="how.1.title">Estrategia</h3>
+        <p class="how-claim" data-i18n="how.1.claim">Empiezo por el negocio, no por la pantalla: qué hay que resolver, para quién, y qué no vale la pena construir.</p>
+        <ul class="how-proof">
+          <li><a href="./una.html"><span class="hp-case">ÚNA</span><span data-i18n="how.1.p1">Diseñé para el equipo que lo opera después, no solo para quien postula.</span></a></li>
+          <li><a href="./profitpeek.html"><span class="hp-case">ProfitPeek</span><span data-i18n="how.1.p2">Separé cada negocio de la plataforma que le cobra comisión, para mostrar cuánto queda de verdad.</span></a></li>
+        </ul>
+      </li>
+      <li class="how-col about-reveal" style="transition-delay:0.08s;">
+        <p class="how-num">02</p>
+        <h3 class="how-title" data-i18n="how.2.title">Decisión</h3>
+        <p class="how-claim" data-i18n="how.2.claim">Pruebo, descarto y elijo. Mi primera idea no sobrevive si el uso real la contradice.</p>
+        <ul class="how-proof">
+          <li><a href="./stone-art-precision.html"><span class="hp-case">Stone Art</span><span data-i18n="how.2.p1">Cambié un dashboard de escritorio por un inicio por urgencia, pensado para el taller.</span></a></li>
+          <li><a href="./habitanto.html"><span class="hp-case">Habitanto</span><span data-i18n="how.2.p2">Pedí el pago automático en el momento justo, no con banners que nadie tocaba.</span></a></li>
+        </ul>
+      </li>
+      <li class="how-col about-reveal" style="transition-delay:0.16s;">
+        <p class="how-num">03</p>
+        <h3 class="how-title" data-i18n="how.3.title">Construcción</h3>
+        <p class="how-claim" data-i18n="how.3.claim">Lo construyo y lo pongo en producción yo misma, con Claude Code. Sin traspasos a otro equipo.</p>
+        <ul class="how-proof">
+          <li><a href="./profitpeek.html"><span class="hp-case">ProfitPeek</span><span data-i18n="how.3.p1">Producto propio en producción: lo diseño, lo construyo y lo opero.</span></a></li>
+          <li><a href="./stone-art-precision.html"><span class="hp-case">Stone Art</span><span data-i18n="how.3.p2">Facturación suiza automática: francos, IVA y redondeo, sin pasos a mano.</span></a></li>
+        </ul>
+      </li>
+    </ol>
+    <p class="how-stack about-reveal"><span data-i18n="how.stack">En producción con</span> Claude Code · Next.js · React · Supabase · Stripe · Vercel</p>
   </div>
 </section>
 
@@ -842,9 +930,42 @@
         'cases.h2': 'Casos de estudio',
         'case.cta': 'Ver el caso',
         'cases.more': 'Sigue explorando',
+        'how.eyebrow': 'Cómo trabajo',
+        'how.h2': 'Del problema de negocio al producto funcionando. Y las decisiones del camino son mías.',
+        'how.1.title': 'Estrategia',
+        'how.1.claim': 'Empiezo por el negocio, no por la pantalla: qué hay que resolver, para quién, y qué no vale la pena construir.',
+        'how.1.p1': 'Diseñé para el equipo que lo opera después, no solo para quien postula.',
+        'how.1.p2': 'Separé cada negocio de la plataforma que le cobra comisión, para mostrar cuánto queda de verdad.',
+        'how.2.title': 'Decisión',
+        'how.2.claim': 'Pruebo, descarto y elijo. Mi primera idea no sobrevive si el uso real la contradice.',
+        'how.2.p1': 'Cambié un dashboard de escritorio por un inicio por urgencia, pensado para el taller.',
+        'how.2.p2': 'Pedí el pago automático en el momento justo, no con banners que nadie tocaba.',
+        'how.3.title': 'Construcción',
+        'how.3.claim': 'Lo construyo y lo pongo en producción yo misma, con Claude Code. Sin traspasos a otro equipo.',
+        'how.3.p1': 'Producto propio en producción: lo diseño, lo construyo y lo opero.',
+        'how.3.p2': 'Facturación suiza automática: francos, IVA y redondeo, sin pasos a mano.',
+        'how.stack': 'En producción con',
+        'facts.decision': 'Decisión',
+        'facts.result': 'Resultado',
+        'facts.stack': 'Stack',
+        'pp.decision': 'Quité el formulario: registrar un movimiento es decirlo en voz alta. La IA pone monto, negocio y fecha.',
+        'pp.result': 'En producción en profitpeek.site: lo diseño, lo construyo y lo opero sola.',
+        'tbd.pp': 'por confirmar · quién lo usa y desde cuándo',
+        'case.stone.decision': 'Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.',
+        'case.stone.result': 'En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.',
+        'tbd.stone': 'por confirmar · tiempo del pedido a la factura, antes y ahora',
+        'case.una.decision': 'Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.',
+        'case.una.result': 'En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.',
+        'tbd.una': 'por confirmar · postulaciones recibidas',
+        'case.1.decision': 'Dejé de pedir el pago automático con banners y lo pedí justo después de un pago manual, cuando la fricción se siente.',
+        'case.1.result': 'Un solo checkout para el residente y un link de pago para el administrador, en vez de cobrar llamando.',
+        'tbd.hab': 'por confirmar · adopción del pago automático',
+        'case.2.decision': 'Cuatro intentos hasta el agente que crea agentes: 100% conversacional, pero auditable en todo momento.',
+        'case.2.result': 'Crear un agente pasó a ser una conversación, con prompt, herramientas y voz siempre revisables.',
+        'tbd.tan': 'por confirmar · empresas o agentes en uso',
         'pp.meta': '01 · Producto propio · ProfitPeek',
         'pp.hook': 'Dices <em>“me pagaron 350 mil por un logo”</em>. Queda registrado y clasificado, solo.',
-        'pp.desc': 'ProfitPeek es mi propio producto: lo diseño, lo construyo y lo opero yo misma con Claude Code. Para quien lleva varios negocios a la vez y necesita saber cuál le está dejando plata.',
+        'pp.desc': 'Mi propio producto, para quien lleva varios negocios a la vez y necesita saber, cada mes, cuál le está dejando plata.',
         'pp.caption': 'Entrada por voz · captura real',
         'case.stone.meta': '02 · App interna · Stone Art Precision',
         'case.stone.title': 'Del pedido a la factura, en una sola app',
@@ -896,9 +1017,42 @@
         'cases.h2': 'Case studies',
         'case.cta': 'View the case',
         'cases.more': 'Keep exploring',
+        'how.eyebrow': 'How I work',
+        'how.h2': 'From a business problem to a working product. And the calls along the way are mine.',
+        'how.1.title': 'Strategy',
+        'how.1.claim': 'I start with the business, not the screen: what needs solving, for whom, and what isn’t worth building.',
+        'how.1.p1': 'I designed for the team that runs it afterwards, not just for applicants.',
+        'how.1.p2': 'I split each business from the platform that takes a commission, to show what it really keeps.',
+        'how.2.title': 'Decision',
+        'how.2.claim': 'I test, discard and choose. My first idea doesn’t survive if real use contradicts it.',
+        'how.2.p1': 'I swapped a desktop dashboard for an urgency-first home built for the workshop floor.',
+        'how.2.p2': 'I asked for autopay at the right moment, not with banners nobody touched.',
+        'how.3.title': 'Build',
+        'how.3.claim': 'I build it and ship it to production myself, with Claude Code. No handoff to another team.',
+        'how.3.p1': 'My own product, live: I design it, build it and run it.',
+        'how.3.p2': 'Automatic Swiss invoicing: francs, VAT and rounding, no manual steps.',
+        'how.stack': 'In production with',
+        'facts.decision': 'Decision',
+        'facts.result': 'Result',
+        'facts.stack': 'Stack',
+        'pp.decision': 'I dropped the form: logging a transaction is saying it out loud. The AI fills in amount, business and date.',
+        'pp.result': 'Live at profitpeek.site: I design it, build it and run it on my own.',
+        'tbd.pp': 'to confirm · who uses it and since when',
+        'case.stone.decision': 'I dropped the desktop dashboard: the home screen sorts orders by urgency, to be checked standing up in the workshop.',
+        'case.stone.result': 'In daily use in the workshop; invoices come out in Swiss francs with VAT and rounding done automatically.',
+        'tbd.stone': 'to confirm · order-to-invoice time, before and after',
+        'case.una.decision': 'A 9-step application, one question per screen, and a site the team updates without touching code or needing me.',
+        'case.una.result': 'Live at una.eco, with its own dashboard to review, approve and manage spots.',
+        'tbd.una': 'to confirm · applications received',
+        'case.1.decision': 'I stopped asking for autopay with banners and asked right after a manual payment, while the friction is still felt.',
+        'case.1.result': 'One checkout for residents and a payment link for managers, instead of collecting by phone.',
+        'tbd.hab': 'to confirm · autopay adoption',
+        'case.2.decision': 'Four attempts to reach the agent that builds agents: fully conversational, yet auditable at all times.',
+        'case.2.result': 'Creating an agent became a conversation, with prompt, tools and voice always reviewable.',
+        'tbd.tan': 'to confirm · companies or agents in use',
         'pp.meta': '01 · Own product · ProfitPeek',
         'pp.hook': 'You say <em>“a client paid me 350k for a logo.”</em> It’s logged and categorized, on its own.',
-        'pp.desc': 'ProfitPeek is my own product: I design it, build it and run it myself with Claude Code. For people running several businesses at once who need to know which one is actually making them money.',
+        'pp.desc': 'My own product, for people running several businesses at once who need to know, every month, which one is actually making them money.',
         'pp.caption': 'Voice entry · real screenshot',
         'case.stone.meta': '02 · Internal app · Stone Art Precision',
         'case.stone.title': 'From order to invoice, in a single app',
