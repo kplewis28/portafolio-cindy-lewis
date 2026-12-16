@@ -43,7 +43,19 @@ When starting a new full case study (Stone Art Precision and ÚNA only have summ
 - closing `.pull` pull-quote block, then a `.close` section with a single `mailto:` CTA
 - a reading-progress bar (`#progress`, updated on scroll) and `.reveal` fade-ins on scroll, same JS pattern in both files
 
-All pages share one brand (set 2026-09-30): white background (`#fff`, surfaces `#f5f5f3`), black ink (`#0b0b0c`), display headings (h1/h2/pull quotes) in `'Didact Gothic'`, body/UI in `'Inter'`, eyebrows/meta in `'IBM Plex Mono'`. The only accent is the neon green of Cindy's glasses, `#35e80c` (`--accent`), used for **details only** — progress bar, current-item markers, active tab ring, link underlines, selection, marker-style highlights. Never use it as text color on white (unreadable); text stays ink. Case studies no longer get their own accent color or heading font. Each non-home page carries the shared rules in the "shared light theme" / "shared brand" blocks at the end of its `<style>`; new pages should copy those blocks.
+**Brand system (set 2026-12-16, supersedes the 2026-09-30 white/black/single-green system below).** Full spec: `assets/brand/brand-system.md` (normative) and `assets/brand/moodboard.png` (visual reference, not a literal template) — read `brand-system.md` before any visual change.
+
+Summary: colors — `--ink:#10151B` (dark surfaces/nav/headlines), `--paper:#F1F0E9` (light surfaces/editorial content), `--signal:#A5B7C9` (Cindy's own PRIMARY accent — emphasis, links, detail), `--lime:#D9F24C` (nod to clew, exceptional/small-detail use only, never a protagonist), `--violet:#6C63FF` (very occasional, never competes with signal blue), `--sage:#65736D` (secondary detail/metadata). Roughly 50% ink / 35% paper / 12% signal / 3% secondaries combined; never a full background in lime/violet/sage.
+
+Typography — display/headings: `'Space Grotesk'` 600/700; body/UI: `'Inter'` 400/500 (unchanged); technical/eyebrows/meta: `'IBM Plex Mono'` 400/500 (unchanged); editorial italic accent for occasional emphasis phrases only: `'Instrument Serif'`.
+
+Graphic language: "the process of making things work" — technical-drawing/industrial-design motifs (construction lines, dimension marks, numbered annotations, wireframes, exploded/axonometric-style sketches), asymmetric editorial composition, negative space. Explicitly banned: tangled-thread/doodle motifs (that's clew's signature, not Cindy's), purple/blue generic-AI gradients, decorative 3D spheres, glassmorphism, futuristic grids, anything that reads as a generic SaaS template.
+
+Wordmark: "Cindy Lewis." in Space Grotesk Bold, period in signal blue, no isotype, works on both ink and paper backgrounds.
+
+Motion stays subtle and functional (progressive scroll reveal, precise hover states) — never constant animation or scroll-jacking.
+
+Each page still carries its own inline `<style>` (no build step, no shared stylesheet file) — copy the brand's CSS custom properties and base rules into each page's own `<style>` block rather than introducing a build system.
 
 ## Assets
 
