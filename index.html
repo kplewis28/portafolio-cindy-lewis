@@ -306,6 +306,32 @@
     .mf-row { grid-template-columns: 1fr; gap: 2px; }
   }
 
+  /* full cases (Stone, ÚNA): larger cards, image on top */
+  .more-grid.full { gap: 0 40px; }
+  .more-grid.full .more-item { grid-template-columns: 1fr; gap: 18px; padding: 24px 0 8px; }
+  .more-grid.full .more-thumb { aspect-ratio: 16 / 9; border-radius: 14px; }
+  .more-grid.full .more-title { font-size: 20px; }
+  /* previous work: one quiet row each */
+  .prev-label { margin-top: 64px; }
+  .prev-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line-strong); }
+  .prev-row {
+    display: grid; grid-template-columns: 110px minmax(0, 1fr) auto 24px; gap: 20px; align-items: baseline;
+    padding: 18px 0; border-top: 1px solid var(--line-strong); text-decoration: none; color: var(--ink);
+  }
+  .prev-row:hover .prev-title { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .prev-row:hover .case-arrow { transform: translateX(4px); }
+  .prev-year, .prev-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .prev-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .prev-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .prev-desc { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 760px) {
+    .more-grid.full .more-item { padding-top: 20px; }
+    .prev-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 12px; }
+    .prev-year { grid-column: 1 / -1; }
+    .prev-meta { grid-column: 1; grid-row: 3; }
+    .prev-row .case-arrow { grid-column: 2; grid-row: 2; }
+  }
+
   /* ---- cómo trabajo: three pillars, each backed by a real decision from a case ---- */
   .how { background: var(--ink); color: var(--bg); padding: 110px 48px; }
   .how-inner { max-width: 1140px; margin: 0 auto; }
@@ -664,13 +690,13 @@
       </div>
     </a>
 
-    <p class="more-label about-reveal" data-i18n="cases.more">Sigue explorando</p>
-    <ul class="more-grid">
+    <p class="more-label about-reveal" data-i18n="cases.more">Más casos completos</p>
+    <ul class="more-grid full">
       <li class="about-reveal"><a class="more-item" href="./stone-art-precision.html">
         <span class="more-thumb"><img src="./assets/stone-art-hero.webp" alt="App de pedidos y facturación de Stone Art Precision" data-i18n-alt="alt.stone" loading="lazy"></span>
         <span class="more-body">
           <span class="more-meta" data-i18n="case.stone.meta">02 · App interna · Stone Art Precision</span>
-          <span class="more-title" data-i18n="case.stone.title">Del pedido a la factura, en una sola app</span>
+          <span class="more-title" data-i18n="case.stone.title">De procesos sueltos a un solo flujo, del pedido a la factura</span>
           <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></span></span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
@@ -684,23 +710,21 @@
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
       </a></li>
-      <li class="about-reveal" style="transition-delay:0.16s;"><a class="more-item" href="./habitanto.html">
-        <span class="more-thumb contain"><img src="./assets/habitanto-hero-phone.png" alt="Mockup de la app de residente de Habitanto con el saldo pendiente y el botón Pagar ahora" data-i18n-alt="alt.habRes" loading="lazy"></span>
-        <span class="more-body">
-          <span class="more-meta" data-i18n="case.1.meta">04 · Pagos · Habitanto</span>
-          <span class="more-title" data-i18n="case.1.title">De perseguir pagos a un sistema que cobra solo</span>
-          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.1.decision">Dejé de pedir el pago automático con banners y lo pedí justo después de un pago manual, cuando la fricción se siente.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.1.result">Un solo checkout para el residente y un link de pago para el administrador, en vez de cobrar llamando.</span> <span class="tbd" data-i18n="tbd.hab">por confirmar · adopción del pago automático</span></span></span></span>
-          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
-        </span>
+    </ul>
+
+    <p class="more-label prev-label about-reveal" data-i18n="cases.prev">Trabajo anterior</p>
+    <ul class="prev-list about-reveal">
+      <li><a class="prev-row" href="./habitanto.html">
+        <span class="prev-year">2024</span>
+        <span class="prev-body"><span class="prev-title" data-i18n="case.1.title">De perseguir pagos a un sistema que cobra solo</span><span class="prev-desc" data-i18n="prev.hab.desc">Un checkout propio para el residente, pago automático y una herramienta de cobranza para el administrador.</span></span>
+        <span class="prev-meta" data-i18n="prev.hab.meta">Pagos · Habitanto</span>
+        <span class="case-arrow" aria-hidden="true">→</span>
       </a></li>
-      <li class="about-reveal" style="transition-delay:0.24s;"><a class="more-item" href="./tangerine.html">
-        <span class="more-thumb contain"><img src="./assets/tangerine-hero-macbook-clean.png" alt="MacBook con el constructor de agentes de Tangering" data-i18n-alt="alt.tanMac" loading="lazy"></span>
-        <span class="more-body">
-          <span class="more-meta" data-i18n="case.2.meta">05 · Agentes de IA · Tangering</span>
-          <span class="more-title" data-i18n="case.2.title">4 intentos de enseñarle a una IA su propio trabajo</span>
-          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.2.decision">Cuatro intentos hasta el agente que crea agentes: 100% conversacional, pero auditable en todo momento.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.2.result">Crear un agente pasó a ser una conversación, con prompt, herramientas y voz siempre revisables.</span> <span class="tbd" data-i18n="tbd.tan">por confirmar · empresas o agentes en uso</span></span></span></span>
-          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
-        </span>
+      <li><a class="prev-row" href="./tangerine.html">
+        <span class="prev-year">2024–2026</span>
+        <span class="prev-body"><span class="prev-title" data-i18n="prev.tan.title">De un agente que alucinaba a crear agentes conversando</span><span class="prev-desc" data-i18n="prev.tan.desc">Cuatro intentos hasta un constructor de agentes conversacional y auditable, para equipos no técnicos.</span></span>
+        <span class="prev-meta" data-i18n="prev.tan.meta">Agentes de IA · Tangering</span>
+        <span class="case-arrow" aria-hidden="true">→</span>
       </a></li>
     </ul>
   </div>
@@ -927,7 +951,13 @@
         'hero.scroll': 'Conóceme',
         'cases.h2': 'Casos de estudio',
         'case.cta': 'Ver el caso',
-        'cases.more': 'Sigue explorando',
+        'cases.more': 'Más casos completos',
+        'cases.prev': 'Trabajo anterior',
+        'prev.hab.desc': 'Un checkout propio para el residente, pago automático y una herramienta de cobranza para el administrador.',
+        'prev.hab.meta': 'Pagos · Habitanto',
+        'prev.tan.title': 'De un agente que alucinaba a crear agentes conversando',
+        'prev.tan.desc': 'Cuatro intentos hasta un constructor de agentes conversacional y auditable, para equipos no técnicos.',
+        'prev.tan.meta': 'Agentes de IA · Tangering',
         'how.eyebrow': 'Cómo trabajo',
         'how.h2': 'Del problema de negocio al producto funcionando. Y las decisiones del camino son mías.',
         'how.1.title': 'Estrategia',
@@ -955,18 +985,12 @@
         'case.una.decision': 'Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.',
         'case.una.result': 'En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.',
         'tbd.una': 'por confirmar · postulaciones recibidas',
-        'case.1.decision': 'Dejé de pedir el pago automático con banners y lo pedí justo después de un pago manual, cuando la fricción se siente.',
-        'case.1.result': 'Un solo checkout para el residente y un link de pago para el administrador, en vez de cobrar llamando.',
-        'tbd.hab': 'por confirmar · adopción del pago automático',
-        'case.2.decision': 'Cuatro intentos hasta el agente que crea agentes: 100% conversacional, pero auditable en todo momento.',
-        'case.2.result': 'Crear un agente pasó a ser una conversación, con prompt, herramientas y voz siempre revisables.',
-        'tbd.tan': 'por confirmar · empresas o agentes en uso',
         'pp.meta': '01 · Producto propio · ProfitPeek',
         'pp.hook': 'Dices <em>“me pagaron 350 mil por un logo”</em>. Queda registrado y clasificado, solo.',
         'pp.desc': 'Mi propio producto, para quien lleva varios negocios a la vez y necesita saber, cada mes, cuál le está dejando plata.',
         'pp.caption': 'Entrada por voz · captura real',
         'case.stone.meta': '02 · App interna · Stone Art Precision',
-        'case.stone.title': 'Del pedido a la factura, en una sola app',
+        'case.stone.title': 'De procesos sueltos a un solo flujo, del pedido a la factura',
         'case.stone.desc': 'Diseñada para cómo se usa de verdad: desde el celular, parada en el taller.',
         'case.una.meta': '03 · Sitio + postulación · ÚNA',
         'case.una.title': 'De una postulación manual a un sitio que se actualiza solo',
@@ -975,12 +999,7 @@
         'alt.ppHome': 'Pantalla de inicio de ProfitPeek',
         'alt.stone': 'App de pedidos y facturación de Stone Art Precision',
         'alt.una': 'Sección del próximo encuentro de ÚNA en la Sierra Nevada de Santa Marta',
-        'case.1.desc': 'Un checkout propio, pago automático con dos modelos de incentivo y una herramienta de cobranza para administradores.',
-        'case.2.desc': 'La plataforma donde equipos no técnicos crean agentes de IA que llaman por teléfono y escriben por WhatsApp.',
-        'case.1.meta': '04 · Pagos · Habitanto',
         'case.1.title': 'De perseguir pagos a un sistema que cobra solo',
-        'case.2.meta': '05 · Agentes de IA · Tangering',
-        'case.2.title': '4 intentos de enseñarle a una IA su propio trabajo',
         'about.h2': 'Siete roles.<br>Un instinto.',
         'about.sub': 'Entender el proceso real y convertirlo en un producto de IA que la gente sí usa.',
         'about.bridge': 'El diseño industrial me enseñó a observar cómo la gente usa las cosas de verdad; los eventos, que todo tiene que funcionar a la primera, en vivo. Hoy hago lo mismo con productos de IA: los diseño, los construyo y los pruebo con personas reales.',
@@ -1014,7 +1033,13 @@
         'hero.scroll': 'Meet me',
         'cases.h2': 'Case studies',
         'case.cta': 'View the case',
-        'cases.more': 'Keep exploring',
+        'cases.more': 'More full case studies',
+        'cases.prev': 'Previous work',
+        'prev.hab.desc': 'Its own checkout for residents, autopay, and a collections tool for building managers.',
+        'prev.hab.meta': 'Payments · Habitanto',
+        'prev.tan.title': 'From an agent that hallucinated to building agents by conversation',
+        'prev.tan.desc': 'Four attempts to reach a conversational, auditable agent builder for non-technical teams.',
+        'prev.tan.meta': 'AI agents · Tangering',
         'how.eyebrow': 'How I work',
         'how.h2': 'From a business problem to a working product. And the calls along the way are mine.',
         'how.1.title': 'Strategy',
@@ -1042,18 +1067,12 @@
         'case.una.decision': 'A 9-step application, one question per screen, and a site the team updates without touching code or needing me.',
         'case.una.result': 'Live at una.eco, with its own dashboard to review, approve and manage spots.',
         'tbd.una': 'to confirm · applications received',
-        'case.1.decision': 'I stopped asking for autopay with banners and asked right after a manual payment, while the friction is still felt.',
-        'case.1.result': 'One checkout for residents and a payment link for managers, instead of collecting by phone.',
-        'tbd.hab': 'to confirm · autopay adoption',
-        'case.2.decision': 'Four attempts to reach the agent that builds agents: fully conversational, yet auditable at all times.',
-        'case.2.result': 'Creating an agent became a conversation, with prompt, tools and voice always reviewable.',
-        'tbd.tan': 'to confirm · companies or agents in use',
         'pp.meta': '01 · Own product · ProfitPeek',
         'pp.hook': 'You say <em>“a client paid me 350k for a logo.”</em> It’s logged and categorized, on its own.',
         'pp.desc': 'My own product, for people running several businesses at once who need to know, every month, which one is actually making them money.',
         'pp.caption': 'Voice entry · real screenshot',
         'case.stone.meta': '02 · Internal app · Stone Art Precision',
-        'case.stone.title': 'From order to invoice, in a single app',
+        'case.stone.title': 'From scattered steps to one flow, from order to invoice',
         'case.stone.desc': 'Designed for how it’s really used: on a phone, standing in the workshop.',
         'case.una.meta': '03 · Site + applications · ÚNA',
         'case.una.title': 'From a manual application to a site that updates itself',
@@ -1062,12 +1081,7 @@
         'alt.ppHome': 'ProfitPeek home screen',
         'alt.stone': 'Stone Art Precision order and invoicing app',
         'alt.una': 'ÚNA’s next-gathering section, Sierra Nevada de Santa Marta',
-        'case.1.desc': 'A custom checkout, autopay with two incentive models, and a collections tool for property managers.',
-        'case.2.desc': 'The platform where non-technical teams build AI agents that make phone calls and message on WhatsApp.',
-        'case.1.meta': '04 · Payments · Habitanto',
         'case.1.title': 'From chasing payments to a system that collects itself',
-        'case.2.meta': '05 · AI agents · Tangering',
-        'case.2.title': '4 attempts at teaching an AI its own job',
         'about.h2': 'Seven roles.<br>One instinct.',
         'about.sub': 'Understand the real process, then turn it into an AI product people actually use.',
         'about.bridge': 'Industrial design taught me to watch how people really use things; events taught me that everything has to work the first time, live. Today I do the same with AI products: I design them, build them and test them with real people.',
