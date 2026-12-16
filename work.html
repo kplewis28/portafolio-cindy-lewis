@@ -521,7 +521,7 @@
   function heroBlock(d) {
     return '' +
       '<div class="hero hero-clean">' +
-        '<div class="hero-inner"><p class="hero-tag">' + d.tag + '</p><h1>' + d.title + '</h1></div>' +
+        '<div class="hero-inner"><h1>' + d.title + '</h1></div>' +
         (d.heroDevice ? '<img class="hero-device" src="' + d.heroDevice + '" alt="' + (d.heroAlt || '') + '">' : '') +
         (d.heroPhones ? '<div class="hero-phones">' + d.heroPhones.map(function (p, i) { return '<img src="' + p + '" alt="' + ((d.heroAlts || [])[i] || '') + '">'; }).join('') + '</div>' : '') +
       '</div>';
