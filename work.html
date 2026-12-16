@@ -542,8 +542,8 @@
       '<div class="work-body">' +
         '<div class="statement"><h2>' + d.statement + '</h2><p class="lead-line">' + d.italicLine + '</p></div>' +
         '<div class="points">' + d.details.map(point).join('') + '</div>' +
-        (d.shots ? '<figure class="shot-figure shot-phones"><div class="shot-row">' + d.shots.map(function (p, i) { return '<img src="' + p + '" alt="' + ((d.shotsAlts || [])[i] || '') + '" loading="lazy">'; }).join('') + '</div><figcaption>' + d.shotCaption + '</figcaption><p class="ui-es-note" lang="en">Interface shown in Spanish — the product supports English as well.</p></figure>' : '') +
-        (d.shot ? '<figure class="shot-figure"><img src="' + d.shot + '" alt="' + d.shotCaption + '" loading="lazy"><figcaption>' + d.shotCaption + '</figcaption><p class="ui-es-note" lang="en">Interface shown in Spanish — the product supports English as well.</p></figure>' : '') +
+        (d.shots ? '<figure class="shot-figure shot-phones"><div class="shot-row">' + d.shots.map(function (p, i) { return '<img src="' + p + '" alt="' + ((d.shotsAlts || [])[i] || '') + '" loading="lazy">'; }).join('') + '</div><figcaption>' + d.shotCaption + '</figcaption><p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p></figure>' : '') +
+        (d.shot ? '<figure class="shot-figure"><img src="' + d.shot + '" alt="' + d.shotCaption + '" loading="lazy"><figcaption>' + d.shotCaption + '</figcaption><p class="ui-es-note" lang="en">Interface shown in Spanish. The product supports English as well.</p></figure>' : '') +
         '<div class="closing"><p class="closing-eyebrow">' + d.badge + '</p><h2>' + d.closing + '</h2>' +
           '<a class="pill-btn" href="' + d.href + '">' + hrefLabel + '</a></div>' +
       '</div>';
