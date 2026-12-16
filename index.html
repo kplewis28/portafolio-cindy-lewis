@@ -415,6 +415,53 @@
     .lang-word { display: inline; }
     .lang-label { padding-right: 8px; }
   }
+
+  /* ---- new brand overrides: dark hero, wordmark dot, technical tag, featured card ---- */
+  .wordmark-dot { color: var(--accent); }
+  .hero { background: var(--ink); }
+  .hero-topbar .brand-name, .hero-topbar .brand-sub, .hero-topbar .nav-link,
+  .hero-topbar .work-dd-trigger, .hero-topbar .work-dd-trigger span, .hero-topbar .wd-caret,
+  .hero-topbar .lang-label { color: var(--bg); }
+  .hero-topbar .wordmark-dot { color: var(--accent); }
+  .hero-topbar .pill-btn { border-color: var(--bg); background: transparent; color: var(--bg); }
+  .hero-topbar .pill-btn:hover { background: var(--bg); color: var(--ink); }
+  .hero-topbar .nav-link.is-current, .hero-topbar .nav-link:hover { color: var(--bg); }
+  .hero-topbar .lang-toggle { border-color: rgba(241,240,233,0.35); }
+  .hero-topbar .lang-btn { color: rgba(241,240,233,0.6); }
+  .hero-topbar .lang-btn.active { background: var(--bg); color: var(--ink); }
+  .hero-topbar .work-dropdown { background: var(--ink); border-color: rgba(241,240,233,0.18); box-shadow: 0 24px 50px rgba(0,0,0,0.3); }
+  .hero-topbar .wd-item { color: rgba(241,240,233,0.78); }
+  .hero-topbar .wd-item:hover { background: rgba(241,240,233,0.08); color: var(--bg); }
+  .hero-topbar .nav-burger span { background: var(--bg); }
+  @media (max-width:720px), (max-width:900px) and (orientation:portrait) {
+    .hero-topbar.nav-open .hero-topbar-links { background: var(--ink); border-color: rgba(241,240,233,0.18); }
+    .hero-topbar-links > a[href]:not(.pill-btn), .hero-topbar-links .work-dd-trigger { border-bottom-color: rgba(241,240,233,0.14); }
+  }
+  .hero .hero-name, .hero .hero-role, .hero .hero-sub, .hero .hero-tools li { color: var(--bg); }
+  .hero .hero-name { -webkit-text-stroke-color: var(--bg); }
+  .hero .hero-role { -webkit-text-stroke-color: var(--bg); }
+  .hero .hero-tools li { border-color: rgba(241,240,233,0.25); background: transparent; }
+  .hero .hero-tools li svg { fill: var(--bg); }
+  .hero .hero-tools li:hover { border-color: var(--bg); background: var(--bg); color: var(--ink); }
+  .hero .hero-tools li:hover svg { fill: var(--ink); }
+  .hero-tag {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.5em; height: 1.5em; margin-right: 0.5em; flex: 0 0 auto;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.095em; letter-spacing: 0.04em;
+    color: var(--accent); border: 1px solid var(--accent); border-radius: 2px;
+  }
+  .hero-tagline {
+    font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent);
+    font-size: max(15px, 0.1em); margin: 0.55em 0 0; opacity: 0;
+    animation: heroIn 1s ease 1.05s forwards;
+  }
+  .hero-tagline em { font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { .hero-tagline { animation: none; opacity: 1; } }
+  .case-card.featured { grid-column: span 2; }
+  .case-card.featured .case-visual { aspect-ratio: 21 / 9; }
+  @media (max-width: 760px) { .case-card.featured { grid-column: span 1; } .case-card.featured .case-visual { aspect-ratio: 4/3; } }
+  /* the "now" marker keeps clew's lime as its one deliberate nod, everywhere else is signal blue */
+  .roles-grid li.is-now .role-years::before { background: #D9F24C; box-shadow: 0 0 0 3px rgba(217,242,76,0.28); }
 </style>
 </head>
 <body>
@@ -435,7 +482,7 @@
 
 <header class="hero-topbar">
   <a class="brand" href="./index.html">
-    <div class="brand-name">Cindy <em>Lewis</em></div>
+    <div class="brand-name">Cindy <em>Lewis</em><span class="wordmark-dot">.</span></div>
     <div class="brand-sub" data-i18n="nav.brandSub">Portafolio</div>
   </a>
   <button class="nav-burger" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -468,8 +515,8 @@
     <h1 class="hero-name">Cindy <span class="hero-name-em">Lewis</span></h1>
     <div class="hero-bottom">
       <div class="hero-id">
-      <p class="hero-role"><svg class="hero-arrow" viewBox="0 0 90 76" aria-hidden="true"><path pathLength="1" d="M10 3c-3.5 9-5.2 19.5-2.6 29.8 3 11.7 12.4 21.2 25.3 25.2 12.9 4 27.6 2.6 41.6-2.2"/><path class="arrow-head" pathLength="1" d="M63.8 46.2c4.6 2.6 9.3 5.2 13.2 9.4-5.6 1.7-10.3 4.4-14.6 8.1"/></svg><span data-i18n="hero.role">Diseñadora de Producto e IA</span></p>
-        <div class="hero-sub-wrap"><p class="hero-sub" data-i18n="hero.sub">Creo agentes y productos de IA con Claude Code</p></div>
+      <p class="hero-role"><span class="hero-tag" aria-hidden="true">01</span><span data-i18n="hero.role">Diseñadora de Producto e IA</span></p>
+        <div class="hero-sub-wrap"><p class="hero-sub" data-i18n="hero.sub">Creo agentes y productos de IA con Claude Code</p><p class="hero-tagline">I design. <em>I make it work.</em></p></div>
       </div>
       <ul class="hero-tools" aria-label="Herramientas" data-i18n-aria="hero.toolsAria">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.015-4.49-4.491S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.491 4.49-4.491h4.588v8.981zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.02s1.354 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.491 4.49-4.491h4.588v4.441c0 2.503-2.047 4.54-4.563 4.54zm-.025-7.51a3.023 3.023 0 0 0-3.019 3.02c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.971H8.147zm7.705 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.098-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li>
@@ -487,7 +534,7 @@
   <div class="cases-inner">
     <h2 class="cases-h2 about-reveal" data-i18n="cases.h2">Casos de estudio</h2>
     <div class="cases-grid">
-      <a class="case-card about-reveal" href="./una.html">
+      <a class="case-card about-reveal featured" href="./una.html">
         <span class="case-visual">
           <img class="case-laptop" src="./assets/una/una-encuentro.webp" alt="Sección del próximo encuentro de ÚNA en la Sierra Nevada de Santa Marta" loading="lazy">
         </span>
@@ -589,7 +636,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <p class="footer-name">Cindy <em>Lewis</em></p>
+        <p class="footer-name">Cindy <em>Lewis</em><span class="wordmark-dot">.</span></p>
         <p class="footer-tagline" data-i18n="footer.tagline">Dise&ntilde;adora de Producto e IA</p>
       </div>
       <nav class="footer-col">
