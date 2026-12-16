@@ -642,6 +642,26 @@
   .result-list .r-value { flex: 0 1 55%; text-align: right; font-weight: 600; color: #10151B; }
   @media (max-width: 720px) { .result-list .r-value { text-align: left; } }
   @media (max-width: 720px) { .arc { grid-template-columns: 1fr; gap: 10px; } .result-list li { flex-direction: column; gap: 6px; } }
+
+  /* ---- case restructure: build facts in the hero, result + reflection before the closing ---- */
+  .case-facts { margin: 26px 0 0; padding: 0; display: grid; gap: 0; max-width: 560px; border-top: 1px solid rgba(16,21,27,0.14); }
+  .case-facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(16,21,27,0.14); }
+  .case-facts dt { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #65736D; padding-top: 2px; }
+  .case-facts dd { margin: 0; font-size: 14px; line-height: 1.5; color: #10151B; }
+  .strip.five { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 900px) { .strip.five { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 500px) { .strip.five { grid-template-columns: repeat(2, 1fr); } }
+  .result-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  .result-list li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.6; color: rgba(16,21,27,0.82); }
+  .result-list li::before { content: '→'; position: absolute; left: 0; color: #10151B; }
+  .build-note { margin-top: 22px !important; padding: 14px 16px; border: 1px solid rgba(16,21,27,0.14); border-radius: 10px; font-size: 14.5px !important; }
+  .build-note strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #65736D; display: block; margin-bottom: 4px; }
+  .reflection { border-left: 2px solid #A5B7C9; padding-left: 22px; }
+  .reflection h2 { font-family: 'Instrument Serif', serif !important; font-style: italic; font-weight: 400 !important; -webkit-text-stroke: 0 !important; }
+  @media (max-width: 600px) { .case-facts > div { grid-template-columns: 1fr; gap: 2px; } }
+  /* anchor jumps land below the sticky navbar */
+  .section[id] { scroll-margin-top: 128px; }
+  @media (max-width: 720px) { .section[id] { scroll-margin-top: 84px; } }
 </style>
 <script>
 /* if a language was already chosen (localStorage or cookie), hide the first-visit
@@ -697,16 +717,23 @@
       <p class="eyebrow">Caso · ÚNA · Sitio + plataforma de postulación</p>
       <h1>De una postulación manual a un sitio que se actualiza solo</h1>
       <p class="lede">ÚNA organiza encuentros liderados por pueblos indígenas en la Sierra Nevada de Santa Marta, Colombia. Diseñé y construí, con Claude Code, el sitio y la plataforma que llevan a alguien desde enterarse del encuentro hasta quedar admitido y haber pagado.</p>
+      <dl class="case-facts">
+        <div><dt>Rol</dt><dd>Diseño y construcción, de punta a punta</dd></div>
+        <div><dt>Herramientas</dt><dd>Claude Code · Next.js · Supabase · Stripe · Vercel</dd></div>
+        <div><dt>Proceso</dt><dd>De la idea al sitio funcionando, sin traspaso entre diseño y desarrollo</dd></div>
+        <div><dt>Estado</dt><dd>En vivo en una.eco</dd></div>
+      </dl>
     </div>
     <div class="hero-shot-wrap reveal" style="flex:0 0 auto; width:280px; max-width:80vw;">
       <div class="shot narrow"><img src="./assets/una/una-postulacion.webp" alt="Formulario de postulación de ÚNA"></div>
     </div>
   </div>
-  <div class="strip">
+  <div class="strip five">
     <a class="strip-item" href="#contexto" data-jump="contexto"><p class="n">01</p><p class="t">Postular a mano</p></a>
     <a class="strip-item" href="#postulacion" data-jump="postulacion"><p class="n">02</p><p class="t">Una pregunta a la vez</p></a>
     <a class="strip-item" href="#panel" data-jump="panel"><p class="n">03</p><p class="t">Quién revisa, quién aprueba</p></a>
     <a class="strip-item" href="#autoactualizable" data-jump="autoactualizable"><p class="n">04</p><p class="t">El sitio se actualiza solo</p></a>
+    <a class="strip-item" href="#resultado" data-jump="resultado"><p class="n">05</p><p class="t">El resultado</p></a>
   </div>
 </div>
 
@@ -732,6 +759,22 @@
           <div class="shot narrow"><img src="./assets/una/una-postulacion.webp" alt="Formulario de postulación de ÚNA, una pregunta por pantalla"></div>
           <p class="caption">Postulación en 9 pasos, una pregunta por pantalla.</p>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wide">
+  <div class="section reveal">
+    <div class="subgrid">
+      <div class="subcard reveal">
+        <h3>La alternativa: un formulario largo, en una sola página</h3>
+        <p>Todas las preguntas a la vista de una vez.</p>
+        <span class="verdict fail">Abrumador para preguntas que piden pensar la respuesta</span>
+      </div>
+      <div class="subcard reveal">
+        <h3>Lo que elegí: 9 pasos, una pregunta a la vez</h3>
+        <p>Una sola pregunta visible por pantalla, con el paso en curso a la vista.</p>
+        <span class="verdict win">Cada respuesta tiene su espacio</span>
       </div>
     </div>
   </div>
@@ -764,11 +807,42 @@
     <p class="detail-text">Construir algo que funciona el día que lo entrego es la parte fácil. La decisión de diseño real fue pensar en el día después: quién de ÚNA iba a mantener esto sin mí, y asegurarme de que esa persona no necesitara saber programar para hacerlo.</p>
   </div>
 </div>
+<div class="wide">
+  <div class="section reveal">
+    <div class="subgrid">
+      <div class="subcard reveal">
+        <h3>La alternativa: que cada cambio pasara por mí</h3>
+        <p>Fechas, cupos y estado de cada encuentro actualizados en el código, a pedido del equipo.</p>
+        <span class="verdict fail">Una dependencia nueva, no una solución</span>
+      </div>
+      <div class="subcard reveal">
+        <h3>Lo que elegí: el sitio lee lo que el equipo cambia en su panel</h3>
+        <p>Fechas, cupos y si un encuentro está abierto o cerrado se actualizan solos en el sitio público.</p>
+        <span class="verdict win">El equipo lo mantiene sin saber programar</span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="container">
-  <div class="section reveal">
-    <p class="section-tag">Sitio en vivo</p>
+  <div class="section reveal" id="resultado">
+    <p class="section-tag">05 · El resultado</p>
+    <h2>De un proceso manual a un recorrido completo</h2>
+    <ul class="result-list">
+      <li>Quien postula va del sitio a la postulación, a la admisión y al pago en un solo recorrido.</li>
+      <li>El equipo de ÚNA revisa y aprueba cada postulación desde su propio panel, con un lugar único para ver el estado de cada una.</li>
+      <li>Fechas, cupos y la apertura o cierre de cada encuentro se gestionan desde el panel, y el sitio público se actualiza solo.</li>
+    </ul>
+    <p class="build-note"><strong>Cómo se construyó</strong>Diseño y construcción en las mismas manos, con Claude Code (Next.js, Supabase, Stripe para el pago, Vercel). De la idea al sitio funcionando sin traspaso entre diseño y desarrollo.</p>
     <p><a href="https://una.eco" target="_blank" rel="noopener" style="color:#10151B; text-decoration:underline; text-decoration-color:#A5B7C9; text-decoration-thickness:2px; text-underline-offset:4px;">Ver el sitio en vivo ↗</a></p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section reveal reflection">
+    <p class="section-tag">Lo que me costó decidir</p>
+    <h2>Diseñar para el día después</h2>
+    <p>La parte difícil no fue construir el sitio para el día de la entrega, sino decidir para el día después: quién de ÚNA lo iba a mantener sin mí. Por eso el panel no es un extra del proyecto, es lo que evita que cada cambio pequeño vuelva a depender de mí.</p>
   </div>
 </div>
 
@@ -842,17 +916,20 @@
   var jumpTargets = Array.prototype.map.call(jumpLinks, function(a) {
     return document.getElementById(a.dataset.jump);
   });
-  var spy = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      var idx = jumpTargets.indexOf(entry.target);
-      if (idx === -1) return;
-      if (entry.isIntersecting) {
-        jumpLinks.forEach(function(a) { a.classList.remove('active'); });
-        jumpLinks[idx].classList.add('active');
-      }
-    });
-  }, { threshold: 0.4 });
-  jumpTargets.forEach(function(t) { if (t) spy.observe(t); });
+  // active = the last section whose top has passed 40% of the viewport
+  // (an IntersectionObserver marked the *next* section when the current one was short)
+  function syncStrip() {
+    var line = window.innerHeight * 0.4, idx = -1;
+    jumpTargets.forEach(function(t, i) { if (t && t.getBoundingClientRect().top <= line) idx = i; });
+    jumpLinks.forEach(function(a, i) { a.classList.toggle('active', i === idx); });
+  }
+  var stripTick = false;
+  window.addEventListener('scroll', function() {
+    if (stripTick) return; stripTick = true;
+    requestAnimationFrame(function() { stripTick = false; syncStrip(); });
+  }, { passive: true });
+  window.addEventListener('resize', syncStrip);
+  syncStrip();
 
 
   var I18N = {
