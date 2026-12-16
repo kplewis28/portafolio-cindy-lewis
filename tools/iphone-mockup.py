@@ -5,7 +5,15 @@ transparent WebP. The screenshot itself is not altered: it is scaled to the
 screen width; the status-bar band above it is the screenshot's own edge
 colour, and iOS chrome (status bar, home indicator) is drawn on top.
 
-usage: python3 iphone.py <screenshot> <out.webp> [crop_top_px] [out_width]
+usage: python3 iphone.py <screenshot> <out.webp> [crop_top_px] [out_width] [tabbar_y]
+
+tabbar_y, or content_end:tabbar_y (screenshot px): for a capture shorter than the screen, keep the
+content right under the status bar and the tab bar (from tabbar_y down) at
+the bottom, stretching the row just above the tab bar in between, the way a
+real phone shows a short scroll view. content_end cuts the content earlier
+(after the last complete item) when the list runs on under the tab bar.
+Without it the whole capture is
+bottom-anchored.
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -26,12 +34,14 @@ def rr(draw, box, r, fill):
     draw.rounded_rectangle(box, radius=r, fill=fill)
 
 
-def build(src, out, crop_top=0, out_w=620):
+def build(src, out, crop_top=0, out_w=620, tabbar_y=0, content_end=0):
     shot = Image.open(src).convert('RGB')
     if crop_top:
         shot = shot.crop((0, crop_top, shot.width, shot.height))
     scale = SW / shot.width
     shot = shot.resize((SW, round(shot.height * scale)), Image.LANCZOS)
+    tab_at = round((tabbar_y - crop_top) * scale) if tabbar_y else 0
+    cut_at = round((content_end - crop_top) * scale) if content_end else tab_at
 
     # ---- screen content: status band (edge colour) + screenshot + bottom extension
     screen = Image.new('RGB', (SW, SH), shot.getpixel((SW // 2, shot.height - 1)))
@@ -39,7 +49,17 @@ def build(src, out, crop_top=0, out_w=620):
     med = tuple(sorted(c[i] for c in row)[len(row) // 2] for i in range(3))   # median: ignores stray columns
     top_row = Image.new('RGB', (SW, STATUS_H), med)
     SAFE_B = 34 * S            # home-indicator safe area under a tab bar
-    if STATUS_H + shot.height + SAFE_B <= SH:
+    if tab_at and STATUS_H + shot.height + SAFE_B <= SH:
+        # short capture with a fixed tab bar: content top, tab bar bottom,
+        # the last content row stretched between them
+        content, tab = shot.crop((0, 0, SW, cut_at)), shot.crop((0, tab_at, SW, shot.height))
+        screen.paste(top_row, (0, 0))
+        screen.paste(content, (0, STATUS_H))
+        gap_top, gap_bot = STATUS_H + content.height, SH - SAFE_B - tab.height
+        filler = content.crop((0, content.height - 6, SW, content.height - 5)).resize((SW, max(1, gap_bot - gap_top)))
+        screen.paste(filler, (0, gap_top))
+        screen.paste(tab, (0, gap_bot))
+    elif STATUS_H + shot.height + SAFE_B <= SH:
         # short capture: keep its tab bar at the bottom (as on a real phone) and
         # let the top edge colour fill the extra height above the content
         screen.paste(Image.new('RGB', (SW, SH - shot.height - SAFE_B), med), (0, 0))
@@ -130,4 +150,5 @@ def build(src, out, crop_top=0, out_w=620):
 
 if __name__ == '__main__':
     a = sys.argv
-    build(a[1], a[2], int(a[3]) if len(a) > 3 else 0, int(a[4]) if len(a) > 4 else 620)
+    build(a[1], a[2], int(a[3]) if len(a) > 3 else 0, int(a[4]) if len(a) > 4 else 620,
+          *([int(v) for v in a[5].split(':')][::-1] if len(a) > 5 else []))
