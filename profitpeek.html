@@ -642,6 +642,26 @@
   .result-list .r-value { flex: 0 1 55%; text-align: right; font-weight: 600; color: #10151B; }
   @media (max-width: 720px) { .result-list .r-value { text-align: left; } }
   @media (max-width: 720px) { .arc { grid-template-columns: 1fr; gap: 10px; } .result-list li { flex-direction: column; gap: 6px; } }
+
+  /* ---- case restructure: build facts in the hero, result + reflection before the closing ---- */
+  .case-facts { margin: 26px 0 0; padding: 0; display: grid; gap: 0; max-width: 560px; border-top: 1px solid rgba(16,21,27,0.14); }
+  .case-facts > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(16,21,27,0.14); }
+  .case-facts dt { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #65736D; padding-top: 2px; }
+  .case-facts dd { margin: 0; font-size: 14px; line-height: 1.5; color: #10151B; }
+  .strip.five { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 900px) { .strip.five { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 500px) { .strip.five { grid-template-columns: repeat(2, 1fr); } }
+  .result-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  .result-list li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.6; color: rgba(16,21,27,0.82); }
+  .result-list li::before { content: '→'; position: absolute; left: 0; color: #10151B; }
+  .build-note { margin-top: 22px !important; padding: 14px 16px; border: 1px solid rgba(16,21,27,0.14); border-radius: 10px; font-size: 14.5px !important; }
+  .build-note strong { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #65736D; display: block; margin-bottom: 4px; }
+  .reflection { border-left: 2px solid #A5B7C9; padding-left: 22px; }
+  .reflection h2 { font-family: 'Instrument Serif', serif !important; font-style: italic; font-weight: 400 !important; -webkit-text-stroke: 0 !important; }
+  @media (max-width: 600px) { .case-facts > div { grid-template-columns: 1fr; gap: 2px; } }
+  /* anchor jumps land below the sticky navbar */
+  .section[id] { scroll-margin-top: 128px; }
+  @media (max-width: 720px) { .section[id] { scroll-margin-top: 84px; } }
 </style>
 <script>
 /* if a language was already chosen (localStorage or cookie), hide the first-visit
@@ -697,16 +717,23 @@
       <p class="eyebrow">Caso propio · ProfitPeek · Producto</p>
       <h1>Para quien lleva varios negocios a la vez</h1>
       <p class="lede">ProfitPeek es mi propio producto, no un encargo de cliente. Lo diseño, lo construyo y lo opero yo misma con Claude Code: una app para quien maneja dos, tres, cinco negocios al tiempo y necesita saber, cada mes, cuál realmente le está dejando plata.</p>
+      <dl class="case-facts">
+        <div><dt>Rol</dt><dd>Producto propio: decido, diseño, construyo y opero</dd></div>
+        <div><dt>Herramientas</dt><dd>Claude Code · Next.js · Supabase · Tailwind</dd></div>
+        <div><dt>Proceso</dt><dd>De la idea al producto en producción, sin traspaso entre diseño y desarrollo</dd></div>
+        <div><dt>Estado</dt><dd>En producción en profitpeek.site</dd></div>
+      </dl>
     </div>
     <div class="hero-shot-wrap reveal" style="flex:0 0 auto; width:280px; max-width:80vw;">
       <div class="shot narrow"><img src="./assets/profitpeek/pp-inicio.webp" alt="Pantalla de inicio de ProfitPeek"></div>
     </div>
   </div>
-  <div class="strip">
+  <div class="strip five">
     <a class="strip-item" href="#contexto" data-jump="contexto"><p class="n">01</p><p class="t">Llevar las cuentas a ojo</p></a>
     <a class="strip-item" href="#voz" data-jump="voz"><p class="n">02</p><p class="t">Decirlo en vez de teclearlo</p></a>
     <a class="strip-item" href="#marca" data-jump="marca"><p class="n">03</p><p class="t">Un criterio de marca</p></a>
     <a class="strip-item" href="#compartidos" data-jump="compartidos"><p class="n">04</p><p class="t">Repartir lo que es de todos</p></a>
+    <a class="strip-item" href="#resultado" data-jump="resultado"><p class="n">05</p><p class="t">El resultado</p></a>
   </div>
 </div>
 
@@ -787,11 +814,27 @@
 
 <div class="container">
   <div class="section reveal" id="marca">
-    <p class="section-tag">03 · Un criterio de marca</p>
+    <p class="section-tag">03 · La decisión</p>
     <h2>Por qué solo íconos, nunca emojis</h2>
     <p>ProfitPeek maneja dinero real de negocios reales. Decidí que la marca entera usara solo íconos en el rango de color de la marca, nunca emojis: un emoji se siente casual, y esto necesita sentirse como una herramienta en la que se puede confiar con las cuentas del mes.</p>
     <button class="detail-toggle" type="button"><span class="dt-icon">+</span> <span>Ver por qué esto importaba</span></button>
     <p class="detail-text">Un emoji cambia de aspecto entre sistemas operativos y compite visualmente con los números, que son lo único que de verdad importa en esta pantalla. Un ícono propio, en un solo color, deja que el número sea lo primero que se lee.</p>
+  </div>
+</div>
+<div class="wide">
+  <div class="section reveal">
+    <div class="subgrid">
+      <div class="subcard reveal">
+        <h3>La alternativa: emojis</h3>
+        <p>Rápidos y cercanos, pero cambian de aspecto entre sistemas operativos y compiten con los números.</p>
+        <span class="verdict fail">Se sentía casual para una app que maneja dinero real</span>
+      </div>
+      <div class="subcard reveal">
+        <h3>Lo que elegí: íconos propios, en un solo color</h3>
+        <p>En el rango de color de la marca, para que el número sea siempre lo primero que se lee.</p>
+        <span class="verdict win">Una herramienta en la que se puede confiar con las cuentas del mes</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -858,9 +901,25 @@
 </div>
 
 <div class="container">
-  <div class="section reveal">
-    <p class="section-tag">Sitio en vivo</p>
+  <div class="section reveal" id="resultado">
+    <p class="section-tag">05 · El resultado</p>
+    <h2>Un producto que uso cada mes, con mis propios negocios</h2>
+    <ul class="result-list">
+      <li>Registrar un movimiento pasó de llenar cuatro campos a decir una frase: la IA pone monto, negocio y fecha.</li>
+      <li>Cada negocio se ve por separado, y cada plataforma con su comisión aparte: se ve cuánto queda de verdad.</li>
+      <li>Los gastos compartidos se configuran una vez y se reparten solos de ahí en adelante.</li>
+      <li>La vista de análisis responde la pregunta de fondo: cuánto puedo pagarme este mes sin dejar un negocio corto.</li>
+    </ul>
+    <p class="build-note"><strong>Cómo se construyó</strong>Lo diseño, lo construyo y lo opero yo sola con Claude Code (Next.js, Supabase, Tailwind). De la idea al producto en producción, sin traspaso entre diseño y desarrollo.</p>
     <p><a href="https://profitpeek.site" target="_blank" rel="noopener" style="color:#10151B; text-decoration:underline; text-decoration-color:#A5B7C9; text-decoration-thickness:2px; text-underline-offset:4px;">Ver el sitio en vivo ↗</a></p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section reveal reflection">
+    <p class="section-tag">Lo que me costó decidir</p>
+    <h2>Aceptar que la versión correcta no servía</h2>
+    <p>Mi primer formulario era correcto y aun así no funcionó: el problema no era el dato, era el esfuerzo de registrarlo. Me pasó algo parecido con los gastos compartidos: decidir el reparto en cada gasto parecía más flexible, pero en la práctica era repetir lo mismo cada mes. En los dos casos, la versión que funcionó fue la que le pedía menos a la persona, y me costó soltar la que se veía más completa.</p>
   </div>
 </div>
 
@@ -934,17 +993,20 @@
   var jumpTargets = Array.prototype.map.call(jumpLinks, function(a) {
     return document.getElementById(a.dataset.jump);
   });
-  var spy = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      var idx = jumpTargets.indexOf(entry.target);
-      if (idx === -1) return;
-      if (entry.isIntersecting) {
-        jumpLinks.forEach(function(a) { a.classList.remove('active'); });
-        jumpLinks[idx].classList.add('active');
-      }
-    });
-  }, { threshold: 0.4 });
-  jumpTargets.forEach(function(t) { if (t) spy.observe(t); });
+  // active = the last section whose top has passed 40% of the viewport
+  // (an IntersectionObserver marked the *next* section when the current one was short)
+  function syncStrip() {
+    var line = window.innerHeight * 0.4, idx = -1;
+    jumpTargets.forEach(function(t, i) { if (t && t.getBoundingClientRect().top <= line) idx = i; });
+    jumpLinks.forEach(function(a, i) { a.classList.toggle('active', i === idx); });
+  }
+  var stripTick = false;
+  window.addEventListener('scroll', function() {
+    if (stripTick) return; stripTick = true;
+    requestAnimationFrame(function() { stripTick = false; syncStrip(); });
+  }, { passive: true });
+  window.addEventListener('resize', syncStrip);
+  syncStrip();
 
 
   var I18N = {
