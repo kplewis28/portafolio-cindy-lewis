@@ -408,7 +408,7 @@
   .cf-legend > span { display: inline-flex; align-items: center; gap: 8px; }
   .cf-legend b { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 600 10px/18px 'IBM Plex Mono', monospace; text-align: center; }
   /* 02 Frau DJ: wide, text left, drawing right */
-  .cf-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; padding-top: 44px; border-top: 1px solid var(--line-strong); }
+  .cf-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
   .cf-wide .cf-frame img { background: #E4E2D9; }
   /* 03 Stone + 04 ÚNA: asymmetric pair, one dark card for impact, the other offset */
   .cf-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
@@ -649,6 +649,48 @@
   }
   /* the "now" marker keeps clew's lime as its one deliberate nod, everywhere else is signal blue */
   .roles-grid li.is-now .role-years::before { background: #D9F24C; box-shadow: 0 0 0 3px rgba(217,242,76,0.28); }
+  /* less template: no divider lines, real buttons, each case states its decision its own way */
+  .cases-index { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; border: 0; }
+  .cases-index a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 0; border-radius: 999px; background: rgba(165,183,201,0.3); transition: background .2s, color .2s; }
+  .cases-index a:hover { padding-left: 16px; background: var(--ink); color: var(--bg); }
+  .cases-index a:hover .ci-k { color: rgba(241,240,233,0.7); }
+  .cases-index a:hover .ci-dot { background: var(--lime); }
+  .ci-t { font-size: 15px; }
+  .ci-k { font-size: 10px; }
+  .pp-facts { border-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; max-width: 560px; }
+  .pp-facts > div { display: block; padding: 0; border: 0; }
+  .pp-facts > div:last-child { grid-column: 1 / -1; }
+  .pp-facts dt { margin-bottom: 6px; }
+  .cf-spec { border-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; max-width: 520px; }
+  .cf-spec > div { display: block; padding: 0; border: 0; }
+  .cf-spec dt { margin-bottom: 6px; }
+  /* Frau DJ: the decision is the headline of the story, set as a quote */
+  .cf-wide .cf-spec { grid-template-columns: 1fr; gap: 20px; }
+  .cf-wide .cf-spec > div:first-child dd { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.28; color: var(--ink); padding-left: 18px; border-left: 2px solid var(--accent); }
+  /* ÚNA: the result sits in a soft panel */
+  .cf-offset .cf-spec { grid-template-columns: 1fr; gap: 16px; }
+  .cf-offset .cf-spec > div:last-child { padding: 16px 18px; border-radius: 16px; background: rgba(165,183,201,0.26); }
+  /* the call to action: Cindy's own button. Crop marks at the corners (same as the image frames) and an arrow drawn as a dimension line */
+  .pp-feature .case-link, .cf-case .case-link { --cm: var(--ink); position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 15px 22px 15px 22px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); transition: background .25s ease, color .25s ease; }
+  .pp-feature .case-link::before, .cf-case .case-link::before { content: ''; position: absolute; inset: 0; pointer-events: none; transition: inset .25s cubic-bezier(.2,.8,.2,1);
+    background:
+      linear-gradient(var(--cm), var(--cm)) left top / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) left top / 1.5px 12px no-repeat,
+      linear-gradient(var(--cm), var(--cm)) right top / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) right top / 1.5px 12px no-repeat,
+      linear-gradient(var(--cm), var(--cm)) left bottom / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) left bottom / 1.5px 12px no-repeat,
+      linear-gradient(var(--cm), var(--cm)) right bottom / 12px 1.5px no-repeat, linear-gradient(var(--cm), var(--cm)) right bottom / 1.5px 12px no-repeat; }
+  .pp-feature .case-link > span:first-child, .cf-case .case-link > span:first-child { text-decoration: none; }
+  .pp-feature .case-arrow, .cf-case .case-arrow { position: relative; display: inline-block; width: 26px; height: 1.5px; background: currentColor; font-size: 0; transition: width .3s cubic-bezier(.2,.8,.2,1); }
+  .pp-feature .case-arrow::before, .cf-case .case-arrow::before { content: ''; position: absolute; left: 0; top: -4px; width: 1.5px; height: 9.5px; background: currentColor; }
+  .pp-feature .case-arrow::after, .cf-case .case-arrow::after { content: ''; position: absolute; right: 0; top: -3.5px; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transform-origin: 70% 30%; }
+  .pp-feature:hover .case-link, .cf-case:hover .case-link, .pp-feature .case-link:focus-visible, .cf-case:focus-visible .case-link { background: var(--ink); color: var(--bg); }
+  .pp-feature:hover .case-link::before, .cf-case:hover .case-link::before { inset: -6px; }
+  .pp-feature:hover .case-arrow, .cf-case:hover .case-arrow { width: 44px; transform: none; }
+  /* on the dark cards: paper text, signal-blue marks, fills signal blue */
+  .pp-feature .case-link, .cf-dark .case-link { --cm: var(--accent); color: var(--bg); }
+  .pp-feature:hover .case-link, .cf-dark:hover .case-link { background: var(--accent); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .case-link, .case-link::before, .case-arrow { transition: none !important; } }
+  @media (max-width: 560px) { .cf-spec, .pp-facts { grid-template-columns: 1fr; } .cases-index { justify-content: flex-start; } .cf-legend { flex-wrap: nowrap; justify-content: space-between; gap: 6px; font-size: 9.5px; letter-spacing: 0.03em; } }
 </style>
 </head>
 <body>
@@ -767,7 +809,7 @@
     </div>
 
     <div class="cf">
-      <a class="cf-case cf-wide flow-step about-reveal" id="c-dj" data-n="02" style="--nt:44px" href="./fraudj.html">
+      <a class="cf-case cf-wide flow-step about-reveal" id="c-dj" data-n="02" style="--nt:4px" href="./fraudj.html">
         <span class="cf-text">
           <span class="cf-meta">[ <span data-i18n="case.dj.meta">Reservas y contratos · Frau DJ</span> ]</span>
           <span class="cf-title" role="heading" aria-level="3" data-i18n="case.dj.title">De una solicitud a un evento <em>firmado</em>, sin papeles</span>
