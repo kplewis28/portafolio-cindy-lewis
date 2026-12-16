@@ -688,6 +688,21 @@
   .about-who { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
   .about-who span { color: var(--accent); }
   @media (max-width: 560px) { .about-avatar { width: 60px; height: 60px; } }
+  /* why it matters: title + button on the left, four points with icons on the right */
+  .why { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; padding: 56px; border-radius: 24px; background: var(--surface); }
+  .why-h { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -0.025em; color: var(--ink); }
+  .why-h em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent); }
+  .why-cta { display: inline-flex; align-items: center; margin-top: 28px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s ease, color .2s ease; }
+  .why-cta:hover { background: var(--ink); color: var(--bg); }
+  .why-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+  .why-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bg); margin-bottom: 16px; }
+  .why-ic svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .why-lead .why-ic { background: var(--ink); }
+  .why-lead .why-ic svg { stroke: var(--lime); }
+  .why-t { margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.015em; color: var(--ink); }
+  .why-d { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  @media (max-width: 900px) { .why { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 560px) { .why { padding: 32px 22px; margin: 0 -4px; } .why-grid { grid-template-columns: 1fr; gap: 30px; } }
 </style>
 </head>
 <body>
@@ -931,18 +946,21 @@
       </ol>
     </div>
 
-    <p class="about-reveal" data-i18n="about.whyTag" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin:0 0 18px;">Por qué le importa a tu equipo</p>
-    <ul class="about-highlight about-reveal">
-      <li data-i18n="about.why1">Entrego producto que funciona: yo misma lo construyo con Claude Code.</li>
-      <li data-i18n="about.why2">He manejado mi propio negocio, así que diseño como si las restricciones fueran reales.</li>
-      <li data-i18n="about.why3">Hago las pruebas de usuario yo misma y uso lo que aprendo para iterar y ajustar el producto a la necesidad real de la gente, no a la que suponíamos.</li>
-      <li data-i18n="about.why4">Trabajo freelance de extremo a extremo: puedo diseñar y construir el producto yo misma, o trabajar con tu equipo de desarrollo y entregarle todo lo que necesita. Tengo disponibilidad para proyectos remotos.</li>
-    </ul>
-
-
-    <div class="about-reveal" style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
-      <a href="./about.html" class="about-link" data-i18n="about.readFull" style="font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Leer la historia completa →</a>
+    <div class="why about-reveal">
+      <div class="why-head">
+        <h3 class="why-h" data-i18n="about.whyTag">Por qué le importa a <em>tu equipo</em></h3>
+        <a href="./about.html" class="why-cta" data-i18n="about.readFull">Leer la historia completa →</a>
+      </div>
+      <ul class="why-grid">
+        <li class="why-item why-lead"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><p class="why-t" data-i18n="about.why1t">Producto funcionando</p><p class="why-d" data-i18n="about.why1">Entrego producto que funciona: yo misma lo construyo con Claude Code.</p></li>
+        <li class="why-item"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8h17v11.5h-17z"/><path d="M8.5 8V5h7v3"/><path d="M3.5 13h17"/></svg></span><p class="why-t" data-i18n="about.why2t">Restricciones reales</p><p class="why-d" data-i18n="about.why2">He manejado mi propio negocio, así que diseño como si las restricciones fueran reales.</p></li>
+        <li class="why-item"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.4-3.8 4.4-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg></span><p class="why-t" data-i18n="about.why3t">Pruebo con usuarios</p><p class="why-d" data-i18n="about.why3">Hago las pruebas de usuario yo misma y uso lo que aprendo para ajustar el producto a lo que la gente necesita de verdad.</p></li>
+        <li class="why-item"><span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19.5c1-3 3.2-4.5 6-4.5s5 1.5 6 4.5"/><path d="M14.5 15.2c.6-.1 1.3-.2 2-.2 2.8 0 5 1.5 6 4.5"/></svg></span><p class="why-t" data-i18n="about.why4t">Sola o con tu equipo</p><p class="why-d" data-i18n="about.why4">Trabajo freelance de extremo a extremo: puedo diseñar y construir el producto yo misma, o trabajar con tu equipo de desarrollo y entregarle todo lo que necesita. Tengo disponibilidad para proyectos remotos.</p></li>
+      </ul>
     </div>
+
+
+    
   </div>
 </section>
 
@@ -1175,10 +1193,14 @@
         'alt.habAdmin': 'Mockup de la app de administrador de Habitanto con las unidades en mora',
         'alt.habRes': 'Mockup de la app de residente de Habitanto con el saldo pendiente y el botón Pagar ahora',
         'alt.tanMac': 'MacBook con el constructor de agentes de Tangering',
-        'about.whyTag': 'Por qué le importa a tu equipo',
+        'about.whyTag': 'Por qué le importa a <em>tu equipo</em>',
+        'about.why1t': 'Producto funcionando',
+        'about.why2t': 'Restricciones reales',
+        'about.why3t': 'Pruebo con usuarios',
+        'about.why4t': 'Sola o con tu equipo',
         'about.why1': 'Entrego producto que funciona: yo misma lo construyo con Claude Code.',
         'about.why2': 'He manejado mi propio negocio, así que diseño como si las restricciones fueran reales.',
-        'about.why3': 'Hago las pruebas de usuario yo misma y uso lo que aprendo para iterar y ajustar el producto a la necesidad real de la gente, no a la que suponíamos.',
+        'about.why3': 'Hago las pruebas de usuario yo misma y uso lo que aprendo para ajustar el producto a lo que la gente necesita de verdad.',
         'about.why4': 'Trabajo freelance de extremo a extremo: puedo diseñar y construir el producto yo misma, o trabajar con tu equipo de desarrollo y entregarle todo lo que necesita. Tengo disponibilidad para proyectos remotos.',
         'about.readFull': 'Leer la historia completa →'
       },
@@ -1284,10 +1306,14 @@
         'alt.habAdmin': 'Mockup of Habitanto\'s admin app showing overdue units',
         'alt.habRes': 'Mockup of Habitanto\'s resident app with the pending balance and the Pay now button',
         'alt.tanMac': 'MacBook showing Tangering\'s agent builder',
-        'about.whyTag': 'Why it matters to your team',
+        'about.whyTag': 'Why it matters to <em>your team</em>',
+        'about.why1t': 'Working product',
+        'about.why2t': 'Real constraints',
+        'about.why3t': 'I test with users',
+        'about.why4t': 'Solo or with your team',
         'about.why1': 'I ship working product: I build it myself with Claude Code.',
         'about.why2': "I've run my own business, so I design like the constraints are real.",
-        'about.why3': 'I run user testing myself and use what I learn to iterate and adjust the product toward what people actually need, not what we assumed.',
+        'about.why3': 'I run user testing myself and use what I learn to adjust the product to what people actually need.',
         'about.why4': 'I work freelance end to end: I can design and build the product myself, or work with your dev team and give them everything they need. I\'m available for remote projects.',
         'about.readFull': 'Read the full story →'
       }
