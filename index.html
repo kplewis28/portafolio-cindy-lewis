@@ -341,29 +341,77 @@
     .mf-row { grid-template-columns: 1fr; gap: 2px; }
   }
 
-  /* full cases (Frau DJ, Stone, ÚNA): one row each, image beside the story, sides alternate */
-  .more-grid.full { grid-template-columns: 1fr; gap: 0; border-bottom: 1px solid var(--line-strong); }
-  .more-grid.full .more-item { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; padding: 44px 0; }
-  .more-grid.full li:nth-child(even) .more-item { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .more-grid.full li:nth-child(even) .more-thumb { order: 2; }
-  .more-grid.full .more-thumb { aspect-ratio: 16 / 10; border-radius: 16px; }
-  .more-grid.full .more-body { gap: 12px; }
-  .more-grid.full .more-title { font-size: clamp(22px, 2vw, 27px); line-height: 1.22; letter-spacing: -0.02em; max-width: 24ch; }
-  .more-grid.full .more-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .more-grid.full .mf-row { grid-template-columns: 1fr; gap: 6px; align-content: start; }
-  .more-grid.full .mf-v { font-size: 14px; }
-  .more-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; }
-  .more-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .more-chips .chip { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.02em; color: var(--ink-2); padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; }
-  .more-grid.full .case-link { margin-top: 10px; font-size: 14px; }
-  @media (max-width: 900px) {
-    .more-grid.full .more-item { grid-template-columns: 1fr; gap: 22px; padding: 32px 0; }
-    .more-grid.full li:nth-child(even) .more-item { grid-template-columns: 1fr; }
-    .more-grid.full li:nth-child(even) .more-thumb { order: 0; }
+  /* full cases (Frau DJ, Stone, ÚNA): brand system "product in the making". Three different compositions, technical frames, numbered references */
+  .cf { display: grid; gap: 88px; }
+  .cf-case { display: grid; text-decoration: none; color: var(--ink); }
+  .cf-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .cf-fig { display: block; min-width: 0; }
+  .cf-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #65736D; }
+  .cf-title { display: block; margin-top: 16px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(30px, 3.1vw, 44px); line-height: 1.06; letter-spacing: -0.03em; max-width: 17ch; }
+  .cf-title em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .cf-spec { margin: 28px 0 0; width: 100%; max-width: 460px; border-top: 1px solid var(--line-strong); }
+  .cf-spec > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .cf-spec dt { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .cf-spec dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .cf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .cf-chips .chip { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: rgba(165,183,201,0.32); color: var(--ink); white-space: nowrap; }
+  .cf-case .case-link { margin-top: 24px; font-size: 14px; }
+  .cf-case:hover .case-arrow { transform: translateX(4px); }
+  /* technical frame: crop marks outside the image, dimension line under it */
+  .cf-frame { position: relative; display: block; --cm: var(--line-strong); }
+  .cf-frame::before { content: ''; position: absolute; inset: -12px; pointer-events: none; z-index: 1;
+    background:
+      linear-gradient(var(--cm), var(--cm)) left top / 16px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) left top / 1px 16px no-repeat,
+      linear-gradient(var(--cm), var(--cm)) right top / 16px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) right top / 1px 16px no-repeat,
+      linear-gradient(var(--cm), var(--cm)) left bottom / 16px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) left bottom / 1px 16px no-repeat,
+      linear-gradient(var(--cm), var(--cm)) right bottom / 16px 1px no-repeat, linear-gradient(var(--cm), var(--cm)) right bottom / 1px 16px no-repeat; }
+  .cf-frame img { display: block; width: 100%; height: auto; border-radius: 8px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .cf-frame { overflow: visible; }
+  .cf-case:hover .cf-frame img { transform: translateY(-4px); }
+  .cf-dim { display: flex; align-items: center; gap: 10px; margin-top: 22px; height: 10px; border-left: 1px solid var(--line-strong); border-right: 1px solid var(--line-strong);
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .cf-dim::before, .cf-dim::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+  .cf-pin { position: absolute; top: 9%; z-index: 2; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--ink); color: var(--bg);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; line-height: 24px; text-align: center; box-shadow: 0 0 0 4px rgba(165,183,201,0.55); }
+  .cf-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 13px; color: var(--ink-2); }
+  .cf-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+  .cf-legend b { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 600 10px/18px 'IBM Plex Mono', monospace; text-align: center; }
+  /* 02 Frau DJ: wide, text left, drawing right */
+  .cf-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; padding-top: 44px; border-top: 1px solid var(--line-strong); }
+  .cf-wide .cf-frame img { background: #E4E2D9; }
+  /* 03 Stone + 04 ÚNA: asymmetric pair, one dark card for impact, the other offset */
+  .cf-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .cf-pair .cf-case { grid-template-columns: 1fr; gap: 30px; }
+  .cf-pair .cf-title { font-size: clamp(26px, 2.4vw, 34px); }
+  .cf-offset { margin-top: 160px; }
+  .cf-dark { background: var(--ink); color: var(--bg); border-radius: 24px; padding: 34px 34px 38px; }
+  .cf-dark .cf-frame { --cm: rgba(241,240,233,0.3); }
+  .cf-dark .cf-dim { color: rgba(241,240,233,0.5); border-color: rgba(241,240,233,0.3); }
+  .cf-dark .cf-dim::before, .cf-dark .cf-dim::after { background: rgba(241,240,233,0.3); }
+  .cf-dark .cf-meta { color: var(--accent); }
+  .cf-dark .cf-title em { color: var(--accent); }
+  .cf-dark .cf-spec { border-top-color: rgba(241,240,233,0.25); }
+  .cf-dark .cf-spec > div { border-bottom-color: rgba(241,240,233,0.12); }
+  .cf-dark .cf-spec dt { color: var(--accent); }
+  .cf-dark .cf-spec dd { color: rgba(241,240,233,0.82); }
+  .cf-dark .chip { background: rgba(241,240,233,0.1); color: var(--bg); }
+  .cf-dark .tbd { border-color: rgba(241,240,233,0.3); color: rgba(241,240,233,0.6); }
+  .cf-dark .case-link { color: var(--bg); }
+  @media (max-width: 960px) {
+    .cf { gap: 64px; }
+    .cf-wide { grid-template-columns: 1fr; gap: 36px; }
+    .cf-wide .cf-fig { order: -1; }
+    .cf-pair { grid-template-columns: 1fr; gap: 64px; }
+    .cf-offset { margin-top: 0; }
   }
   @media (max-width: 560px) {
-    .more-grid.full .more-facts { grid-template-columns: 1fr; gap: 16px; }
+    .cf-dark { padding: 24px 20px 28px; border-radius: 20px; }
+    .cf-meta { font-size: 10px; letter-spacing: 0.06em; }
+    .cf-spec > div { grid-template-columns: 1fr; gap: 4px; }
+    .cf-pin { width: 20px; height: 20px; line-height: 20px; margin-left: -10px; font-size: 10px; }
+    .cf-frame::before { inset: -8px; }
   }
+  @media (prefers-reduced-motion: reduce) { .cf-frame img { transition: none; } }
   /* previous work: one quiet row each */
   .prev-label { margin-top: 64px; }
   .prev-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line-strong); }
@@ -673,38 +721,52 @@
     </a>
 
     <p class="more-label about-reveal" data-i18n="cases.more">Más casos completos</p>
-    <ul class="more-grid full">
-      <li class="about-reveal"><a class="more-item" href="./fraudj.html">
-        <span class="more-thumb"><img src="./assets/fraudj/dj-thumb.webp" alt="Solicitud, firma online y reserva confirmada en el sistema de Frau DJ" data-i18n-alt="alt.dj" loading="lazy" width="1600" height="900"></span>
-        <span class="more-body">
-          <span class="more-meta" data-i18n="case.dj.meta">02 · Reservas y contratos · Frau DJ</span>
-          <span class="more-title" data-i18n="case.dj.title">De una solicitud a un evento firmado, sin papeles</span>
-          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.dj.decision">Cambié el botón "sí, reservamos" por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v" data-i18n="case.dj.result">En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.</span></span></span>
-          <span class="more-stack"><span class="mf-k" data-i18n="facts.stack">Stack</span><span class="more-chips"><span class="chip">Claude Code</span><span class="chip">Cloudflare Pages + D1</span><span class="chip">Resend</span><span class="chip">jsPDF</span></span></span>
+    <div class="cf">
+      <a class="cf-case cf-wide about-reveal" href="./fraudj.html">
+        <span class="cf-text">
+          <span class="cf-meta">[ <span data-i18n="case.dj.meta">02 · Reservas y contratos · Frau DJ</span> ]</span>
+          <span class="cf-title" role="heading" aria-level="3" data-i18n="case.dj.title">De una solicitud a un evento <em>firmado</em>, sin papeles</span>
+          <dl class="cf-spec"><div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="case.dj.decision">Cambié el botón "sí, reservamos" por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.</dd></div><div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="case.dj.result">En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.</span></dd></div></dl>
+          <span class="cf-chips"><span class="chip">Claude Code</span><span class="chip">Cloudflare Pages + D1</span><span class="chip">Resend</span><span class="chip">jsPDF</span></span>
           <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
         </span>
-      </a></li>
-      <li class="about-reveal" style="transition-delay:0.08s;"><a class="more-item" href="./stone-art-precision.html">
-        <span class="more-thumb"><img src="./assets/stone-art-hero.webp" alt="App de pedidos y facturación de Stone Art Precision" data-i18n-alt="alt.stone" loading="lazy"></span>
-        <span class="more-body">
-          <span class="more-meta" data-i18n="case.stone.meta">03 · App interna · Stone Art Precision</span>
-          <span class="more-title" data-i18n="case.stone.title">De procesos sueltos a un solo flujo, del pedido a la factura</span>
-          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></span></span></span>
-          <span class="more-stack"><span class="mf-k" data-i18n="facts.stack">Stack</span><span class="more-chips"><span class="chip">Claude Code</span><span class="chip">React (PWA)</span><span class="chip">Supabase</span><span class="chip">Vercel</span></span></span>
-          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+        <span class="cf-fig">
+          <span class="cf-frame"><img src="./assets/fraudj/dj-thumb.webp" alt="Solicitud, firma online y reserva confirmada en el sistema de Frau DJ" data-i18n-alt="alt.dj" loading="lazy" width="1600" height="900">
+            <span class="cf-pin" style="left:23%" aria-hidden="true">1</span><span class="cf-pin" style="left:50%" aria-hidden="true">2</span><span class="cf-pin" style="left:77%" aria-hidden="true">3</span>
+          </span>
+          <span class="cf-dim" aria-hidden="true"><span>fig. 02 · fraudj.ch</span></span>
+          <span class="cf-legend"><span><b>1</b><span data-i18n="cf.dj.1">Solicitud</span></span><span><b>2</b><span data-i18n="cf.dj.2">Firma online</span></span><span><b>3</b><span data-i18n="cf.dj.3">Reserva confirmada</span></span></span>
         </span>
-      </a></li>
-      <li class="about-reveal" style="transition-delay:0.16s;"><a class="more-item" href="./una.html">
-        <span class="more-thumb"><img src="./assets/una/una-encuentro.webp" alt="Sección del próximo encuentro de ÚNA en la Sierra Nevada de Santa Marta" data-i18n-alt="alt.una" loading="lazy"></span>
-        <span class="more-body">
-          <span class="more-meta" data-i18n="case.una.meta">04 · Sitio + postulación · ÚNA</span>
-          <span class="more-title" data-i18n="case.una.title">De una postulación manual a un sitio que se actualiza solo</span>
-          <span class="more-facts"><span class="mf-row"><span class="mf-k" data-i18n="facts.decision">Decisión</span><span class="mf-v" data-i18n="case.una.decision">Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.</span></span><span class="mf-row"><span class="mf-k" data-i18n="facts.result">Resultado</span><span class="mf-v"><span data-i18n="case.una.result">En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.</span> <span class="tbd" data-i18n="tbd.una">por confirmar · postulaciones recibidas</span></span></span></span>
-          <span class="more-stack"><span class="mf-k" data-i18n="facts.stack">Stack</span><span class="more-chips"><span class="chip">Claude Code</span><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Stripe</span><span class="chip">Vercel</span></span></span>
-          <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
-        </span>
-      </a></li>
-    </ul>
+      </a>
+      <div class="cf-pair">
+        <a class="cf-case cf-dark about-reveal" href="./stone-art-precision.html">
+          <span class="cf-fig">
+            <span class="cf-frame"><img src="./assets/stone-art-hero.webp" alt="App de pedidos y facturación de Stone Art Precision" data-i18n-alt="alt.stone" loading="lazy"></span>
+            <span class="cf-dim" aria-hidden="true"><span>fig. 03</span></span>
+          </span>
+          <span class="cf-text">
+            <span class="cf-meta">[ <span data-i18n="case.stone.meta">03 · App interna · Stone Art Precision</span> ]</span>
+            <span class="cf-title" role="heading" aria-level="3" data-i18n="case.stone.title">De procesos sueltos a <em>un solo flujo</em>, del pedido a la factura</span>
+            <dl class="cf-spec"><div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="case.stone.decision">Descarté el dashboard de escritorio: el inicio ordena los pedidos por urgencia, para revisarse de pie en el taller.</dd></div><div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="case.stone.result">En uso diario en el taller; la factura sale en francos suizos con IVA y redondeo calculados solos.</span> <span class="tbd" data-i18n="tbd.stone">por confirmar · tiempo del pedido a la factura, antes y ahora</span></dd></div></dl>
+            <span class="cf-chips"><span class="chip">Claude Code</span><span class="chip">React (PWA)</span><span class="chip">Supabase</span><span class="chip">Vercel</span></span>
+            <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="cf-case cf-offset about-reveal" style="transition-delay:0.08s;" href="./una.html">
+          <span class="cf-fig">
+            <span class="cf-frame"><img src="./assets/una/una-encuentro.webp" alt="Sección del próximo encuentro de ÚNA en la Sierra Nevada de Santa Marta" data-i18n-alt="alt.una" loading="lazy"></span>
+            <span class="cf-dim" aria-hidden="true"><span>fig. 04 · una.eco</span></span>
+          </span>
+          <span class="cf-text">
+            <span class="cf-meta">[ <span data-i18n="case.una.meta">04 · Sitio + postulación · ÚNA</span> ]</span>
+            <span class="cf-title" role="heading" aria-level="3" data-i18n="case.una.title">De una postulación manual a un sitio que <em>se actualiza solo</em></span>
+            <dl class="cf-spec"><div><dt data-i18n="facts.decision">Decisión</dt><dd data-i18n="case.una.decision">Postulación en 9 pasos, una pregunta por pantalla, y un sitio que el equipo actualiza sin tocar código ni depender de mí.</dd></div><div><dt data-i18n="facts.result">Resultado</dt><dd><span data-i18n="case.una.result">En vivo en una.eco, con panel propio para revisar, aprobar y gestionar cupos.</span> <span class="tbd" data-i18n="tbd.una">por confirmar · postulaciones recibidas</span></dd></div></dl>
+            <span class="cf-chips"><span class="chip">Claude Code</span><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Stripe</span><span class="chip">Vercel</span></span>
+            <span class="case-link"><span data-i18n="case.cta">Ver el caso</span> <span class="case-arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
 
     <p class="more-label prev-label about-reveal" data-i18n="cases.prev">Trabajo anterior</p>
     <ul class="prev-list about-reveal">
@@ -1004,15 +1066,16 @@
         'pp.desc': 'Mi propio producto, para quien lleva varios negocios a la vez y necesita saber, cada mes, cuál le está dejando plata.',
         'pp.caption': 'Entrada por voz · captura real',
         'case.dj.meta': '02 · Reservas y contratos · Frau DJ',
-        'case.dj.title': 'De una solicitud a un evento firmado, sin papeles',
+        'cf.dj.1': 'Solicitud', 'cf.dj.2': 'Firma online', 'cf.dj.3': 'Reserva confirmada',
+        'case.dj.title': 'De una solicitud a un evento <em>firmado</em>, sin papeles',
         'case.dj.decision': 'Cambié el botón "sí, reservamos" por un contrato que se arma solo y se firma online, con el dedo o escribiendo el nombre.',
         'case.dj.result': 'En uso diario en fraudj.ch, con contratos reales ya firmados online y el PDF en el correo de las dos partes.',
         'alt.dj': 'Solicitud, firma online y reserva confirmada en el sistema de Frau DJ',
         'case.stone.meta': '03 · App interna · Stone Art Precision',
-        'case.stone.title': 'De procesos sueltos a un solo flujo, del pedido a la factura',
+        'case.stone.title': 'De procesos sueltos a <em>un solo flujo</em>, del pedido a la factura',
         'case.stone.desc': 'Diseñada para cómo se usa de verdad: desde el celular, parada en el taller.',
         'case.una.meta': '04 · Sitio + postulación · ÚNA',
-        'case.una.title': 'De una postulación manual a un sitio que se actualiza solo',
+        'case.una.title': 'De una postulación manual a un sitio que <em>se actualiza solo</em>',
         'case.una.desc': 'Un sitio para encuentros liderados por pueblos indígenas en la Sierra Nevada, con postulación, panel de equipo y pago.',
         'alt.ppVoz': 'Una frase convertida por ProfitPeek en un ingreso, con la pregunta de qué negocio es',
         'alt.ppHome': 'Inicio de ProfitPeek con lo que te puedes pagar y la barra para anotar abajo',
@@ -1110,15 +1173,16 @@
         'pp.desc': 'My own product, for people running several businesses at once who need to know, every month, which one is actually making them money.',
         'pp.caption': 'Voice entry · real screenshot',
         'case.dj.meta': '02 · Bookings and contracts · Frau DJ',
-        'case.dj.title': 'From a request to a signed event, no paper involved',
+        'cf.dj.1': 'Request', 'cf.dj.2': 'Online signature', 'cf.dj.3': 'Booking confirmed',
+        'case.dj.title': 'From a request to a <em>signed</em> event, no paper involved',
         'case.dj.decision': 'I replaced the "yes, we\'re booking" button with a contract that fills itself in and is signed online, by finger or by typing your name.',
         'case.dj.result': 'Used daily at fraudj.ch, with real contracts already signed online and the PDF in both parties\' inbox.',
         'alt.dj': 'Request, online signature and confirmed booking in the Frau DJ system',
         'case.stone.meta': '03 · Internal app · Stone Art Precision',
-        'case.stone.title': 'From scattered steps to one flow, from order to invoice',
+        'case.stone.title': 'From scattered steps to <em>one flow</em>, from order to invoice',
         'case.stone.desc': 'Designed for how it\'s really used: on a phone, standing in the workshop.',
         'case.una.meta': '04 · Site + applications · ÚNA',
-        'case.una.title': 'From a manual application to a site that updates itself',
+        'case.una.title': 'From a manual application to a site that <em>updates itself</em>',
         'case.una.desc': 'A site for Indigenous-led gatherings in the Sierra Nevada, with applications, a team dashboard and payment.',
         'alt.ppVoz': 'A sentence turned into income by ProfitPeek, asking which business it belongs to',
         'alt.ppHome': 'ProfitPeek home with what you can pay yourself and the capture bar at the bottom',
