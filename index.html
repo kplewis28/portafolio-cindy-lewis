@@ -19,24 +19,24 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   /* ---- base palette: white + black, one soft neutral for surfaces ---- */
   :root {
-    --bg: #ffffff;
-    --surface: #f5f5f3;
-    --ink: #0b0b0c;
-    --ink-2: rgba(11,11,12,0.72);
-    --muted: rgba(11,11,12,0.5);
-    --faint: rgba(11,11,12,0.32);
-    --line: rgba(11,11,12,0.12);
-    --line-strong: rgba(11,11,12,0.3);
-    --accent: #35e80c;      /* neon green of the glasses: highlights only, never body text */
-    --accent-soft: rgba(53,232,12,0.22);
+    --bg: #F1F0E9;
+    --surface: #EAE8DE;
+    --ink: #10151B;
+    --ink-2: rgba(16,21,27,0.72);
+    --muted: rgba(16,21,27,0.5);
+    --faint: rgba(16,21,27,0.32);
+    --line: rgba(16,21,27,0.12);
+    --line-strong: rgba(16,21,27,0.3);
+    --accent: #A5B7C9;      /* neon green of the glasses: highlights only, never body text */
+    --accent-soft: rgba(165,183,201,0.22);
   }
   html, body { margin:0; background: var(--bg); color: var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: smooth; }
-  ::selection { background: #35e80c; color: #0b0b0c; }
+  ::selection { background: #A5B7C9; color: #10151B; }
 
   /* ---- top bar ---- */
   .hero-topbar {
@@ -123,7 +123,7 @@
     animation: heroIn 1.1s cubic-bezier(.2,.8,.2,1) 0.15s forwards;
   }
   .hero-name {
-    position: relative; z-index: 1; margin: -0.1em 0 0; font-family: 'Didact Gothic', 'Century Gothic', sans-serif;
+    position: relative; z-index: 1; margin: -0.1em 0 0; font-family: 'Space Grotesk', sans-serif;
     font-weight: 400; font-size: 1em; line-height: 1; letter-spacing: -0.012em;
     color: var(--ink); white-space: nowrap; -webkit-text-stroke: 0.012em var(--ink);
     opacity: 0; transform: translateY(18px);
@@ -145,7 +145,7 @@
     opacity: 0; animation: heroIn 1s ease 0.9s forwards;
   }
   /* "Lewis" leans and carries more weight, echoing the Cindy *Lewis* wordmark.
-     Didact Gothic ships one regular weight and no italic, so: controlled skew + thicker stroke. */
+     Space Grotesk ships real bold weights, so no skew/stroke hack is needed any more, kept harmless if still referenced. */
   .hero-name-em {
     display: inline-block; transform: skewX(-11deg); transform-origin: 0 100%;
     -webkit-text-stroke: 0.042em currentColor; paint-order: stroke fill;
@@ -153,7 +153,7 @@
   }
   .hero-role {
     display: flex; align-items: center; gap: 0.9em;
-    margin: 0 0 0 0.04em; font-family: 'Didact Gothic', 'Century Gothic', sans-serif;
+    margin: 0 0 0 0.04em; font-family: 'Space Grotesk', sans-serif;
     font-weight: 400; font-size: max(15px, 0.13em); line-height: 1.3; letter-spacing: 0.1em;
     color: var(--ink); -webkit-text-stroke: 0.015em var(--ink);
     opacity: 0; animation: heroIn 1s ease 0.75s forwards;
@@ -201,7 +201,7 @@
   .cases { padding: 110px 48px 110px; background: var(--surface); }
   .cases-inner { max-width: 1040px; margin: 0 auto; }
   .cases-h2 {
-    font-family: 'Didact Gothic', 'Century Gothic', sans-serif; font-weight: 400; -webkit-text-stroke: 0.012em var(--ink);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 400; -webkit-text-stroke: 0.012em var(--ink);
     font-size: clamp(34px, 4.6vw, 56px); line-height: 1; letter-spacing: -0.015em; margin: 0 0 44px;
   }
   .cases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -407,10 +407,10 @@
 
   /* language switcher: a globe says "language" at a glance; full names on hover; a label in the mobile menu */
   .lang-toggle { gap: 2px; }
-  .lang-label { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 8px; color: rgba(11,11,12,0.6); }
+  .lang-label { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 8px; color: rgba(16,21,27,0.6); }
   .lang-globe { width: 15px; height: 15px; flex: 0 0 auto; }
   .lang-word { display: none; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .lang-toggle:hover .lang-label { color: #0b0b0c; }
+  .lang-toggle:hover .lang-label { color: #10151B; }
   @media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
     .lang-word { display: inline; }
     .lang-label { padding-right: 8px; }
@@ -554,7 +554,7 @@
     <p class="cases-cue" data-i18n="hero.scroll">Conóceme</p>
     <div class="about-split">
       <div class="about-head">
-        <h2 class="about-reveal" data-i18n="about.h2" style="font-family:'Didact Gothic','Century Gothic',sans-serif; font-size:clamp(36px,5.6vw,68px); font-weight:400; letter-spacing:-0.015em; -webkit-text-stroke:0.012em var(--ink); line-height:1; color:var(--ink); margin:0; transition-delay:0.08s;">Siete roles.<br>Un instinto.</h2>
+        <h2 class="about-reveal" data-i18n="about.h2" style="font-family:'Space Grotesk',sans-serif; font-size:clamp(36px,5.6vw,68px); font-weight:400; letter-spacing:-0.015em; -webkit-text-stroke:0.012em var(--ink); line-height:1; color:var(--ink); margin:0; transition-delay:0.08s;">Siete roles.<br>Un instinto.</h2>
         <p class="about-reveal" data-i18n="about.sub" style="font-size:18px; line-height:1.6; color:var(--ink-2); max-width:440px; margin:20px 0 0; transition-delay:0.16s;">Entender el proceso real y convertirlo en un producto de IA que la gente sí usa.</p>
         <p class="about-reveal" data-i18n="about.bridge" style="font-size:15px; line-height:1.65; color:var(--muted); max-width:440px; margin:14px 0 0; transition-delay:0.2s;">El diseño industrial me enseñó a observar cómo la gente usa las cosas de verdad; los eventos, que todo tiene que funcionar a la primera, en vivo. Hoy hago lo mismo con productos de IA: los diseño, los construyo y los pruebo con personas reales.</p>
       </div>
