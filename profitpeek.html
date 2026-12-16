@@ -665,7 +665,7 @@
     opacity: 0.7;
   }
   .hero-shot-wrap::after {
-    content: 'FIG. 01 — captura real'; position: absolute; left: 0; right: 0; bottom: -34px; text-align: center;
+    content: 'FIG. 01 · captura real'; position: absolute; left: 0; right: 0; bottom: -34px; text-align: center;
     font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(241,240,233,0.5);
   }
   /* index strip on ink */
@@ -712,7 +712,7 @@
   /* ---------- decisions: concept vs result ---------- */
   .subgrid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; gap: 0 28px !important; align-items: start !important; justify-items: stretch !important; margin-top: 0 !important; position: relative; }
   .subgrid::before {
-    content: 'Decisión — lo que descarté / lo que elegí'; grid-column: 1 / -1; margin: 0 0 22px;
+    content: 'Decisión: lo que descarté / lo que elegí'; grid-column: 1 / -1; margin: 0 0 22px;
     font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage);
   }
   .wide > .section:has(> .subgrid) { padding-top: 0 !important; border-top: 0 !important; }
@@ -721,11 +721,11 @@
   .subcard p { font-size: 15.5px !important; line-height: 1.6 !important; margin: 0 0 24px !important; opacity: 1 !important; max-width: none !important; }
   .subcard::before { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 20px; }
   .subcard:has(.verdict.fail) { background: transparent !important; border: 1px dashed rgba(16,21,27,0.32) !important; margin-top: 40px; }
-  .subcard:has(.verdict.fail)::before { content: 'A — descartado'; color: var(--sage); }
+  .subcard:has(.verdict.fail)::before { content: 'A · descartado'; color: var(--sage); }
   .subcard:has(.verdict.fail) h3 { color: rgba(16,21,27,0.62) !important; text-decoration: line-through; text-decoration-color: rgba(16,21,27,0.35); text-decoration-thickness: 1px; }
   .subcard:has(.verdict.fail) p { color: rgba(16,21,27,0.62) !important; }
   .subcard:has(.verdict.win) { background: var(--ink) !important; border: 1px solid var(--ink) !important; color: var(--paper); }
-  .subcard:has(.verdict.win)::before { content: 'B — elegido'; color: var(--signal); }
+  .subcard:has(.verdict.win)::before { content: 'B · elegido'; color: var(--signal); }
   .subcard:has(.verdict.win) h3 { color: var(--paper) !important; font-size: 28px !important; }
   .subcard:has(.verdict.win) p { color: rgba(241,240,233,0.74) !important; font-size: 16.5px !important; }
   .subcard > .shot { margin: 4px 0 28px !important; max-width: 300px; }
@@ -902,7 +902,7 @@
   <div class="section reveal" id="contexto">
     <p class="section-tag"><span class="tag-n">01</span><span class="tag-l">El problema</span></p>
     <h2>Llevar varios negocios a la vez, sin saber cuál gana</h2>
-    <p>Antes de ProfitPeek, llevaba las ganancias de cada uno de mis negocios un poco a ojo: una nota por aquí, un estimado mental por allá. El problema no era la falta de datos, era no tener una vista clara de cuánto le quedaba realmente a cada negocio después de gastos, y cuánto podía pagarme a mí misma sin descapitalizar ninguno.</p>
+    <p>Antes de ProfitPeek, llevaba las ganancias de cada uno de mis negocios un poco a ojo: una nota por aquí, un estimado mental por allá. Datos había. Lo que faltaba era una vista clara de cuánto le quedaba realmente a cada negocio después de gastos, y cuánto podía pagarme a mí misma sin descapitalizar ninguno.</p>
     
   </div>
 </div>
@@ -943,7 +943,7 @@
       </div>
       <div class="subcard reveal">
         <h3>Intento 2: decirlo y ya</h3>
-        <p>Tocar el micrófono y decir “me pagaron 350 mil por un logo”: la IA lo convierte en un movimiento clasificado, sin que la persona llene nada.</p>
+        <p>Tocar el micrófono y decir "me pagaron 350 mil por un logo": la IA lo convierte en un movimiento clasificado, sin que la persona llene nada.</p>
         <div class="device phone"><img src="./assets/profitpeek/pp-voz-iphone.webp" alt="Entrada de movimiento por voz en ProfitPeek" loading="lazy" width="620" height="1289"></div>
         <span class="verdict win">Registrar un movimiento dejó de sentirse como una tarea</span>
       </div>
@@ -956,7 +956,7 @@
     <div class="attempt reverse media-heavy">
       <div class="attempt-text">
         <p class="section-tag">Cómo se ve</p>
-        <h2>Negocios y plataformas, no solo movimientos</h2>
+        <h2>Más allá de los movimientos: negocios y plataformas</h2>
         <p>Detrás de cada movimiento hay un negocio y, muchas veces, una plataforma que cobra su propia comisión. Separarlos así es lo que permite ver cuánto se queda realmente cada negocio después de lo que se lleva la plataforma.</p>
       </div>
       <div class="attempt-media media-row">
@@ -1080,7 +1080,7 @@
   <div class="section reveal reflection">
     <p class="section-tag">Lo que me costó decidir</p>
     <h2>Aceptar que la versión correcta no servía</h2>
-    <p>Mi primer formulario era correcto y aun así no funcionó: el problema no era el dato, era el esfuerzo de registrarlo. Me pasó algo parecido con los gastos compartidos: decidir el reparto en cada gasto parecía más flexible, pero en la práctica era repetir lo mismo cada mes. En los dos casos, la versión que funcionó fue la que le pedía menos a la persona, y me costó soltar la que se veía más completa.</p>
+    <p>Mi primer formulario era correcto y aun así no funcionó: lo que fallaba era el esfuerzo de registrar cada dato. Me pasó algo parecido con los gastos compartidos: decidir el reparto en cada gasto parecía más flexible, pero en la práctica era repetir lo mismo cada mes. En los dos casos, la versión que funcionó fue la que le pedía menos a la persona, y me costó soltar la que se veía más completa.</p>
   </div>
 </div>
 

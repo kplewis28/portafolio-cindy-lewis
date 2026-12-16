@@ -665,7 +665,7 @@
     opacity: 0.7;
   }
   .hero-shot-wrap::after {
-    content: 'FIG. 01 — captura real'; position: absolute; left: 0; right: 0; bottom: -34px; text-align: center;
+    content: 'FIG. 01 · captura real'; position: absolute; left: 0; right: 0; bottom: -34px; text-align: center;
     font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(241,240,233,0.5);
   }
   /* index strip on ink */
@@ -712,7 +712,7 @@
   /* ---------- decisions: concept vs result ---------- */
   .subgrid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; gap: 0 28px !important; align-items: start !important; justify-items: stretch !important; margin-top: 0 !important; position: relative; }
   .subgrid::before {
-    content: 'Decisión — lo que descarté / lo que elegí'; grid-column: 1 / -1; margin: 0 0 22px;
+    content: 'Decisión: lo que descarté / lo que elegí'; grid-column: 1 / -1; margin: 0 0 22px;
     font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage);
   }
   .wide > .section:has(> .subgrid) { padding-top: 0 !important; border-top: 0 !important; }
@@ -721,11 +721,11 @@
   .subcard p { font-size: 15.5px !important; line-height: 1.6 !important; margin: 0 0 24px !important; opacity: 1 !important; max-width: none !important; }
   .subcard::before { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 20px; }
   .subcard:has(.verdict.fail) { background: transparent !important; border: 1px dashed rgba(16,21,27,0.32) !important; margin-top: 40px; }
-  .subcard:has(.verdict.fail)::before { content: 'A — descartado'; color: var(--sage); }
+  .subcard:has(.verdict.fail)::before { content: 'A · descartado'; color: var(--sage); }
   .subcard:has(.verdict.fail) h3 { color: rgba(16,21,27,0.62) !important; text-decoration: line-through; text-decoration-color: rgba(16,21,27,0.35); text-decoration-thickness: 1px; }
   .subcard:has(.verdict.fail) p { color: rgba(16,21,27,0.62) !important; }
   .subcard:has(.verdict.win) { background: var(--ink) !important; border: 1px solid var(--ink) !important; color: var(--paper); }
-  .subcard:has(.verdict.win)::before { content: 'B — elegido'; color: var(--signal); }
+  .subcard:has(.verdict.win)::before { content: 'B · elegido'; color: var(--signal); }
   .subcard:has(.verdict.win) h3 { color: var(--paper) !important; font-size: 28px !important; }
   .subcard:has(.verdict.win) p { color: rgba(241,240,233,0.74) !important; font-size: 16.5px !important; }
   .subcard > .shot { margin: 4px 0 28px !important; max-width: 300px; }
@@ -828,7 +828,7 @@
   @media (max-width: 500px) { .strip.six { grid-template-columns: repeat(2, 1fr); } }
   .doc { max-width: 300px; margin: 0 auto; background: #fff; box-shadow: 0 30px 50px rgba(16,21,27,0.18), 0 2px 6px rgba(16,21,27,0.1); transform: rotate(1.2deg); }
   .doc img { display: block; width: 100%; height: auto; }
-  .hero-shot-wrap::after { content: 'FIG. 01 — captura real · datos de ejemplo'; }
+  .hero-shot-wrap::after { content: 'FIG. 01 · captura real, datos de ejemplo'; }
   @media (max-width: 760px) { .doc { max-width: 260px; } }
 </style>
 <script>
@@ -921,7 +921,7 @@
       <div class="attempt-text">
         <p class="section-tag">Cómo se ve</p>
         <h2>Todo empieza en la web, también hecha desde cero</h2>
-        <p>El sitio presenta a Frau DJ con la marca en grande, la música, los paquetes con precios orientativos y cómo funciona reservar. Todo lleva al mismo botón, «Jetzt buchen» (reservar ahora), que abre el formulario. El sitio es la puerta; lo que sigue es el proceso.</p>
+        <p>El sitio presenta a Frau DJ con la marca en grande, la música, los paquetes con precios orientativos y cómo funciona reservar. Todo lleva al mismo botón, "Jetzt buchen" (reservar ahora), que abre el formulario. El sitio es la puerta; lo que sigue es el proceso.</p>
       </div>
       <div class="attempt-media">
         <div class="media">
@@ -994,16 +994,16 @@
   <div class="section reveal" id="contrato">
     <p class="section-tag"><span class="tag-n">03</span><span class="tag-l">La decisión</span></p>
     <h2>Un contrato, no un botón de confirmar</h2>
-    <p>La primera versión cerraba la reserva con un botón en la oferta: «Ja, wir buchen!» (sí, reservamos). Era rápido, pero dejaba fuera lo importante. La reemplacé por el contrato: se arma solo con los datos de la solicitud (dirección, lugar, horario, precio) y ella solo revisa los campos antes de enviarlo.</p>
+    <p>La primera versión cerraba la reserva con un botón en la oferta: "Ja, wir buchen!" (sí, reservamos). Era rápido, pero dejaba fuera lo importante. La reemplacé por el contrato: se arma solo con los datos de la solicitud (dirección, lugar, horario, precio) y ella solo revisa los campos antes de enviarlo.</p>
     <button class="detail-toggle" type="button"><span class="dt-icon">+</span> <span>Ver por qué esto importaba</span></button>
-    <p class="detail-text">Un clic en «sí» no dice qué pasa si alguien cancela, si la DJ se enferma o cómo se paga. El contrato sí, y ahora llega con la oferta en vez de quedar para después. Si ella prefiere usar un archivo propio, puede adjuntarlo y el flujo anterior sigue funcionando.</p>
+    <p class="detail-text">Un clic en "sí" no dice qué pasa si alguien cancela, si la DJ se enferma o cómo se paga. El contrato sí, y ahora llega con la oferta en vez de quedar para después. Si ella prefiere usar un archivo propio, puede adjuntarlo y el flujo anterior sigue funcionando.</p>
   </div>
 </div>
 <div class="wide">
   <div class="section reveal">
     <div class="subgrid">
       <div class="subcard reveal">
-        <h3>Antes: un botón «Ja, wir buchen!»</h3>
+        <h3>Antes: un botón "Ja, wir buchen!"</h3>
         <p>La persona confirmaba con un clic y el contrato quedaba para después, fuera del sistema.</p>
         <span class="verdict fail">Confirmado, pero sin nada firmado</span>
       </div>
@@ -1020,7 +1020,7 @@
   <div class="section reveal" id="firma">
     <p class="section-tag"><span class="tag-n">04</span><span class="tag-l">La decisión</span></p>
     <h2>Firmar en el teléfono, sin imprimir nada</h2>
-    <p>La persona abre la oferta desde el correo y firma ahí mismo: con el dedo o escribiendo su nombre, que se convierte en una firma en cursiva. Al firmar, la reserva queda en «Gebucht» (reservada) sola y las dos partes reciben el contrato firmado en PDF.</p>
+    <p>La persona abre la oferta desde el correo y firma ahí mismo: con el dedo o escribiendo su nombre, que se convierte en una firma en cursiva. Al firmar, la reserva queda en "Gebucht" (reservada) sola y las dos partes reciben el contrato firmado en PDF.</p>
   </div>
 </div>
 <div class="wide">
@@ -1119,7 +1119,7 @@
     <p class="section-tag"><span class="tag-n">06</span><span class="tag-l">El resultado</span></p>
     <h2>Reservas que se cierran solas, con contrato firmado</h2>
     <ul class="result-list">
-      <li>Ya hay contratos reales firmados online: de la solicitud a «Gebucht» sin imprimir nada.</li>
+      <li>Ya hay contratos reales firmados online: de la solicitud a "Gebucht" sin imprimir nada.</li>
       <li>Frau DJ maneja sus reservas a diario desde el correo y el panel.</li>
       <li>Cada contrato firmado llega en PDF a las dos partes y se puede volver a descargar desde el panel.</li>
       <li>Las llamadas y los eventos reservados aparecen solos en su calendario.</li>
@@ -1133,7 +1133,7 @@
   <div class="section reveal reflection">
     <p class="section-tag">Lo que me costó decidir</p>
     <h2>Poner el contrato en el centro</h2>
-    <p>El botón «Ja, wir buchen!» funcionaba y era lo más rápido de construir. Pero dejaba el contrato afuera: había que adjuntarlo, esperar a que volviera firmado y marcar la reserva a mano. Ponerlo en el centro hizo el flujo más largo de construir, y es justo lo que permite que hoy una reserva se cierre sola.</p>
+    <p>El botón "Ja, wir buchen!" funcionaba y era lo más rápido de construir. Pero dejaba el contrato afuera: había que adjuntarlo, esperar a que volviera firmado y marcar la reserva a mano. Ponerlo en el centro hizo el flujo más largo de construir, y es justo lo que permite que hoy una reserva se cierre sola.</p>
   </div>
 </div>
 
